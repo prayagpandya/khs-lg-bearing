@@ -53,14 +53,21 @@ export const company = {
     youtube: 'https://www.youtube.com/@KHSLG',
     linkedin: 'https://www.linkedin.com/company/khs-lg/home/',
     facebook: 'https://www.facebook.com/KHSLG/',
-    whatsapp: 'https://wa.me/919175275964'
+    whatsapp: 'https://wa.me/919175275964?text=' + encodeURIComponent('Hello KHS-LG Team, I would like to inquire about your bearings and industrial motion products. Please assist me.')
   }
 };
 
 export const COMPANY_PHONE = company.phone;
 // Preserve the existing WhatsApp destination; it is not the approved call number.
 export const COMPANY_PHONE_RAW = '919175275964';
-export const COMPANY_WHATSAPP_URL = `https://wa.me/${COMPANY_PHONE_RAW}`;
+
+export const DEFAULT_WHATSAPP_MESSAGE = 'Hello KHS-LG Team, I would like to inquire about your bearings and industrial motion products. Please assist me.';
+
+export function getWhatsAppUrl(message: string = DEFAULT_WHATSAPP_MESSAGE): string {
+  return `https://wa.me/${COMPANY_PHONE_RAW}?text=${encodeURIComponent(message)}`;
+}
+
+export const COMPANY_WHATSAPP_URL = getWhatsAppUrl();
 
 export interface SocialLink {
   name: string;
@@ -72,7 +79,7 @@ export interface SocialLink {
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'WhatsApp',
-    url: `https://wa.me/${COMPANY_PHONE_RAW}`,
+    url: COMPANY_WHATSAPP_URL,
     icon: 'whatsapp',
     label: 'Chat on WhatsApp'
   },

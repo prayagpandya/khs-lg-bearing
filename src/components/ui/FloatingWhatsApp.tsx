@@ -11,8 +11,15 @@ export function FloatingWhatsApp() {
       {/* Interactive Tooltip Callout */}
       {tooltipVisible && (
         <div className="relative mb-1 hidden items-center gap-2 rounded-lg border border-emerald-500/30 bg-ink-950/95 px-3.5 py-2 text-xs font-mono text-steel-200 shadow-2xl backdrop-blur-md transition-all sm:flex animate-fade-in">
-          <MessageSquareTextIcon className="h-4 w-4 text-[#25D366] shrink-0" aria-hidden />
-          <span>Need technical guidance? <strong>Chat on WhatsApp</strong></span>
+          <a
+            href={COMPANY_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 hover:text-white transition-colors"
+          >
+            <MessageSquareTextIcon className="h-4 w-4 text-[#25D366] shrink-0" aria-hidden />
+            <span>Need technical guidance? <strong className="text-emerald-400">Chat on WhatsApp</strong></span>
+          </a>
           <button
             type="button"
             onClick={() => setTooltipVisible(false)}
