@@ -18,6 +18,8 @@ export interface TreeProduct {
   pdfUrl: string | null;
   pdfFileName: string | null;
   pdfTitle: string | null;
+  qualityStandard?: string;
+  availability?: string;
 }
 
 export interface TreeSubcategory {

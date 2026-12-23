@@ -19,6 +19,8 @@ const ProductSchema = new mongoose.Schema(
     pdfUrl: { type: String, default: null },
     pdfFileName: { type: String, default: null },
     pdfTitle: { type: String, default: null },
+    qualityStandard: { type: String, default: 'ISO 9001:2015 Certified', trim: true },
+    availability: { type: String, default: 'Ready Stock & OEM Schedules', trim: true },
     variants: {
       type: [
         {

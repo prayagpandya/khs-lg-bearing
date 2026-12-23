@@ -14,6 +14,7 @@ import {
 import type { TreeProduct } from '../../data/productTree';
 import { CatalogueRecord, getProductPdf, submitCatalogueLead } from '../../data/catalogues';
 import { sendCatalogueLeadEmail } from '../../services/emailService';
+import { COUNTRY_CODES } from '../../data/countryCodes';
 import { BearingGlyph } from './BearingGlyph';
 import { startSmoothScroll, stopSmoothScroll } from '../../hooks/useSmoothScroll';
 
@@ -308,6 +309,7 @@ interface BrochureLeadFormState {
   companyName: string;
   designation: string;
   email: string;
+  countryCode: string;
   mobile: string;
   city: string;
   message: string;
@@ -318,6 +320,7 @@ const EMPTY_LEAD_FORM: BrochureLeadFormState = {
   companyName: '',
   designation: '',
   email: '',
+  countryCode: '+91',
   mobile: '',
   city: '',
   message: ''
@@ -340,6 +343,7 @@ export function BrochureDownloadModal({
   const brochure = resolveProductBrochure(product);
   const [form, setForm] = useState<BrochureLeadFormState>(EMPTY_LEAD_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof BrochureLeadFormState, string>>>({});
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [state, setState] = useState<'idle' | 'processing' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
@@ -360,15 +364,65 @@ export function BrochureDownloadModal({
     };
   }, [onClose, state]);
 
+  const validateLeadField = (
+    key: keyof BrochureLeadFormState,
+    value: string
+  ): string | undefined => {
+    const trimmed = value.trim();
+    switch (key) {
+      case 'fullName':
+        if (!trimmed) return 'Please enter your full name.';
+        if (trimmed.length < 2) return 'Name must be at least 2 characters.';
+        if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
+          return 'Name can only contain letters and spaces.';
+        }
+        return undefined;
+      case 'companyName':
+        if (!trimmed) return 'Please enter your company name.';
+        if (trimmed.length < 2) return 'Company name must be at least 2 characters.';
+        return undefined;
+      case 'designation':
+        if (!trimmed) return 'Please enter your designation / role.';
+        if (trimmed.length < 2) return 'Designation must be at least 2 characters.';
+        return undefined;
+      case 'email':
+        if (!trimmed) return 'Please enter your work email address.';
+        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+          return 'Enter a valid email address (e.g. name@company.com).';
+        }
+        return undefined;
+      case 'mobile': {
+        const digits = value.replace(/\D/g, '');
+        if (!digits) return 'Please enter your 10-digit mobile number.';
+        if (!/^\d{10}$/.test(digits)) {
+          return 'Mobile number must be exactly 10 digits.';
+        }
+        return undefined;
+      }
+      case 'city':
+        if (!trimmed) return 'Please enter your city / location.';
+        if (trimmed.length < 2) return 'City must be at least 2 characters.';
+        if (!/^[a-zA-Z\s,.-]+$/.test(trimmed)) {
+          return 'City should contain only letters and spaces.';
+        }
+        return undefined;
+      default:
+        return undefined;
+    }
+  };
+
   const update =
     (key: keyof BrochureLeadFormState) =>
-    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       let val = event.target.value;
       if (key === 'mobile') {
         val = val.replace(/\D/g, '').slice(0, 10);
       }
       setForm((cur) => ({ ...cur, [key]: val }));
-      setErrors((cur) => ({ ...cur, [key]: undefined }));
+      if (hasSubmitted || errors[key]) {
+        const fieldError = validateLeadField(key, val);
+        setErrors((cur) => ({ ...cur, [key]: fieldError }));
+      }
       setSubmitError(null);
     };
 
@@ -385,50 +439,31 @@ export function BrochureDownloadModal({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    setHasSubmitted(true);
+    const requiredKeys: Array<keyof BrochureLeadFormState> = [
+      'fullName',
+      'companyName',
+      'designation',
+      'email',
+      'mobile',
+      'city'
+    ];
     const next: Partial<Record<keyof BrochureLeadFormState, string>> = {};
-
-    const trimmedName = form.fullName.trim();
-    if (!trimmedName) {
-      next.fullName = 'Please enter your full name.';
-    } else if (trimmedName.length < 2) {
-      next.fullName = 'Name must be at least 2 characters.';
-    }
-
-    const trimmedCompany = form.companyName.trim();
-    if (!trimmedCompany) {
-      next.companyName = 'Please enter your company name.';
-    } else if (trimmedCompany.length < 2) {
-      next.companyName = 'Company name must be at least 2 characters.';
-    }
-
-    const trimmedDesignation = form.designation.trim();
-    if (!trimmedDesignation) {
-      next.designation = 'Please enter your designation / role.';
-    } else if (trimmedDesignation.length < 2) {
-      next.designation = 'Designation must be at least 2 characters.';
-    }
-
-    const trimmedEmail = form.email.trim();
-    if (!trimmedEmail) {
-      next.email = 'Please enter your work email address.';
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmedEmail)) {
-      next.email = 'Enter a valid email address (e.g. name@company.com).';
-    }
-
-    const cleanMobile = form.mobile.replace(/\D/g, '');
-    if (!cleanMobile) {
-      next.mobile = 'Please enter your contact number.';
-    } else if (cleanMobile.length !== 10) {
-      next.mobile = 'Contact number must be 10 digits.';
-    }
-
-    const trimmedCity = form.city.trim();
-    if (!trimmedCity) {
-      next.city = 'Please enter your city / location.';
+    for (const k of requiredKeys) {
+      const err = validateLeadField(k, form[k]);
+      if (err) next[k] = err;
     }
 
     setErrors(next);
     if (Object.keys(next).length > 0) return;
+
+    const trimmedName = form.fullName.trim();
+    const trimmedCompany = form.companyName.trim();
+    const trimmedDesignation = form.designation.trim();
+    const trimmedEmail = form.email.trim();
+    const cleanMobile = form.mobile.replace(/\D/g, '');
+    const formattedMobile = `${form.countryCode} ${cleanMobile}`;
+    const trimmedCity = form.city.trim();
 
     setState('processing');
     setSubmitError(null);
@@ -453,7 +488,7 @@ export function BrochureDownloadModal({
         fullName: trimmedName,
         companyName: trimmedCompany,
         designation: trimmedDesignation,
-        mobile: cleanMobile,
+        mobile: formattedMobile,
         email: trimmedEmail,
         city: trimmedCity,
         industry: `${trimmedDesignation} (${product.categoryName})`,
@@ -468,10 +503,37 @@ export function BrochureDownloadModal({
         return;
       }
 
+      const leadRes = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: trimmedName,
+          companyName: trimmedCompany,
+          designation: trimmedDesignation,
+          email: trimmedEmail,
+          mobile: formattedMobile,
+          city: trimmedCity,
+          message: form.message.trim(),
+          productId: product.id,
+          productName: product.name,
+          brochureTitle: brochure.title,
+          source: 'product_brochure'
+        })
+      });
+
+      if (!leadRes.ok) {
+        const leadErr = await leadRes.json().catch(() => ({}));
+        setState('error');
+        setSubmitError(
+          leadErr?.error || 'Failed to save your request. Please try again.'
+        );
+        return;
+      }
+
       submitCatalogueLead(catalogueRecordAdapter, {
         fullName: trimmedName,
         companyName: trimmedCompany,
-        mobile: cleanMobile,
+        mobile: formattedMobile,
         email: trimmedEmail,
         city: trimmedCity,
         industry: trimmedDesignation,
@@ -643,18 +705,46 @@ export function BrochureDownloadModal({
                   error={errors.designation}
                   required
                 />
-                <LeadField
-                  id="lead-mobile"
-                  label="Phone / Mobile Number"
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={10}
-                  placeholder="10-digit mobile number"
-                  value={form.mobile}
-                  onChange={update('mobile')}
-                  error={errors.mobile}
-                  required
-                />
+                <div className="flex flex-col">
+                  <label htmlFor="lead-mobile" className="mb-1.5 text-xs font-medium text-steel-200">
+                    Phone / Mobile Number <span className="text-signal">*</span>
+                  </label>
+                  <div className="flex gap-1.5">
+                    <select
+                      id="lead-country-code"
+                      aria-label="Country code"
+                      value={form.countryCode}
+                      onChange={update('countryCode')}
+                      className="w-[82px] shrink-0 rounded-xl border border-white/15 bg-[#05070B] px-1.5 py-2.5 text-[11px] text-white focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40"
+                    >
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={`${c.iso}-${c.dialCode}`} value={c.dialCode} title={c.name}>
+                          {c.iso} ({c.dialCode})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="lead-mobile"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      placeholder="10-digit mobile number"
+                      value={form.mobile}
+                      onChange={update('mobile')}
+                      required
+                      className={`min-w-0 flex-1 rounded-xl border bg-[#05070B] px-3 py-2.5 text-xs text-white placeholder:text-steel-500 focus:outline-none focus:ring-1 ${
+                        errors.mobile
+                          ? 'border-red-400/80 focus:border-red-400 focus:ring-red-400/30'
+                          : 'border-white/15 focus:border-signal focus:ring-signal/40'
+                      }`}
+                    />
+                  </div>
+                  {errors.mobile && (
+                    <span className="mt-1 text-[11px] font-medium text-red-400" role="alert">
+                      {errors.mobile}
+                    </span>
+                  )}
+                </div>
                 <LeadField
                   id="lead-email"
                   label="Work Email"
@@ -712,6 +802,7 @@ const LeadField = forwardRef<
     label: string;
     value: string;
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    onBlur?: () => void;
     type?: string;
     error?: string;
     required?: boolean;
@@ -726,6 +817,7 @@ const LeadField = forwardRef<
       label,
       value,
       onChange,
+      onBlur,
       type = 'text',
       error,
       required,
@@ -745,6 +837,7 @@ const LeadField = forwardRef<
         type={type}
         value={value}
         onChange={onChange}
+        onBlur={onBlur}
         placeholder={placeholder}
         maxLength={maxLength}
         inputMode={inputMode}

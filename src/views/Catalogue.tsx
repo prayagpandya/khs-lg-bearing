@@ -24,6 +24,7 @@ import {
   submitCatalogueLead
 } from '../data/catalogues';
 import { sendCatalogueLeadEmail } from '../services/emailService';
+import { COUNTRY_CODES } from '../data/countryCodes';
 import { toDirectDownloadUrl } from '../components/ui/ProductBrochureModals';
 import { startSmoothScroll, stopSmoothScroll } from '../hooks/useSmoothScroll';
 import { useSeo } from '../hooks/useSeo';
@@ -32,6 +33,7 @@ interface DownloadForm {
   fullName: string;
   companyName: string;
   designation: string;
+  countryCode: string;
   mobile: string;
   email: string;
   city: string;
@@ -43,6 +45,7 @@ const EMPTY_FORM: DownloadForm = {
   fullName: '',
   companyName: '',
   designation: '',
+  countryCode: '+91',
   mobile: '',
   email: '',
   city: '',
@@ -699,6 +702,7 @@ export function CatalogueDownloadModal({
 }) {
   const [form, setForm] = useState<DownloadForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof DownloadForm, string>>>({});
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [state, setState] = useState<'idle' | 'processing' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
@@ -719,79 +723,100 @@ export function CatalogueDownloadModal({
     };
   }, [onClose, state]);
 
+  const validateCatField = (key: keyof DownloadForm, value: string): string | undefined => {
+    const trimmed = value.trim();
+    switch (key) {
+      case 'fullName':
+        if (!trimmed) return 'Please enter your full name.';
+        if (trimmed.length < 2) return 'Name must be at least 2 characters.';
+        if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
+          return 'Name can only contain alphabetic letters and spaces.';
+        }
+        return undefined;
+      case 'companyName':
+        if (!trimmed) return 'Please enter your company name.';
+        if (trimmed.length < 2) return 'Company name must be at least 2 characters.';
+        return undefined;
+      case 'designation':
+        if (!trimmed) return 'Please enter your designation / role.';
+        if (trimmed.length < 2) return 'Designation must be at least 2 characters.';
+        return undefined;
+      case 'mobile': {
+        const digits = value.replace(/\D/g, '');
+        if (!digits) return 'Please enter your 10-digit mobile number.';
+        if (!/^\d{10}$/.test(digits)) {
+          return 'Mobile number must be exactly 10 digits.';
+        }
+        return undefined;
+      }
+      case 'email':
+        if (!trimmed) return 'Please enter your email address.';
+        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+          return 'Enter a valid email address (e.g. name@company.com).';
+        }
+        return undefined;
+      case 'city':
+        if (!trimmed) return 'Please enter your city.';
+        if (trimmed.length < 2) return 'City must be at least 2 characters.';
+        if (!/^[a-zA-Z\s,.-]+$/.test(trimmed)) {
+          return 'City should contain only letters and spaces.';
+        }
+        return undefined;
+      default:
+        return undefined;
+    }
+  };
+
   const update =
     (key: keyof DownloadForm) =>
-    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       let val = event.target.value;
       if (key === 'mobile') {
         val = val.replace(/\D/g, '').slice(0, 10);
       }
       setForm((cur) => ({ ...cur, [key]: val }));
-      setErrors((cur) => ({ ...cur, [key]: undefined }));
+      if (hasSubmitted || errors[key]) {
+        const fieldError = validateCatField(key, val);
+        setErrors((cur) => ({ ...cur, [key]: fieldError }));
+      }
       setSubmitError(null);
     };
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
+    setHasSubmitted(true);
+    const requiredKeys: Array<keyof DownloadForm> = [
+      'fullName',
+      'companyName',
+      'designation',
+      'mobile',
+      'email',
+      'city'
+    ];
     const next: Partial<Record<keyof DownloadForm, string>> = {};
-
-    const trimmedName = form.fullName.trim();
-    if (!trimmedName) {
-      next.fullName = 'Please enter your full name.';
-    } else if (trimmedName.length < 2) {
-      next.fullName = 'Name must be at least 2 characters.';
-    } else if (!/^[a-zA-Z\s.'-]+$/.test(trimmedName)) {
-      next.fullName = 'Name can only contain alphabetic letters and spaces.';
-    }
-
-    const trimmedCompany = form.companyName.trim();
-    if (!trimmedCompany) {
-      next.companyName = 'Please enter your company name.';
-    } else if (trimmedCompany.length < 2) {
-      next.companyName = 'Company name must be at least 2 characters.';
-    }
-
-    const trimmedDesignation = form.designation.trim();
-    if (!trimmedDesignation) {
-      next.designation = 'Please enter your designation / role.';
-    } else if (trimmedDesignation.length < 2) {
-      next.designation = 'Designation must be at least 2 characters.';
-    }
-
-    const cleanMobile = form.mobile.replace(/\D/g, '');
-    if (!cleanMobile) {
-      next.mobile = 'Please enter your mobile number.';
-    } else if (cleanMobile.length !== 10) {
-      next.mobile = 'Mobile number must be exactly 10 digits.';
-    } else if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
-      next.mobile = 'Enter a valid 10-digit mobile number (e.g. 9876543210).';
-    }
-
-    const trimmedEmail = form.email.trim();
-    if (!trimmedEmail) {
-      next.email = 'Please enter your email address.';
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmedEmail)) {
-      next.email = 'Enter a valid email address (e.g. name@company.com).';
-    }
-
-    const trimmedCity = form.city.trim();
-    if (!trimmedCity) {
-      next.city = 'Please enter your city.';
-    } else if (trimmedCity.length < 2) {
-      next.city = 'City must be at least 2 characters.';
-    } else if (!/^[a-zA-Z\s,.-]+$/.test(trimmedCity)) {
-      next.city = 'City should contain only letters and spaces.';
+    for (const k of requiredKeys) {
+      const err = validateCatField(k, form[k]);
+      if (err) next[k] = err;
     }
 
     setErrors(next);
     if (Object.keys(next).length > 0) return;
+
+    const trimmedName = form.fullName.trim();
+    const trimmedCompany = form.companyName.trim();
+    const trimmedDesignation = form.designation.trim();
+    const cleanMobile = form.mobile.replace(/\D/g, '');
+    const formattedMobile = `${form.countryCode} ${cleanMobile}`;
+    const trimmedEmail = form.email.trim();
+    const trimmedCity = form.city.trim();
 
     setState('processing');
     setSubmitError(null);
 
     try {
       // 1. Dispatch lead via Email Service
-      const emailResult = await sendCatalogueLeadEmail(catalogue, form);
+      const payloadWithDialCode = { ...form, mobile: formattedMobile };
+      const emailResult = await sendCatalogueLeadEmail(catalogue, payloadWithDialCode);
 
       if (!emailResult.success) {
         setState('error');
@@ -799,8 +824,36 @@ export function CatalogueDownloadModal({
         return;
       }
 
-      // 2. Save local backup of lead
-      submitCatalogueLead(catalogue, form);
+      // 2. Persist lead in MongoDB for Admin Panel tracking
+      const leadRes = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: trimmedName,
+          companyName: trimmedCompany,
+          designation: trimmedDesignation,
+          email: trimmedEmail,
+          mobile: formattedMobile,
+          city: trimmedCity,
+          message: form.message.trim(),
+          productId: catalogue.id,
+          productName: catalogue.title,
+          brochureTitle: catalogue.title,
+          source: 'catalogue_brochure'
+        })
+      });
+
+      if (!leadRes.ok) {
+        const leadErr = await leadRes.json().catch(() => ({}));
+        setState('error');
+        setSubmitError(
+          leadErr?.error || 'Failed to save your request. Please try again.'
+        );
+        return;
+      }
+
+      // 3. Save local backup of lead
+      submitCatalogueLead(catalogue, payloadWithDialCode);
 
       // 3. Deliver / download PDF only after email is successfully sent
       if (catalogue.pdfUrl) {
@@ -969,18 +1022,46 @@ export function CatalogueDownloadModal({
                   error={errors.designation}
                   required
                 />
-                <CatalogueField
-                  id="cat-mobile"
-                  label="Mobile Number"
-                  type="tel"
-                  inputMode="numeric"
-                  maxLength={10}
-                  placeholder="10-digit number (e.g. 9876543210)"
-                  value={form.mobile}
-                  onChange={update('mobile')}
-                  error={errors.mobile}
-                  required
-                />
+                <div className="flex flex-col">
+                  <label htmlFor="cat-mobile" className="mb-1 text-xs font-medium text-steel-200">
+                    Mobile Number <span className="text-signal">*</span>
+                  </label>
+                  <div className="flex gap-1.5">
+                    <select
+                      id="cat-country-code"
+                      aria-label="Country code"
+                      value={form.countryCode}
+                      onChange={update('countryCode')}
+                      className="w-[82px] shrink-0 rounded-xl border border-ink-600 bg-ink-950 px-1.5 py-2.5 text-[11px] text-steel-100 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40"
+                    >
+                      {COUNTRY_CODES.map((c) => (
+                        <option key={`${c.iso}-${c.dialCode}`} value={c.dialCode} title={c.name}>
+                          {c.iso} ({c.dialCode})
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="cat-mobile"
+                      type="tel"
+                      inputMode="numeric"
+                      maxLength={10}
+                      placeholder="10-digit number (e.g. 9876543210)"
+                      value={form.mobile}
+                      onChange={update('mobile')}
+                      required
+                      className={`min-w-0 flex-1 rounded-xl border bg-ink-950 px-3 py-2.5 text-xs text-steel-100 placeholder:text-steel-500 focus:outline-none focus:ring-1 ${
+                        errors.mobile
+                          ? 'border-red-500/80 focus:border-red-500 focus:ring-red-500/30'
+                          : 'border-ink-600 focus:border-signal focus:ring-signal/40'
+                      }`}
+                    />
+                  </div>
+                  {errors.mobile && (
+                    <span className="mt-1 font-mono text-[10px] font-medium text-red-500" role="alert">
+                      {errors.mobile}
+                    </span>
+                  )}
+                </div>
                 <CatalogueField
                   id="cat-email"
                   label="Email Address"
@@ -1045,6 +1126,7 @@ const CatalogueField = forwardRef<
     label: string;
     value: string;
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+    onBlur?: () => void;
     type?: string;
     error?: string;
     required?: boolean;

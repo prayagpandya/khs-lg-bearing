@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { BearingGlyph } from '../components/ui/BearingGlyph';
+import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { CTASection } from '../components/sections/CTASection';
 import { ProductCard } from '../components/ui/ProductCard';
 import {
@@ -298,7 +299,7 @@ export function ProductDetail() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3.5 font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-300 transition-all hover:border-emerald-400 hover:bg-emerald-500/20"
                   >
-                    <MessageCircleIcon className="h-4 w-4" aria-hidden />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden />
                     WhatsApp
                   </a>
                 </div>
@@ -382,11 +383,15 @@ export function ProductDetail() {
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="text-steel-400">Quality Standard</dt>
-                  <dd className="font-semibold text-signal text-right">ISO 9001:2015 Certified</dd>
+                  <dd className="font-semibold text-signal text-right">
+                    {product.qualityStandard || 'ISO 9001:2015 Certified'}
+                  </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="text-steel-400">Availability</dt>
-                  <dd className="font-semibold text-white text-right">Ready Stock & OEM Schedules</dd>
+                  <dd className="font-semibold text-white text-right">
+                    {product.availability || 'Ready Stock & OEM Schedules'}
+                  </dd>
                 </div>
               </dl>
             </div>
