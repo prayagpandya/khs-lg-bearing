@@ -1,0 +1,53 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { connectDB } from '../../../../server/db.js';
+import { Category } from '../../../../server/models/Category.js';
+import { isAdminRequest } from '../../../lib/adminAuth';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET() {
+  try {
+    await connectDB();
+    const categories = await Category.find().sort({ code: 1 }).lean();
+    return NextResponse.json({ categories });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to fetch categories' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(req: NextRequest) {
+  if (!isAdminRequest(req)) {
+    return NextResponse.json(
+      { error: 'Unauthorized: invalid or missing admin token' },
+      { status: 401 }
+    );
+  }
+
+  try {
+    await connectDB();
+    const { id, name, code, subcategories = [] } = await req.json().catch(() => ({}));
+    if (!id || !name || !code) {
+      return NextResponse.json(
+        { error: 'id, name, and code are required' },
+        { status: 400 }
+      );
+    }
+    const existing = await Category.findOne({ id });
+    if (existing) {
+      return NextResponse.json(
+        { error: `Category "${id}" already exists` },
+        { status: 409 }
+      );
+    }
+    const created = await Category.create({ id, name, code, subcategories });
+    return NextResponse.json({ category: created }, { status: 201 });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Failed to create category' },
+      { status: 500 }
+    );
+  }
+}

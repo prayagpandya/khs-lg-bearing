@@ -3,46 +3,22 @@ import { RevealText, Reveal } from './RevealText';
 import { cn } from '../../utils/cn';
 
 export function TechnicalLabel({
-  code,
-  children,
-  className
-
-
-
-
-}: {code?: string;children: React.ReactNode;className?: string;}) {
-  return (
-    <p
-      className={cn(
-        'flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-tech text-steel-500',
-        className
-      )}>
-      
-      <span className="inline-block h-px w-8 bg-signal" />
-      {code && <span className="text-signal">{code}</span>}
-      {children}
-    </p>);
-
+  code: _code,
+  children: _children,
+  className: _className
+}: {code?: string;children?: React.ReactNode;className?: string;}) {
+  return null;
 }
 
 export function SectionHeading({
-  code,
-  eyebrow,
+  code: _code,
+  eyebrow: _eyebrow,
   lines,
   body,
   className,
   align = 'left',
   accentLast = true,
   size = 'lg'
-
-
-
-
-
-
-
-
-
 }: {code?: string;eyebrow?: string;lines: string[];body?: string;className?: string;align?: 'left' | 'center';accentLast?: boolean;size?: 'md' | 'lg';}) {
   return (
     <div
@@ -51,19 +27,11 @@ export function SectionHeading({
         align === 'center' && 'mx-auto text-center',
         className
       )}>
-      
-      {eyebrow &&
-      <Reveal>
-          <TechnicalLabel code={code} className={align === 'center' ? 'justify-center' : ''}>
-            {eyebrow}
-          </TechnicalLabel>
-        </Reveal>
-      }
       <RevealText
         lines={lines}
         accentLast={accentLast}
         className={cn(
-          'mt-5 font-bold text-steel-50',
+          'font-bold text-steel-50',
           size === 'lg' ?
           'text-[clamp(2.4rem,6vw,5.2rem)]' :
           'text-[clamp(1.9rem,4vw,3.4rem)]'
@@ -73,7 +41,7 @@ export function SectionHeading({
       <Reveal delay={0.12}>
           <p
           className={cn(
-            'mt-6 max-w-xl text-[15px] leading-relaxed text-steel-400',
+            'mt-6 max-w-xl text-[15px] leading-relaxed text-steel-100 text-readable-shadow',
             align === 'center' && 'mx-auto'
           )}>
           
@@ -82,5 +50,4 @@ export function SectionHeading({
         </Reveal>
       }
     </div>);
-
 }

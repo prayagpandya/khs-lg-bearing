@@ -10,6 +10,7 @@ import {
   SlidersHorizontalIcon
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
+import { AmbientLivingArc } from '../ui/AmbientLivingArc';
 import {
   BearingFilters,
   BearingRecord,
@@ -123,27 +124,26 @@ export function BearingSearch() {
   return (
     <section
       aria-labelledby="bearing-search-heading"
-      className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-14 lg:py-18"
+      className="relative overflow-visible py-14 lg:py-20"
       data-bearing-search
     >
-      <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
-      <div className="pointer-events-none absolute -right-28 top-16 h-80 w-80 rounded-full border border-signal/10 opacity-50" aria-hidden />
-      <div className="pointer-events-none absolute -right-16 top-28 h-56 w-56 rounded-full border border-signal/10 opacity-50" aria-hidden />
+      {/* Living Ambient Golden Arc Background */}
+      <AmbientLivingArc variant="right" glowDelay="-2.0s" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-500">
-            <span className="h-px w-8 bg-signal" />
+          <p className="flex items-center justify-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-tech text-white text-readable-shadow">
+            <span className="h-px w-8 bg-signal shadow-[0_0_8px_rgba(0,0,0,0.9)]" />
             Precision Motion Lookup
-            <span className="h-px w-8 bg-signal" />
+            <span className="h-px w-8 bg-signal shadow-[0_0_8px_rgba(0,0,0,0.9)]" />
           </p>
           <h2
             id="bearing-search-heading"
-            className="mt-5 font-display text-[clamp(2.5rem,6vw,5.2rem)] font-bold uppercase leading-[0.9] text-steel-50"
+            className="mt-5 font-display text-[clamp(2.5rem,6vw,5.2rem)] font-bold uppercase leading-[0.9] text-white heading-readable-shadow"
           >
-            Find your <span className="text-gradient-gold drop-shadow-[0_2px_18px_rgba(245,196,0,0.35)]">bearing</span>
+            Find your <span className="text-gradient-gold">bearing</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-steel-400">
+          <p className="mx-auto mt-6 max-w-xl text-[15px] font-medium leading-relaxed text-white text-readable-shadow">
             Search 4,500+ SKUs by bearing designation, manufacturer part number or dimensions (d × D × B).
           </p>
         </div>
@@ -152,14 +152,14 @@ export function BearingSearch() {
           {/* Main Query Bar */}
           <div className="relative">
             <div className="flex items-center justify-between">
-              <label htmlFor="bearing-query" className="font-mono text-[10px] uppercase tracking-tech text-steel-500">
+              <label htmlFor="bearing-query" className="font-mono text-[11px] font-semibold uppercase tracking-tech text-white text-readable-shadow">
                 Bearing / product search
               </label>
               <Link
                 to="/bearing-search"
-                className="font-mono text-[10px] uppercase tracking-tech text-signal hover:underline inline-flex items-center gap-1"
+                className="font-mono text-[11px] font-bold uppercase tracking-tech text-signal text-readable-shadow hover:underline inline-flex items-center gap-1"
               >
-                Open Full Dimension Finder <ArrowUpRightIcon className="h-3 w-3" />
+                Open Full Dimension Finder <ArrowUpRightIcon className="h-3.5 w-3.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]" />
               </Link>
             </div>
 
@@ -178,13 +178,13 @@ export function BearingSearch() {
                   onKeyDown={onQueryKeyDown}
                   placeholder="Search by bearing number, series or product name (e.g. 6204, NJ 205, GE 20, UCP 205)"
                   autoComplete="off"
-                  className="w-full border border-ink-600 bg-ink-950 px-11 py-4 font-mono text-sm text-steel-50 placeholder:text-steel-500 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40 shadow-inner"
+                  className="matte-glass-bar w-full rounded-xl px-11 py-4 font-mono text-sm text-white placeholder:text-white/75 text-readable-shadow focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40"
                 />
                 {filters.query && (
                   <button
                     type="button"
                     onClick={() => updateQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-steel-500 hover:text-signal"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-white/80 hover:text-signal"
                     aria-label="Clear bearing search"
                   >
                     <XIcon className="h-4 w-4" aria-hidden />
@@ -194,7 +194,7 @@ export function BearingSearch() {
                 {/* Autocomplete Suggestions */}
                 {suggestionsOpen && suggestions.length > 0 && (
                   <ul
-                    className="absolute left-0 right-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-b border border-ink-600 bg-ink-950 shadow-2xl divide-y divide-ink-800"
+                    className="absolute left-0 right-0 top-full z-20 mt-1 max-h-80 overflow-y-auto rounded-xl border border-ink-600 bg-ink-950 shadow-2xl divide-y divide-ink-800"
                     role="listbox"
                     aria-label="Bearing suggestions"
                   >
@@ -211,20 +211,20 @@ export function BearingSearch() {
                               <strong className="font-mono text-sm text-signal group-hover:underline">
                                 {record.partNumber}
                               </strong>
-                              <span className="rounded bg-ink-900 px-1.5 py-0.5 font-mono text-[9px] uppercase text-steel-400">
+                              <span className="rounded bg-ink-900 px-1.5 py-0.5 font-mono text-[9px] uppercase text-steel-200">
                                 {record.series}
                               </span>
                             </div>
-                            <span className="mt-0.5 block text-xs text-steel-400">
+                            <span className="mt-0.5 block text-xs text-steel-200">
                               {record.name}
                             </span>
                           </div>
 
                           <div className="flex items-center gap-3">
-                            <span className="font-mono text-xs text-steel-300 bg-ink-900/80 px-2 py-1 rounded">
+                            <span className="font-mono text-xs text-white bg-ink-900/80 px-2 py-1 rounded">
                               {record.innerDiameter} × {record.outerDiameter} × {record.width} mm
                             </span>
-                            <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-steel-500 group-hover:text-signal transition-colors" />
+                            <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-steel-300 group-hover:text-signal transition-colors" />
                           </div>
                         </button>
                       </li>
@@ -235,7 +235,7 @@ export function BearingSearch() {
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 bg-signal px-6 py-4 font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-950 shadow-[0_2px_14px_rgba(245,196,0,0.32)] transition-all hover:bg-signal-bright hover:shadow-[0_4px_22px_rgba(245,196,0,0.55)] sm:min-w-52"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-signal px-6 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-950 shadow-[0_2px_14px_rgba(245,196,0,0.32)] transition-all hover:bg-signal-bright hover:shadow-[0_4px_22px_rgba(245,196,0,0.55)] sm:min-w-52"
               >
                 <SearchIcon className="h-4 w-4" aria-hidden /> Search bearing
               </button>
@@ -243,17 +243,17 @@ export function BearingSearch() {
           </div>
 
           {/* Dimensional Search Inputs */}
-          <div className="mt-10 border-t border-ink-700 pt-8">
+          <div className="mt-10 border-t border-white/15 pt-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-tech text-signal">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-tech text-signal text-readable-shadow">
                   Dimensional search
                 </p>
-                <p className="mt-2 text-sm text-steel-500">
+                <p className="mt-2 text-sm font-medium text-white text-readable-shadow">
                   Set any range. Empty fields are ignored.
                 </p>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-tech text-steel-600">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-tech text-white text-readable-shadow">
                 All dimensions in mm
               </span>
             </div>
@@ -261,7 +261,7 @@ export function BearingSearch() {
             <div className="mt-6 grid gap-5 md:grid-cols-3">
               {RANGE_FIELDS.map(({ key, label, symbol }) => (
                 <fieldset key={key} className="min-w-0">
-                  <legend className="font-display text-base font-semibold uppercase tracking-[0.12em] text-steel-50">
+                  <legend className="font-display text-base font-bold uppercase tracking-[0.12em] text-white text-readable-shadow">
                     {label} <span className="font-mono text-xs text-signal">({symbol})</span>
                   </legend>
                   <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
@@ -272,13 +272,13 @@ export function BearingSearch() {
                       onChange={(event) => updateRange(key, 'min', event.target.value)}
                       placeholder="Min"
                       className={cn(
-                        'min-w-0 border bg-ink-950 px-3 py-3 font-mono text-sm text-steel-50 placeholder:text-steel-600 focus:outline-none focus:ring-1 shadow-inner',
+                        'matte-glass-bar min-w-0 rounded-xl px-3.5 py-3 font-mono text-sm text-white placeholder:text-white/75 text-readable-shadow focus:outline-none focus:ring-1',
                         errorField === label
                           ? 'border-red-400/70 focus:border-red-400 focus:ring-red-400/30'
-                          : 'border-ink-600 focus:border-signal focus:ring-signal/40'
+                          : 'border-white/20 focus:border-signal focus:ring-signal/40'
                       )}
                     />
-                    <span className="text-steel-600">-</span>
+                    <span className="font-bold text-white text-readable-shadow">-</span>
                     <input
                       aria-label={`${label} maximum in millimetres`}
                       inputMode="decimal"
@@ -286,10 +286,10 @@ export function BearingSearch() {
                       onChange={(event) => updateRange(key, 'max', event.target.value)}
                       placeholder="Max"
                       className={cn(
-                        'min-w-0 border bg-ink-950 px-3 py-3 font-mono text-sm text-steel-50 placeholder:text-steel-600 focus:outline-none focus:ring-1 shadow-inner',
+                        'matte-glass-bar min-w-0 rounded-xl px-3.5 py-3 font-mono text-sm text-white placeholder:text-white/75 text-readable-shadow focus:outline-none focus:ring-1',
                         errorField === label
                           ? 'border-red-400/70 focus:border-red-400 focus:ring-red-400/30'
-                          : 'border-ink-600 focus:border-signal focus:ring-signal/40'
+                          : 'border-white/20 focus:border-signal focus:ring-signal/40'
                       )}
                     />
                   </div>
@@ -298,7 +298,7 @@ export function BearingSearch() {
             </div>
 
             {errorField && (
-              <p className="mt-5 flex items-center gap-2 font-mono text-xs text-red-300" role="alert">
+              <p className="mt-5 flex items-center gap-2 font-mono text-xs text-red-300 text-readable-shadow" role="alert">
                 <XIcon className="h-3.5 w-3.5" aria-hidden />
                 Minimum value cannot be greater than maximum value.
               </p>
@@ -308,7 +308,7 @@ export function BearingSearch() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 {liveMatches !== null && (
-                  <div className="flex items-center gap-2 font-mono text-xs text-signal">
+                  <div className="flex items-center gap-2 font-mono text-xs text-signal text-readable-shadow">
                     <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_8px_#F5C400] animate-pulse" />
                     <span>
                       <strong>{liveMatches.length}</strong> matching bearing specification
@@ -322,7 +322,7 @@ export function BearingSearch() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center justify-center gap-2 border border-ink-600 px-5 py-3 font-mono text-[10px] uppercase tracking-tech text-steel-400 transition-colors hover:border-signal hover:text-signal"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#070A11]/90 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-tech text-white text-readable-shadow shadow-[0_4px_16px_rgba(0,0,0,0.6)] transition-colors hover:border-signal hover:text-signal"
                 >
                   <RotateCcwIcon className="h-3.5 w-3.5" aria-hidden /> Reset
                 </button>
@@ -330,7 +330,7 @@ export function BearingSearch() {
                   type="button"
                   onClick={() => executeSearch()}
                   disabled={Boolean(errorField) || !hasRangeValue(filters)}
-                  className="inline-flex items-center justify-center gap-2 border border-signal bg-signal/10 px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.14em] text-signal shadow-[0_0_12px_rgba(245,196,0,0.18)] transition-all hover:bg-signal hover:text-ink-950 disabled:cursor-not-allowed disabled:border-ink-600 disabled:bg-transparent disabled:text-steel-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-signal bg-signal/15 px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.14em] text-white text-readable-shadow shadow-[0_4px_16px_rgba(0,0,0,0.6)] transition-all hover:bg-signal hover:text-ink-950 hover:[text-shadow:none] disabled:cursor-not-allowed disabled:border-white/25 disabled:bg-[#070A11]/90 disabled:text-white"
                 >
                   <CheckIcon className="h-4 w-4" aria-hidden /> Search by dimensions
                 </button>

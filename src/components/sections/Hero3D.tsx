@@ -23,23 +23,35 @@ export function Hero3D() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-  // Reliable silent background autoplay across all browsers
+  const isReady = phase === 'done' || phase === 'completing';
+
+  // Wait until the startup loading screen is finishing/done before starting the hero video
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.defaultMuted = true;
-      video.muted = true;
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          video.muted = true;
-          video.play().catch(() => {});
-        });
-      }
-    }
-  }, []);
+    if (!video) return;
 
-  const isReady = phase === 'done' || phase === 'completing';
+    if (video.readyState >= 2) {
+      setVideoLoaded(true);
+    }
+    video.defaultMuted = true;
+    video.muted = true;
+
+    if (!isReady) {
+      video.pause();
+      if (video.currentTime > 0) {
+        video.currentTime = 0;
+      }
+      return;
+    }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        video.muted = true;
+        video.play().catch(() => {});
+      });
+    }
+  }, [isReady]);
 
   return (
     <section
@@ -50,17 +62,17 @@ export function Hero3D() {
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
           ref={videoRef}
-          autoPlay
           loop
           muted
           playsInline
           preload="auto"
           onLoadedData={() => setVideoLoaded(true)}
-          poster="/assets/videos/hero-poster.jpg?v=2"
-          className="h-full w-full object-cover object-center transition-opacity duration-1000"
-          style={{ opacity: videoLoaded ? 1 : 0.92 }}
+          onCanPlay={() => setVideoLoaded(true)}
+          onPlaying={() => setVideoLoaded(true)}
+          className="h-full w-full object-cover object-center transition-opacity duration-700"
+          style={{ opacity: videoLoaded ? 1 : 0 }}
         >
-          <source src="/assets/videos/homepage-hero.mp4?v=2" type="video/mp4" />
+          <source src="/assets/videos/homepage-hero.mp4?v=4" type="video/mp4" />
         </video>
 
         {/* Desktop-only Left Scrim: Only covers the left text area, keeping center product 100% bright */}
@@ -74,9 +86,6 @@ export function Hero3D() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-[#05070B] via-[#05070B]/60 to-transparent z-[1]"
           aria-hidden
         />
-
-        {/* Subtle grid accent */}
-        <div className="industrial-grid pointer-events-none absolute inset-0 opacity-10 z-[1]" aria-hidden />
       </div>
 
       {/* Main Hero Container */}
@@ -96,7 +105,7 @@ export function Hero3D() {
             >
               <span className="h-2 w-2 rounded-full bg-signal animate-pulse shadow-[0_0_8px_#F5C400]" />
               <span className="font-mono text-[10px] sm:text-xs uppercase tracking-tech text-white font-semibold">
-                ISO 9001:2015 <span className="text-signal mx-1">•</span> 50+ YEARS EXPERIENCE
+                ISO 9001:2015 CERTIFIED
               </span>
             </motion.div>
 
@@ -117,7 +126,7 @@ export function Hero3D() {
                   initial={{ y: '105%' }}
                   animate={isReady ? { y: '0%' } : { y: '105%' }}
                   transition={{ duration: 0.8, delay: reduced ? 0 : 0.3, ease: [0.23, 1, 0.32, 1] }}
-                  className="block text-gradient-gold drop-shadow-[0_4px_35px_rgba(245,196,0,0.5)]"
+                  className="block text-gradient-gold"
                 >
                   In Motion
                 </motion.span>
@@ -179,19 +188,15 @@ export function Hero3D() {
               initial={{ opacity: 0, y: 14 }}
               animate={isReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
               transition={{ duration: 0.6, delay: reduced ? 0 : 0.55 }}
-              className="hero-stats-border mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-white/15 pt-4 max-w-sm sm:max-w-md"
+              className="hero-stats-border mt-5 sm:mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-4 max-w-xs"
             >
               <div>
-                <div className="font-display text-lg sm:text-2xl font-bold text-signal drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">13,500+</div>
+                <div className="hero-stat-number font-display text-lg sm:text-2xl font-bold text-[#F5C400] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">13,500+</div>
                 <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-tech text-slate-300">SKUs Stocked</div>
               </div>
               <div>
-                <div className="font-display text-lg sm:text-2xl font-bold text-signal drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">25+</div>
-                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-tech text-slate-300">Countries</div>
-              </div>
-              <div>
-                <div className="font-display text-lg sm:text-2xl font-bold text-signal drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">50+</div>
-                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-tech text-slate-300">Years Legacy</div>
+                <div className="hero-stat-number font-display text-lg sm:text-2xl font-bold text-[#F5C400] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">25+</div>
+                <div className="font-mono text-[9px] sm:text-[10px] uppercase tracking-tech text-slate-300">Export Countries</div>
               </div>
             </motion.div>
           </div>
@@ -206,10 +211,10 @@ export function Hero3D() {
         {/* Center: Scroll cue */}
         <a
           href="#company-motion"
-          className="pointer-events-auto hidden sm:inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-tech text-slate-300 transition-colors hover:text-signal drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
+          className="pointer-events-auto hidden sm:inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-tech text-slate-300 transition-colors hover:text-[#F5C400] drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]"
         >
           Scroll to explore
-          <ArrowDownIcon className="h-3.5 w-3.5 animate-bounce text-signal" aria-hidden />
+          <ArrowDownIcon className="hero-scroll-arrow h-3.5 w-3.5 animate-bounce text-[#F5C400]" aria-hidden />
         </a>
       </div>
     </section>

@@ -1,30 +1,33 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { FloatingWhatsApp } from './components/ui/FloatingWhatsApp';
 import { CustomCursor } from './components/layout/CustomCursor';
 import { PageLoader } from './components/layout/PageLoader';
-import { Home } from './pages/Home';
-import { Products } from './pages/Products';
-import { ProductFamily } from './pages/ProductFamily';
-import { Industries } from './pages/Industries';
-import { Applications } from './pages/Applications';
-import { Quality } from './pages/Quality';
-import { About } from './pages/About';
-import { Contact } from './pages/Contact';
-import { Blog } from './pages/Blog';
-import { BlogArticle } from './pages/BlogArticle';
-import { Careers } from './pages/Careers';
-import { Catalogue } from './pages/Catalogue';
-import { CatalogueDetail } from './pages/CatalogueDetail';
-import { NotFound } from './pages/NotFound';
-import { OurBrands } from './pages/OurBrands';
-import { BrandPage } from './pages/BrandPage';
-import { BearingSearchPage } from './pages/BearingSearchPage';
+import { Home } from './views/Home';
+import { Products } from './views/Products';
+import { ProductDetail } from './views/ProductDetail';
+import { BrochureViewerPage } from './views/BrochureViewerPage';
+import { Industries } from './views/Industries';
+import { Applications } from './views/Applications';
+import { Quality } from './views/Quality';
+import { About } from './views/About';
+import { Contact } from './views/Contact';
+import { Blog } from './views/Blog';
+import { BlogArticle } from './views/BlogArticle';
+import { Careers } from './views/Careers';
+import { Catalogue } from './views/Catalogue';
+import { CatalogueDetail } from './views/CatalogueDetail';
+import { NotFound } from './views/NotFound';
+import { OurBrands } from './views/OurBrands';
+import { BrandPage } from './views/BrandPage';
+import { BearingSearchPage } from './views/BearingSearchPage';
+import { AdminPanel } from './views/AdminPanel';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 import { LoaderProvider, useLoader } from './context/LoaderContext';
+import { GlobalPageAmbiance } from './components/ui/GlobalPageAmbiance';
 
 export interface AppProps {
   /** Play the cinematic bearing loader before the site appears. */
@@ -34,10 +37,16 @@ export interface AppProps {
 }
 
 export function App({ showIntroLoader = true, customCursor = true }: AppProps) {
+  const isStandaloneViewer =
+    typeof window !== 'undefined' &&
+    (window.location.pathname.startsWith('/brochure-viewer') ||
+      window.location.pathname.startsWith('/admin'));
+  const effectiveLoader = showIntroLoader && !isStandaloneViewer;
+
   return (
     <BrowserRouter>
-      <LoaderProvider initialPhase={showIntroLoader ? 'loading' : 'done'}>
-        <AppShell showIntroLoader={showIntroLoader} customCursor={customCursor} />
+      <LoaderProvider initialPhase={effectiveLoader ? 'loading' : 'done'}>
+        <AppShell showIntroLoader={effectiveLoader} customCursor={customCursor} />
       </LoaderProvider>
     </BrowserRouter>
   );
@@ -63,7 +72,7 @@ function AppShell({ showIntroLoader = true, customCursor = true }: AppProps) {
         />
       )}
 
-      <div className="min-h-screen w-full bg-ink-950 animate-[fadeIn_400ms_ease-out]">
+      <div className="min-h-screen w-full bg-[#05070B] animate-[fadeIn_400ms_ease-out]">
         {customCursor && <CustomCursor />}
         <Site onReady={markSiteReady} />
       </div>
@@ -73,6 +82,13 @@ function AppShell({ showIntroLoader = true, customCursor = true }: AppProps) {
 
 function Site({ onReady }: { onReady: () => void }) {
   useSmoothScroll();
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const isBrochureViewer = location.pathname.startsWith('/brochure-viewer');
+  const isAdmin = location.pathname.startsWith('/admin');
+  const hideChrome = isBrochureViewer || isAdmin;
+  const useGlobalAmbiance = !isHome && !hideChrome;
+
   useEffect(() => {
     const frameId = requestAnimationFrame(onReady);
     return () => cancelAnimationFrame(frameId);
@@ -80,20 +96,30 @@ function Site({ onReady }: { onReady: () => void }) {
 
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-skip-link focus:bg-signal focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:uppercase focus:text-ink-950">
-        
-        Skip to content
-      </a>
-      <Navbar />
-      <div id="main-content">
-        <Routes>
+      {!hideChrome && (
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-skip-link focus:bg-signal focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:uppercase focus:text-ink-950">
+          
+          Skip to content
+        </a>
+      )}
+      {!hideChrome && <Navbar />}
+      <div
+        id="main-content"
+        data-ambient-page={useGlobalAmbiance ? 'true' : undefined}
+        className="relative overflow-x-clip"
+      >
+        {useGlobalAmbiance && <GlobalPageAmbiance />}
+        <div className="relative">
+          <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/bearing-search" element={<BearingSearchPage />} />
           <Route path="/search" element={<BearingSearchPage />} />
-          <Route path="/products/:slug" element={<ProductFamily />} />
+          <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/product/:slug" element={<ProductDetail />} />
+          <Route path="/brochure-viewer/:slug" element={<BrochureViewerPage />} />
           <Route path="/industries" element={<Industries />} />
           <Route path="/applications" element={<Applications />} />
           <Route path="/quality" element={<Quality />} />
@@ -114,11 +140,13 @@ function Site({ onReady }: { onReady: () => void }) {
           <Route path="/catalogue/bearings" element={<Catalogue />} />
           <Route path="/catalogue/v-belts" element={<Catalogue />} />
           <Route path="/catalogue/:slug" element={<CatalogueDetail />} />
+          <Route path="/admin" element={<AdminPanel />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </div>
       </div>
-      <FloatingWhatsApp />
-      <Footer />
+      {!hideChrome && <FloatingWhatsApp />}
+      {!hideChrome && <Footer />}
     </>);
 
 }

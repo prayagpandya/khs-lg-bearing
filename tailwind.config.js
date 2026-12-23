@@ -41,10 +41,10 @@ export default {
       fontFamily: {
         display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        tech: '0.24em',
+        tech: '0.12em',
       },
       transitionTimingFunction: {
         precision: 'cubic-bezier(0.23, 1, 0.32, 1)',

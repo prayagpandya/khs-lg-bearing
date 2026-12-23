@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MailIcon, PhoneIcon, ArrowUpRightIcon, DownloadIcon } from 'lucide-react';
+import { MailIcon, PhoneIcon, ArrowUpRightIcon } from 'lucide-react';
 import { company, COMPANY_WHATSAPP_URL, SOCIAL_LINKS } from '../../data/company';
 import { Logo } from './Navbar';
 import {
@@ -92,7 +92,7 @@ export function Footer() {
             </p>
             <div className="mt-6 inline-flex items-center gap-2 border border-signal/30 bg-ink-900/80 px-3 py-1 font-mono text-[10px] uppercase tracking-tech text-signal">
               <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_6px_#F5C400]" />
-              {company.certification} • 50+ Years Experience
+              {company.certification}
             </div>
 
             {/* Social Media & WhatsApp Links */}

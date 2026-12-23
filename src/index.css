@@ -1,5 +1,5 @@
 /* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
@@ -12,13 +12,12 @@ html,
 body,
 #root {
   min-height: 100%;
-  background-color: #0F1319;
+  background-color: #05070B;
 }
 html,
 body,
-#root,
-body * {
-  transition-property: background-color, border-color, color, box-shadow;
+#root {
+  transition-property: background-color, border-color, color;
   transition-duration: 220ms;
   transition-timing-function: ease;
 }
@@ -27,6 +26,9 @@ body {
   font-family: Inter, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 a[href],
 button:not(:disabled),
@@ -112,20 +114,34 @@ textarea {
   color: #06080C;
 }
 
-/* Precision high-tech laser matrix grid */
+/* Precision laser matrix grid — square linear-gradients eliminated to preserve clean black backgrounds */
 .industrial-grid {
   background-image: 
-    radial-gradient(circle at 1px 1px, rgba(245, 196, 0, 0.14) 1px, transparent 0),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px, 56px 56px, 56px 56px;
+    radial-gradient(circle at 1px 1px, rgba(245, 196, 0, 0.08) 1px, transparent 0);
+  background-size: 56px 56px;
 }
 
-/* Gold signature text gradient */
+/* Gold signature text gradient (clean, zero shadow box artifacts) */
 .text-gradient-gold {
   background: linear-gradient(135deg, #FFF8B3 0%, #F5C400 48%, #D97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* Clean typography without shadow boxes behind text */
+.heading-readable-shadow,
+.text-readable-shadow {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Soft elliptical radial mask so ambient golden rings flow organically across sections with zero straight seams */
+.living-arc-feathered {
+  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.72) 60%, transparent 94%);
 }
 
 /* Subtle amber backlight aura */
@@ -356,7 +372,9 @@ html.theme-light .text-gradient-gold {
   background: linear-gradient(135deg, #854D0E 0%, #F5C400 45%, #946800 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 2px 8px rgba(245, 196, 0, 0.25)) !important;
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
 html.theme-light [class*="drop-shadow-[0_4px_35px_rgba(245,196,0"],
 html.theme-light [class*="drop-shadow-[0_2px_20px_rgba(245,196,0"],
@@ -504,23 +522,51 @@ html.theme-light .group[class*="border-white/15"][class*="bg-ink-900"]:not(.hero
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06) !important;
 }
 
-/* Explicit Hero Explore Button - Dark Translucent Glass in All Themes */
+/* Hero CTA Buttons - Theme Independent (Guaranteed identical colors in Light & Dark modes) */
 .hero-btn-explore,
-html.theme-light .hero-btn-explore {
+html.theme-light .hero-btn-explore,
+section[aria-label="KHS-LG precision bearings"] .hero-btn-explore,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-btn-explore {
   background-color: rgba(11, 15, 23, 0.85) !important;
   border: 2px solid rgba(255, 255, 255, 0.6) !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
 .hero-btn-explore:hover,
-html.theme-light .hero-btn-explore:hover {
-  background-color: #05070B !important;
+html.theme-light .hero-btn-explore:hover,
+section[aria-label="KHS-LG precision bearings"] .hero-btn-explore:hover,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-btn-explore:hover {
+  background-color: #000000 !important;
   border-color: #F5C400 !important;
   color: #F5C400 !important;
-  box-shadow: 0 0 22px rgba(245, 196, 0, 0.45) !important;
+  box-shadow: 0 0 20px rgba(245, 196, 0, 0.5) !important;
+}
+
+.hero-btn-quote,
+html.theme-light .hero-btn-quote,
+section[aria-label="KHS-LG precision bearings"] .hero-btn-quote,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-btn-quote {
+  background-color: #F5C400 !important;
+  border: 2px solid #F5C400 !important;
+  color: #0A0D14 !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 20px rgba(245, 196, 0, 0.4) !important;
+}
+
+.hero-btn-quote:hover,
+html.theme-light .hero-btn-quote:hover,
+section[aria-label="KHS-LG precision bearings"] .hero-btn-quote:hover,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-btn-quote:hover {
+  background-color: #0A0D14 !important;
+  border-color: #F5C400 !important;
+  color: #F5C400 !important;
+  box-shadow: 0 0 25px rgba(245, 196, 0, 0.7) !important;
 }
 html.theme-light .btn-magnetic.border-steel-700:hover,
 html.theme-light [class*="border-steel-700"][class*="bg-ink-900"]:hover,
@@ -552,24 +598,55 @@ html.theme-light button[class*="bg-signal"]:not([class*="bg-signal/"]):hover {
 }
 
 /* 7. Specific Component Color Tuning */
-/* Hero Video Section - Cinematic Presentation in both Light & Dark modes */
+/* Products Video Hero: Crisp Clean Typography with Zero Text Shadow or Drop-Shadow */
+header[data-video-hero="true"] h1,
+header[data-video-hero="true"] h1 span,
+header[data-video-hero="true"] .heading-readable-shadow,
+header[data-video-hero="true"] .text-readable-shadow,
+header[data-video-hero="true"] .text-gradient-gold,
+header[data-video-hero="true"] p {
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* Hero Video Section - Cinematic Presentation in both Light & Dark modes (Home & Products Hero) */
 html.theme-light section[aria-label="KHS-LG precision bearings"],
-html.theme-light section[aria-label="KHS-LG precision bearings"].bg-ink-950 {
+html.theme-light section[aria-label="KHS-LG precision bearings"].bg-ink-950,
+html.theme-light header[data-video-hero="true"] {
   background-color: #05070B !important;
 }
 html.theme-light section[aria-label="KHS-LG precision bearings"] h1,
 html.theme-light section[aria-label="KHS-LG precision bearings"] h1 span,
-html.theme-light section[aria-label="KHS-LG precision bearings"] .text-steel-50 {
+html.theme-light section[aria-label="KHS-LG precision bearings"] .text-steel-50,
+html.theme-light header[data-video-hero="true"] h1,
+html.theme-light header[data-video-hero="true"] h1 span {
   color: #F8FAFC !important;
 }
-html.theme-light section[aria-label="KHS-LG precision bearings"] .text-gradient-gold {
+html.theme-light section[aria-label="KHS-LG precision bearings"] .text-gradient-gold,
+html.theme-light header[data-video-hero="true"] .text-gradient-gold {
   background: linear-gradient(135deg, #FFE873 0%, #F5C400 50%, #D4A000 100%) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
+  filter: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
 html.theme-light section[aria-label="KHS-LG precision bearings"] p,
-html.theme-light section[aria-label="KHS-LG precision bearings"] .text-steel-300 {
+html.theme-light section[aria-label="KHS-LG precision bearings"] .text-steel-300,
+html.theme-light header[data-video-hero="true"] p {
   color: #CBD5E1 !important;
+}
+html.theme-light header[data-video-hero="true"] .matte-glass-pill {
+  background: rgba(10, 13, 20, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #F8FAFC !important;
+}
+html.theme-light header[data-video-hero="true"] .matte-glass-pill span {
+  color: #F8FAFC !important;
+}
+html.theme-light header[data-video-hero="true"] .matte-glass-pill .text-signal {
+  color: #F5C400 !important;
 }
 html.theme-light section[aria-label="KHS-LG precision bearings"] .text-steel-400 {
   color: #94A3B8 !important;
@@ -592,6 +669,206 @@ html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-stats-bor
 html.theme-light section[aria-label="KHS-LG precision bearings"] a[href="#company-motion"],
 html.theme-light section[aria-label="KHS-LG precision bearings"] a[href="#company-motion"] span {
   color: #CBD5E1 !important;
+}
+
+/* Hero stats numbers & scroll cue arrow - Always signature yellow (#F5C400) in both themes */
+section[aria-label="KHS-LG precision bearings"] .hero-stat-number,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-stat-number,
+section[aria-label="KHS-LG precision bearings"] .hero-scroll-arrow,
+html.theme-light section[aria-label="KHS-LG precision bearings"] .hero-scroll-arrow,
+section[aria-label="KHS-LG precision bearings"] a[href="#company-motion"] .hero-scroll-arrow,
+html.theme-light section[aria-label="KHS-LG precision bearings"] a[href="#company-motion"] .hero-scroll-arrow {
+  color: #F5C400 !important;
+  stroke: #F5C400 !important;
+}
+
+/* Comprehensive Motion Portfolio: common signature yellow (#F5C400) in all themes */
+div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .text-signal,
+html.theme-light div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .text-signal {
+  color: #F5C400 !important;
+}
+div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .border-signal,
+html.theme-light div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .border-signal {
+  border-color: #F5C400 !important;
+}
+div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .bg-signal,
+html.theme-light div[aria-label="Comprehensive Motion Portfolio Single-Product Slider"] .bg-signal {
+  background-color: #F5C400 !important;
+}
+
+/* Section 01 / Company (One Source for Industrial Motion): Signature dark canvas with glowing arc in all themes */
+#company-motion,
+html.theme-light #company-motion,
+#company-motion.bg-ink-900,
+html.theme-light #company-motion.bg-ink-900 {
+  background-color: #05070B !important;
+}
+
+#company-motion h1,
+html.theme-light #company-motion h1,
+#company-motion h2,
+html.theme-light #company-motion h2,
+#company-motion h3,
+html.theme-light #company-motion h3,
+#company-motion .text-steel-50,
+html.theme-light #company-motion .text-steel-50,
+#company-motion .text-steel-100,
+html.theme-light #company-motion .text-steel-100 {
+  color: #F8FAFC !important;
+}
+
+#company-motion .text-steel-200,
+html.theme-light #company-motion .text-steel-200,
+.motion-glass-panel .text-steel-200,
+html.theme-light .motion-glass-panel .text-steel-200 {
+  color: #F1F5F9 !important;
+}
+
+#company-motion .text-signal,
+html.theme-light #company-motion .text-signal,
+.motion-glass-panel .text-signal,
+html.theme-light .motion-glass-panel .text-signal {
+  color: #F5C400 !important;
+}
+
+#company-motion p,
+html.theme-light #company-motion p,
+#company-motion .text-steel-300,
+html.theme-light #company-motion .text-steel-300,
+.motion-glass-panel .text-steel-300,
+html.theme-light .motion-glass-panel .text-steel-300 {
+  color: #CBD5E1 !important;
+}
+
+#company-motion .text-steel-400,
+html.theme-light #company-motion .text-steel-400,
+#company-motion .text-steel-500,
+html.theme-light #company-motion .text-steel-500,
+.motion-glass-panel .text-steel-400,
+html.theme-light .motion-glass-panel .text-steel-400,
+.motion-glass-panel .text-steel-500,
+html.theme-light .motion-glass-panel .text-steel-500 {
+  color: #94A3B8 !important;
+}
+
+/* Matte Glassmorphism for Section 01 / Company (Boxes & Buttons) */
+#company-motion .motion-glass-panel,
+html.theme-light #company-motion .motion-glass-panel {
+  background: rgba(5, 7, 11, 0.45) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+#company-motion .motion-glass-card,
+html.theme-light #company-motion .motion-glass-card {
+  background: rgba(5, 7, 11, 0.45) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+#company-motion .motion-glass-btn,
+html.theme-light #company-motion .motion-glass-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+#company-motion .motion-glass-btn:hover,
+html.theme-light #company-motion .motion-glass-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(245, 196, 0, 0.6) !important;
+  color: #F5C400 !important;
+  box-shadow: 0 0 20px rgba(245, 196, 0, 0.25) !important;
+}
+
+/* -------------------------------------------------------------
+   Living Ambient Golden Arc Animation
+   Soft, ambient, restrained golden atmosphere with living drift
+   ------------------------------------------------------------- */
+@keyframes livingArcDrift {
+  0% {
+    transform: translate(-16px, -12px) rotate(-1.5deg) scale(1.02);
+  }
+  25% {
+    transform: translate(14px, -16px) rotate(1.2deg) scale(1.05);
+  }
+  50% {
+    transform: translate(18px, 12px) rotate(1.8deg) scale(1.03);
+  }
+  75% {
+    transform: translate(-14px, 14px) rotate(-0.8deg) scale(1.06);
+  }
+  100% {
+    transform: translate(-16px, -12px) rotate(-1.5deg) scale(1.02);
+  }
+}
+
+@keyframes livingArcPulse {
+  0%, 100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes livingAuraDrift {
+  0% {
+    transform: translate(-20%, 12%) scale(1);
+    opacity: 0.15;
+  }
+  33% {
+    transform: translate(8%, -8%) scale(1.2);
+    opacity: 0.28;
+  }
+  66% {
+    transform: translate(18%, 14%) scale(1.1);
+    opacity: 0.20;
+  }
+  100% {
+    transform: translate(-20%, 12%) scale(1);
+    opacity: 0.15;
+  }
+}
+
+.living-arc-motion {
+  animation: livingArcDrift 8.5s ease-in-out infinite, livingArcPulse 6s ease-in-out infinite !important;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+@keyframes livingArcDriftReverse {
+  0% {
+    transform: translate(16px, 12px) rotate(1.5deg) scale(1.04);
+  }
+  25% {
+    transform: translate(-14px, 16px) rotate(-1.2deg) scale(1.02);
+  }
+  50% {
+    transform: translate(-18px, -12px) rotate(-1.8deg) scale(1.05);
+  }
+  75% {
+    transform: translate(14px, -14px) rotate(0.8deg) scale(1.03);
+  }
+  100% {
+    transform: translate(16px, 12px) rotate(1.5deg) scale(1.04);
+  }
+}
+
+.living-arc-motion-reverse {
+  animation: livingArcDriftReverse 10.5s ease-in-out infinite, livingArcPulse 7s ease-in-out infinite !important;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.living-aura-glow {
+  animation: livingAuraDrift 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 /* Stats Dials in Light Mode */
@@ -725,7 +1002,7 @@ html.theme-light section[aria-label="Global presence"] .border-signal\/50.bg-sig
 }
 
 /* Sidebar Navigation on /products and /catalogue in Light Mode */
-html.theme-light aside > div {
+html.theme-light aside:not(.matte-glass-card) > div {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
@@ -1091,32 +1368,38 @@ html.theme-light .z-menu-panel.rounded-xl .bg-ink-900\/80:hover {
   -webkit-filter: none !important;
 }
 
-/* Light Theme - Increased Logo Size & Decreased Padding in Black Box */
+/* Transparent Logo - No background, No borders, perfectly sized across all themes */
+.khs-logo-box,
 html.theme-light .khs-logo-box {
-  padding: 2px 7px !important;
-  background-color: #000000 !important;
-  border-color: #1e293b !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
-}
-@media (min-width: 640px) {
-  html.theme-light .khs-logo-box {
-    padding: 3px 9px !important;
-  }
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
-html.theme-light .khs-logo {
-  height: 38px !important;
-  filter: none !important;
+.khs-logo {
+  height: 48px !important;
+  width: auto !important;
+  background: transparent !important;
 }
 @media (min-width: 640px) {
-  html.theme-light .khs-logo {
-    height: 48px !important;
+  .khs-logo {
+    height: 56px !important;
   }
 }
 @media (min-width: 1024px) {
-  html.theme-light .khs-logo {
-    height: 52px !important;
+  .khs-logo {
+    height: 64px !important;
   }
+}
+
+/* Light Theme Solid Navbar: Crisp readability on white navbar without any border box */
+html.theme-light header.z-navigation:not(.navbar-home-top) .khs-logo,
+html.theme-light header.z-navigation.navbar-scrolled .khs-logo,
+html.theme-light header.z-navigation.navbar-solid .khs-logo {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.3)) !important;
 }
 
 /* 9. Form Inputs, Selects & Textareas in Light Mode */
@@ -1466,10 +1749,12 @@ html:not(.theme-light) .khs-brand-highlight-card .khs-highlight-desc {
 }
 
 .khs-brand-highlight-card .khs-highlight-logo-box,
-html:not(.theme-light) .khs-brand-highlight-card .khs-highlight-logo-box {
-  background-color: #000000 !important;
-  border: 1px solid #262626 !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8) !important;
+html:not(.theme-light) .khs-brand-highlight-card .khs-highlight-logo-box,
+html.theme-light .khs-brand-highlight-card .khs-highlight-logo-box {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 .khs-brand-highlight-card a[href="/contact"],
@@ -1520,9 +1805,10 @@ html.theme-light .khs-brand-highlight-card .khs-highlight-desc {
 }
 
 html.theme-light .khs-brand-highlight-card .khs-highlight-logo-box {
-  background-color: #0A0D14 !important;
-  border: 2px solid #F5C400 !important;
-  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.22), 0 0 20px -2px rgba(245, 196, 0, 0.35) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 html.theme-light .khs-brand-highlight-card a[href="/contact"] {
@@ -1566,4 +1852,203 @@ summary,
 input:not([type='button']):not([type='submit']):not([type='reset']):not([type='checkbox']):not([type='radio']):not([type='file']),
 textarea {
   cursor: text !important;
+}
+
+
+/* ==========================================================================
+   13. GLOBAL MATTE FROSTED GLASS & CONTINUOUS GOLDEN AMBIENT FLOW SYSTEM
+   Matches the signature Home Page matte-glass + golden ambient shade across
+   all inner pages, cards, sidebars, filter bars, tables, and panels.
+   ========================================================================== */
+
+/* Signature Matte Glass Card (Matches Home Page Motion Portfolio Card, GPU-optimized for 1:1 scroll speed) */
+html:not(.theme-light) .matte-glass-card,
+html:not(.theme-light) .hud-panel,
+html:not(.theme-light) .catalogue-card {
+  background: rgba(7, 10, 17, 0.46) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.52),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+html:not(.theme-light) .matte-glass-card:hover,
+html:not(.theme-light) .hud-panel:hover,
+html:not(.theme-light) .catalogue-card:hover {
+  background: rgba(12, 16, 26, 0.54) !important;
+  border-color: rgba(245, 196, 0, 0.55) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.68),
+    0 0 26px rgba(245, 196, 0, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Signature Matte Glass Bars & Sticky Sidebars */
+html:not(.theme-light) .matte-glass-bar,
+html:not(.theme-light) .matte-glass-panel {
+  background: rgba(7, 10, 17, 0.5) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Signature Matte Glass Pills / Tabs / Chips */
+html:not(.theme-light) .matte-glass-pill {
+  background: rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13) !important;
+}
+
+html:not(.theme-light) .matte-glass-pill:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(245, 196, 0, 0.55) !important;
+}
+
+/* Nested sub-surfaces inside an already-blurred matte-glass parent (smooth 60fps scrolling) */
+html:not(.theme-light) .matte-glass-subcard {
+  background: rgba(255, 255, 255, 0.038) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Preserve solid dark high-contrast box strictly behind colorful partner brand logos */
+html:not(.theme-light) .brand-logo-dark-box {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* House Brand Highlight Card — Matte Frosted Glass with Signature Gold Border */
+html:not(.theme-light) .khs-brand-highlight-card {
+  background: rgba(7, 10, 17, 0.46) !important;
+  background-image: linear-gradient(
+    135deg,
+    rgba(245, 196, 0, 0.08) 0%,
+    rgba(7, 10, 17, 0.48) 50%,
+    rgba(245, 196, 0, 0.05) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border: 1px solid rgba(245, 196, 0, 0.38) !important;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Global Inner-Page Ambient Canvas Rules ([data-ambient-page="true"])
+   Ensures all inner pages let the flowing golden arcs shine unbroken behind
+   every section and upgrades all cards, bars, sidebars, and tables to matte glass.
+   -------------------------------------------------------------------------- */
+html:not(.theme-light) [data-ambient-page="true"] main,
+html:not(.theme-light) [data-ambient-page="true"] section,
+html:not(.theme-light) [data-ambient-page="true"] header:not([data-video-hero="true"]) {
+  background-color: transparent !important;
+  border-top-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Suppress all component-attached / scroll-moving yellow arcs & glows on inner pages so ONLY the fixed GlobalPageAmbiance golden background renders */
+html:not(.theme-light) [data-ambient-page="true"] .ambient-living-arc-root,
+html:not(.theme-light) [data-ambient-page="true"] .cta-spotlight-overlay,
+html:not(.theme-light) [data-ambient-page="true"] .globe-ambient-glow,
+html:not(.theme-light) [data-ambient-page="true"] .no-product-notice-glow {
+  display: none !important;
+}
+
+/* Convert legacy 1px-divider opaque grids (gap-px bg-ink-700) into spaced matte-glass card grids */
+html:not(.theme-light) [data-ambient-page="true"] .gap-px.bg-ink-700,
+html:not(.theme-light) [data-ambient-page="true"] .space-y-px.bg-ink-700 {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] .gap-px.bg-ink-700 {
+  gap: 1rem !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] .space-y-px.bg-ink-700 > * + * {
+  margin-top: 0.75rem !important;
+}
+
+/* Upgrade all standalone articles, sidebars, forms, and legacy opaque card panels on inner pages */
+html:not(.theme-light) [data-ambient-page="true"] article,
+html:not(.theme-light) [data-ambient-page="true"] aside:not(.fixed):not(.matte-glass-card) > div,
+html:not(.theme-light) [data-ambient-page="true"] form.self-start,
+html:not(.theme-light) [data-ambient-page="true"] .gap-px.bg-ink-700 > *,
+html:not(.theme-light) [data-ambient-page="true"] .space-y-px.bg-ink-700 > *,
+html:not(.theme-light) [data-ambient-page="true"] .table-scroll-container {
+  background: rgba(7, 10, 17, 0.48) !important;
+  backdrop-filter: blur(20px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 1rem;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] article:hover {
+  border-color: rgba(245, 196, 0, 0.52) !important;
+}
+
+/* Prevent double nested backdrop-filter inside already-frosted articles & sidebars */
+html:not(.theme-light) [data-ambient-page="true"] article article,
+html:not(.theme-light) [data-ambient-page="true"] article .table-scroll-container,
+html:not(.theme-light) [data-ambient-page="true"] aside .product-tree-category-box {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] aside .product-tree-category-box {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] aside .product-tree-category-box.active-tree-category {
+  background: rgba(245, 196, 0, 0.13) !important;
+  border-color: rgba(245, 196, 0, 0.65) !important;
+  box-shadow: 0 0 18px rgba(245, 196, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] aside .category-active-row {
+  background: transparent !important;
+}
+
+/* Translucent frosted inputs & selects on ambient pages */
+html:not(.theme-light) [data-ambient-page="true"] .field-input,
+html:not(.theme-light) [data-ambient-page="true"] aside input,
+html:not(.theme-light) [data-ambient-page="true"] select {
+  background-color: rgba(5, 7, 12, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html:not(.theme-light) [data-ambient-page="true"] .field-input:focus,
+html:not(.theme-light) [data-ambient-page="true"] aside input:focus,
+html:not(.theme-light) [data-ambient-page="true"] select:focus {
+  background-color: rgba(5, 7, 12, 0.78) !important;
+  border-color: #F5C400 !important;
+}
+
+/* Light Mode Fallbacks for Matte Glass Classes */
+html.theme-light .matte-glass-card,
+html.theme-light .matte-glass-bar,
+html.theme-light .matte-glass-panel {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.theme-light .matte-glass-pill {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
 }

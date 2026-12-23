@@ -1,33 +1,44 @@
 import { CountUp } from '../ui/CountUp';
-import { TechnicalLabel } from '../ui/SectionHeading';
-import { Reveal } from '../ui/RevealText';
 import { stats, Stat } from '../../data/company';
+import { AmbientLivingArc } from '../ui/AmbientLivingArc';
 
-/** Industrial data dials — with larger numbers symmetrically in the center. */
-export function StatsSection() {
+/** Industrial data dials — high-impact stats with bold white numerals and signal yellow labels. */
+export function StatsSection({ combined = false }: { combined?: boolean } = {}) {
+  const content = (
+    <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+      <div className="matte-glass-card grid divide-y divide-white/10 overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {stats.map((stat, i) => {
+          const isCenter = i === 1 || i === 2;
+          return (
+            <Dial
+              key={stat.label}
+              stat={stat}
+              isCenter={isCenter}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  if (combined) {
+    return (
+      <div aria-label="KHS-LG in numbers" className="relative w-full">
+        {content}
+      </div>
+    );
+  }
+
   return (
     <section
       aria-label="KHS-LG in numbers"
-      className="relative border-t border-ink-700 bg-ink-950 py-12 lg:py-18">
-      
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
-        <Reveal>
-          <TechnicalLabel code="02 / Scale">Verified company figures</TechnicalLabel>
-        </Reveal>
+      className="relative overflow-visible py-14 lg:py-20"
+    >
+      {/* Living Ambient Golden Arc Background */}
+      <AmbientLivingArc variant="right" glowDelay="-1.5s" />
 
-        <div className="mt-12 grid gap-px border border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat, i) => {
-            const isCenter = i === 1 || i === 2;
-            return (
-              <Dial
-                key={stat.label}
-                stat={stat}
-                index={i}
-                isCenter={isCenter}
-              />
-            );
-          })}
-        </div>
+      <div className="relative z-[2]">
+        {content}
       </div>
     </section>
   );
@@ -35,52 +46,28 @@ export function StatsSection() {
 
 function Dial({
   stat,
-  index,
   isCenter
 }: {
   stat: Stat;
-  index: number;
   isCenter: boolean;
 }) {
   return (
     <div
-      className={`group relative overflow-hidden bg-ink-950 p-7 transition-all duration-300 hover:bg-ink-900 lg:p-9 ${
-        isCenter ? 'ring-1 ring-signal/20' : ''
+      className={`group relative overflow-hidden bg-transparent p-5 sm:p-6 lg:p-6 transition-all duration-300 hover:bg-white/[0.04] ${
+        isCenter ? 'bg-white/[0.02]' : ''
       }`}
     >
       <div className="min-w-0">
-        <div className="flex items-center justify-between">
-          <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">
-            {String(index + 1).padStart(2, '0')}
-          </p>
-          <div className="flex items-center gap-2">
-            {isCenter && (
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-tech text-signal/90 border border-signal/30 bg-signal/10 px-1.5 py-0.5 rounded-sm">
-                Scale
-              </span>
-            )}
-            <span
-              className={`h-1.5 w-1.5 rounded-full transition-all duration-300 group-hover:bg-signal group-hover:shadow-[0_0_8px_#F5C400] ${
-                isCenter ? 'bg-signal shadow-[0_0_6px_#F5C400]' : 'bg-signal/30'
-              }`}
-            />
-          </div>
-        </div>
-
-        <p
-          className={
-            isCenter
-              ? 'mt-4 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-none text-gradient-gold drop-shadow-[0_2px_18px_rgba(245,196,0,0.25)] tabular-nums'
-              : 'mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] font-bold leading-none text-steel-50 transition-colors duration-300 group-hover:text-signal tabular-nums'
-          }
-        >
+        {/* Compact Stat Number - Crisp White, Balanced Proportion */}
+        <p className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-bold leading-none text-white tabular-nums drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
           <CountUp value={stat.value} suffix={stat.suffix} />
         </p>
 
-        <p className="mt-4 font-display text-base font-semibold uppercase tracking-[0.14em] text-signal">
+        {/* Main Text - Signature Signal Yellow */}
+        <p className="mt-2.5 font-display text-sm sm:text-base font-bold uppercase tracking-[0.12em] text-signal">
           {stat.label}
         </p>
-        <p className="mt-1.5 text-xs text-steel-500">{stat.note}</p>
+        <p className="mt-1 text-xs sm:text-xs text-steel-400 font-normal leading-relaxed">{stat.note}</p>
       </div>
 
       <div

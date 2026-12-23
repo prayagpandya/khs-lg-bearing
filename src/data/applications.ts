@@ -111,8 +111,8 @@ export const applicationSectors: ApplicationSector[] = [
     id: 'automotive-assemblies',
     code: '04',
     name: 'Automobile & Commercial Vehicles',
-    equipmentImage: '/images/industries/automotive-drivetrain.webp',
-    equipmentTitle: 'Automotive Transmission Gearbox & Differential Axle CAD Schematic',
+    equipmentImage: '/images/industries/automotive-assembly.webp',
+    equipmentTitle: 'Automotive Drivetrain, Suspension & Transmission Assembly',
     tagline: 'Precision engineered for high speeds, transmissions, steering, and heavy tractor axles',
     overview: 'KHS-LG is an established partner to automotive OEMs and Tier-1 suppliers. Our comprehensive bearing range powers automobile drivetrains, differentials, wheel hubs, steering linkages, and rugged tractor-trolley axles with reliable batch-after-batch consistency.',
     machinery: [
@@ -255,8 +255,8 @@ export const applicationSectors: ApplicationSector[] = [
     id: 'packaging-textile',
     code: '09',
     name: 'Packaging, Printing & Textile Machinery',
-    equipmentImage: '/images/industries/packaging-machine.webp',
-    equipmentTitle: 'High-Speed Automated Packaging & Converting Line CAD Schematic',
+    equipmentImage: '/images/industries/packaging-processing.webp',
+    equipmentTitle: 'High-Speed Automated Packaging & Converting Line',
     tagline: 'High-speed synchronization, low inertia, and micro-precision for high-throughput lines',
     overview: 'High-speed packaging, printing presses, and textile weaving frames require smooth motion, zero backlash, and clean operation. KHS-LG miniature ball bearings, needle assemblies, and one-way clutches deliver crisp indexing and high line throughput.',
     machinery: [
@@ -284,8 +284,8 @@ export const applicationSectors: ApplicationSector[] = [
     id: 'automation-machine-tools',
     code: '10',
     name: 'Industrial Automation & Machine Tools',
-    equipmentImage: '/images/industries/cnc-automation.webp',
-    equipmentTitle: '5-Axis CNC Machining Center & Robotic Automation Arm CAD Schematic',
+    equipmentImage: '/images/industries/cnc-machining.webp',
+    equipmentTitle: '5-Axis CNC Machining Center & Precision Automated Spindle',
     tagline: 'Sub-micron repeatability, rigid linear travel, and multi-axis robotic guidance',
     overview: 'Modern factory automation and CNC machine tools depend on smooth, high-precision motion along straight axes. KHS-LG linear motion bearings, dual shaft guides, and supported linear shafts provide rigid, backlash-free travel for automated Cartesian gantries, robotics, and machine tools.',
     machinery: [

@@ -26,7 +26,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Machine Tools', 'Industrial Gearboxes', 'Automotive Transmissions', 'Textile Machinery'],
             features: ['High load capacity in small radial space', 'Separable inner ring executions', 'Precision ground race geometry'],
             series: ['NA 49', 'RNA 49', 'NA 69', 'RNA 69', 'NKI', 'TA', 'TLA'],
-            image: '/assets/products/machined-needle-roller-bearing.png',
+            image: '/assets/products/iko/iko-machined-needle-roller-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Needle Roller & Cages Technical Catalogue'
@@ -45,7 +45,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Connecting Rods', 'High-Speed Spindles', 'Planetary Pinions', 'Compressors'],
             features: ['Minimal cross-section', 'Exact roller guidance in pressed steel or polyamide cages', 'Super-finished rollers'],
             series: ['K Series', 'KZK Series', 'KT Series', 'KBK Series'],
-            image: '/assets/products/needle-roller-and-cage-assembly.png',
+            image: '/assets/products/iko/iko-combined-needle-roller-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Needle Roller & Cages Technical Catalogue'
@@ -71,7 +71,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Power Tools', 'Automotive Auxiliaries', 'Agricultural Machinery', 'Printing Presses'],
             features: ['Press-fit mounting without axial retaining rings', 'Open and closed end executions', 'Economical high-capacity solution'],
             series: ['HK Series', 'BK Series', 'HMK Series', 'TA Series'],
-            image: '/assets/products/drawn-cup-needle-roller-bearing.png',
+            image: '/assets/products/iko/iko-drawn-cup-needle-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Drawn Cup Needle Bearings Technical Catalogue'
@@ -90,7 +90,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Injection Molding Machines', 'Hydraulic Pumps', 'Transmission Planetary Sets', 'Crane Hooks'],
             features: ['Lowest axial section height', 'Uniform load distribution across needle elements', 'High dynamic thrust capacity'],
             series: ['AXK Series', 'AS Series', 'GS Series', 'WS Series'],
-            image: '/assets/products/thrust-needle-roller-bearing.png',
+            image: '/assets/products/iko/iko-thrust-needle-roller-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Thrust Needle Roller Bearings Catalogue'
@@ -124,7 +124,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Packaging Machinery', 'Indexing Drives', 'Automated Conveyors', 'Material Handling'],
             features: ['Integrated stud with hexagonal socket or screwdriver slot', 'Thick outer ring resists deformation', 'Rubber seal or metal shield options'],
             series: ['CF Series', 'CF-B Series', 'KR Series', 'KRV Series'],
-            image: '/assets/products/track-roller-bearing-stud-yoke.png',
+            image: '/assets/products/iko/iko-cam-follower-stud.webp',
             pdfUrl: 'https://drive.google.com/file/d/1TEuboeWHxW8rbtu409LhB6ygOsGiN750/view?usp=sharing',
             pdfFileName: 'iko cam followers.pdf',
             pdfTitle: 'IKO Cam Followers Technical Catalogue'
@@ -143,7 +143,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Compact Automation', 'Robotics End Effectors', 'Sheet Metal Feeders', 'Special Purpose Machines'],
             features: ['Hex socket on both ends', 'Easy tightening in tight spaces', 'Eccentric stud options available for alignment'],
             series: ['CF-W Series', 'CF-WB Series', 'CFT Series'],
-            image: '/assets/products/track-roller-bearing-stud-yoke.png',
+            image: '/assets/products/iko/iko-stud-and-yoke-track-rollers.webp',
             pdfUrl: 'https://drive.google.com/file/d/1TEuboeWHxW8rbtu409LhB6ygOsGiN750/view?usp=sharing',
             pdfFileName: 'iko cam followers.pdf',
             pdfTitle: 'IKO Double Hex Cam Followers Catalogue'
@@ -169,7 +169,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Heavy Conveyors', 'Transfer Lines', 'Mining Equipment', 'Foundry Automation'],
             features: ['Thick outer ring for heavy contact pressure', 'Crowned or cylindrical outer ring profiles', 'Full complement roller options'],
             series: ['NAST Series', 'NART Series', 'NURT Series', 'RNAST Series'],
-            image: '/assets/products/track-roller-bearing.png',
+            image: '/assets/products/iko/iko-roller-follower-yoke.webp',
             pdfUrl: 'https://drive.google.com/file/d/1TEuboeWHxW8rbtu409LhB6ygOsGiN750/view?usp=sharing',
             pdfFileName: 'iko cam followers.pdf',
             pdfTitle: 'IKO Roller Followers Technical Catalogue'
@@ -203,7 +203,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Hydraulic Cylinders', 'Heavy Vehicle Steering', 'Mining Machinery', 'Construction Linkages'],
             features: ['High shock and oscillating load tolerance', 'Phosphate treatment with MoS2 solid lubricant', 'Maintenance-free PTFE executions available'],
             series: ['GE Series', 'GEZ Series', 'SB Series', 'GE-E Series'],
-            image: '/assets/products/radial-spherical-plain-bearing.png',
+            image: '/assets/products/iko/iko-spherical-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1_N2CPXLCciRDv0vGZHOrizj_VdV7ziVt/view?usp=sharing',
             pdfFileName: 'IKO SPHRICAL BEARING.pdf',
             pdfTitle: 'IKO Spherical Bushings Technical Catalogue'
@@ -222,7 +222,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Food Processing Machinery', 'Solar Trackers', 'Aerospace Actuators', 'Offshore Winches'],
             features: ['Zero relubrication required', 'Low coefficient of friction', 'High resistance to atmospheric corrosion'],
             series: ['GE-ES Series', 'GE-DO Series', 'GE-G Series'],
-            image: '/assets/products/radial-spherical-plain-bearing.png',
+            image: '/assets/products/iko/iko-black-silver-spherical-bearings.webp',
             pdfUrl: 'https://drive.google.com/file/d/1_N2CPXLCciRDv0vGZHOrizj_VdV7ziVt/view?usp=sharing',
             pdfFileName: 'IKO SPHRICAL BEARING.pdf',
             pdfTitle: 'IKO Spherical Bushings Technical Catalogue'
@@ -256,7 +256,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['3D Printers', 'Pick & Place Robots', 'Medical Diagnostics', 'Optical Inspection Systems'],
             features: ['Low friction coefficient (0.002 to 0.003)', 'Closed, adjustable and open executions', 'Built-in synthetic rubber lip seals'],
             series: ['LM Series', 'LME Series', 'LMB Series', 'LMF Flanged'],
-            image: '/assets/products/linear-motion-bearing.png',
+            image: '/assets/products/iko/iko-linear-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1VEeW-F3ycllJoSPYH47ctBIrM2FI9UNS/view?usp=sharing',
             pdfFileName: 'linear bushing.pdf',
             pdfTitle: 'IKO Linear Bushing Technical Catalogue'
@@ -275,7 +275,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['CNC Routers', 'Heavy Automation', 'Woodworking Machinery', 'Plasma Cutters'],
             features: ['Zero shaft sagging on long travels', 'Bolt-down aluminum rail base', 'Matched with open linear blocks'],
             series: ['SBR Series', 'TBR Series', 'SA Supported Unit'],
-            image: '/assets/products/linear-motion-shaft-with-support.png',
+            image: '/assets/products/iko/iko-linear-guideway-rails.webp',
             pdfUrl: 'https://drive.google.com/file/d/1VEeW-F3ycllJoSPYH47ctBIrM2FI9UNS/view?usp=sharing',
             pdfFileName: 'linear bushing.pdf',
             pdfTitle: 'IKO Linear Bushing & Shaft Technical Catalogue'
@@ -294,7 +294,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Surface Grinders', 'EDM Machines', 'Optical Slide Tables', 'Press Dies'],
             features: ['Exceptional dynamic rigidity', 'Accurate linear alignment', 'Minimal stick-slip behavior'],
             series: ['FF Series', 'BF Series', 'FT Series'],
-            image: '/assets/products/flat-roller-bearing.png',
+            image: '/assets/products/iko/iko-flat-roller-cages.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Flat Roller Cages Technical Catalogue'
@@ -328,7 +328,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Control Rods', 'Pneumatic Actuator Mounts', 'Automotive Suspensions', 'Packaging Linkages'],
             features: ['Male and female threaded shanks (PHS / POS)', 'Bronze or composite race liners', 'Grease nipple for easy relubrication'],
             series: ['PHS Series', 'POS Series', 'SI Series', 'SA Series'],
-            image: '/rod-end.png',
+            image: '/assets/products/iko/iko-rod-end-bearings.webp',
             pdfUrl: 'https://drive.google.com/file/d/1TADODyzDV_lBPiSkbC4mI-i9BN6Ddz4n/view?usp=sharing',
             pdfFileName: 'IKO ROD END BEARINGS CATALOGUE.pdf',
             pdfTitle: 'IKO Rod Ends & L-Balls Technical Catalogue'
@@ -347,7 +347,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Off-Highway Vehicles', 'Hydraulic Linkages', 'Marine Steering', 'Agricultural Implements'],
             features: ['High-tensile steel housing', 'Superior fatigue life', 'Corrosion-resistant coating'],
             series: ['GIR Series', 'GAR Series', 'M-Series Heavy Duty'],
-            image: '/rod-end.png',
+            image: '/assets/products/iko/iko-rod-end-bearings.webp',
             pdfUrl: 'https://drive.google.com/file/d/1TADODyzDV_lBPiSkbC4mI-i9BN6Ddz4n/view?usp=sharing',
             pdfFileName: 'IKO ROD END BEARINGS CATALOGUE.pdf',
             pdfTitle: 'IKO Heavy Duty Rod Ends Technical Catalogue'
@@ -381,7 +381,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Industrial Gearboxes', 'Electric Motors', 'Pumps & Compressors', 'Heavy Vibratory Screens'],
             features: ['High radial capacity', 'Modified line contact minimizes edge stress', 'Machined brass or pressed steel cages'],
             series: ['NU Series', 'NJ Series', 'N Series', 'NUP Series'],
-            image: '/assets/products/cylindrical-roller-bearing.png',
+            image: '/assets/products/iko/iko-stroke-rotary-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Cylindrical & Needle Roller Bearings Catalogue'
@@ -400,7 +400,7 @@ export const IKO_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Extruders', 'Crane Swivels', 'Oil Well Drilling Heads', 'Vertical Shaft Supports'],
             features: ['Immense axial load capability', 'High axial rigidity', 'Compact height relative to load capacity'],
             series: ['811 Series', '812 Series', '893 Series'],
-            image: '/assets/products/cylindrical-roller-bearing.png',
+            image: '/assets/products/iko/iko-thrust-roller-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing',
             pdfFileName: 'NEEDLE ROLLER BEARINGD.pdf',
             pdfTitle: 'IKO Cylindrical Roller Thrust Bearings Catalogue'
@@ -437,7 +437,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['CNC Machining Centers', 'Semiconductor Automation', 'Laser Cutting Machines', 'Industrial Robotics'],
             features: ['Equal load rating in all 4 directions', 'High self-aligning capability', 'Long service life with high rigidity'],
             series: ['H Series', 'S Series', 'MB Series Miniature', 'MC Series Miniature'],
-            image: '/assets/products/linear-motion-bearing.png',
+            image: '/assets/products/linear-motion-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -456,7 +456,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Semiconductor Wire Bonders', 'Measuring Instruments', 'Optical Stages', 'Precision Grinders'],
             features: ['Highest linear stiffness per cross-section', 'Zero stick-slip for sub-micron movements', 'Preloaded play-free operation'],
             series: ['CRG Series', 'CRW Series', 'VR Roller Guides'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/won/won-cross-roller-guides.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -475,7 +475,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Electronic Pick & Place', 'Laboratory Automation', 'Medical Inspection', 'Sorting Machines'],
             features: ['Compact cross-section', 'Smooth low-noise operation', 'Standardized interchangeability'],
             series: ['TR Series', 'TRH Series', 'TRU Series'],
-            image: '/assets/products/linear-motion-shaft-with-support.png',
+            image: '/assets/products/linear-motion-shaft-with-support.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -509,7 +509,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Packaging Machinery', 'Textile Equipment', 'Assembly Automation', 'Inspection Stations'],
             features: ['Self-aligning plates absorb up to 0.5° angular error', '3x load capacity of conventional bushes', 'Reduced friction coefficient'],
             series: ['SBB Standard', 'SBBE European', 'SBB-OP Open Type'],
-            image: '/assets/products/linear-motion-bearing.png',
+            image: '/assets/products/won/won-super-ball-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -528,7 +528,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Automated Gantry Systems', 'Printing Equipment', 'Medical Dispensers', 'Testing Rigs'],
             features: ['High precision outer sleeve', 'Flanged options: round (LMF), square (LMK), cut (LMH)', 'Double seal options for dust protection'],
             series: ['LM Series', 'LME Series', 'LMF Flanged', 'LMK Square Flanged'],
-            image: '/assets/products/linear-motion-bearing.png',
+            image: '/assets/products/won/won-lm-series-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -547,7 +547,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Slide Tables', 'Positioning Stages', 'Conveyor Diverters', 'Labeling Machines'],
             features: ['Direct top or bottom mounting bolt holes', 'Lightweight rigid aluminum housing', 'Open and closed block designs'],
             series: ['SC Series', 'SCE Series', 'SBR-UU', 'TBR-UU'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/won/won-lm-series-bushing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -581,7 +581,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Guide Pillars', 'Pneumatic Actuator Guides', 'Machine Tool Spindles', 'Automation Slides'],
             features: ['Hardness 60-64 HRC', 'Surface finish Ra 0.2µm or better', 'Tolerance g6 / h6 precision'],
             series: ['SF Solid Shaft', 'SU Stainless Shaft', 'WCS Hard Chrome', 'Custom Machined'],
-            image: '/assets/products/linear-motion-shaft.png',
+            image: '/assets/products/linear-motion-shaft.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -600,7 +600,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Packaging Machines', 'Vending Mechanisms', 'Camera Sliders', 'Pick & Place Axes'],
             features: ['Low profile cross-section', 'Smooth quiet motion', 'Adjustable preload to eliminate play'],
             series: ['SUE Series', 'SU Series', 'DSG Dual Shaft Guides'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/dual-shaft-guide.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -619,7 +619,7 @@ export const WON_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['SCARA Robot Arms', 'Automatic Tool Changers', 'Z-Axis Vertical Drives', 'Winding Machines'],
             features: ['Zero angular backlash', 'Smooth linear travel while transmitting high torque', 'Compact cylindrical nut profile'],
             series: ['SSP Series', 'SSPE Series', 'SSPF Flanged'],
-            image: '/assets/products/linear-motion-shaft.png',
+            image: '/assets/products/won/won-ball-spline.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Linear Motion Guide & Systems Master Catalogue'
@@ -656,7 +656,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Conveyors', 'Gearboxes', 'Dual Motor Drives', 'Packaging Equipment'],
             features: ['Keyway on inner race', 'Snap-ring groove on outer race for easy location', 'High overrunning speed capability'],
             series: ['ASNU 8', 'ASNU 12', 'ASNU 20', 'ASNU 40', 'ASNU 60 to 200'],
-            image: '/assets/products/one-way-clutch-bearing.png',
+            image: '/assets/products/stieber/stieber-asnu-series.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -675,7 +675,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Agricultural Machinery', 'Fitness Equipment', 'Textile Machines', 'Indexing Drives'],
             features: ['Press-fit mounting on inner and outer races', 'Compact outer diameter', 'Zero backlash engagement'],
             series: ['AS 6', 'AS 8', 'AS 12', 'AS 20', 'AS 40 to 120'],
-            image: '/assets/products/drawn-cup-needle-roller-clutch.png',
+            image: '/assets/products/stieber/stieber-as-series.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -709,7 +709,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Washing Machines', 'Lawn Mowers', 'Printers & Copiers', 'Conveyor Rollers'],
             features: ['Matches 6200 bearing outer and inner dimensions', 'Built-in ball bearing supports radial loads', 'High torque transmission through sprag profiles'],
             series: ['CSK 8', 'CSK 12', 'CSK 15', 'CSK 20', 'CSK 25', 'CSK 30', 'CSK 35', 'CSK 40'],
-            image: '/assets/products/one-way-clutch-bearing.png',
+            image: '/assets/products/stieber/stieber-csk-series.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -728,7 +728,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Gearbox Inputs', 'Pumps', 'Fan Drives', 'Industrial Blowers'],
             features: ['DIN 6885.1 keyway on inner race', 'Press-fit outer ring into housing to N6', 'Pre-greased maintenance-free execution'],
             series: ['CSK 15 P', 'CSK 20 P', 'CSK 25 P', 'CSK 30 P', 'CSK 35 P', 'CSK 40 P'],
-            image: '/assets/products/drawn-cup-needle-roller-clutch.png',
+            image: '/assets/products/stieber/stieber-csk-series.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -747,7 +747,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Agricultural Drives', 'Food Mixers', 'Conveyor Backstops', 'Textile Drives'],
             features: ['Keyway on both inner and outer ring', 'Housing tolerance K6 permissible', 'Reliable positive torque transmission'],
             series: ['CSK 15 PP', 'CSK 20 PP', 'CSK 25 PP', 'CSK 30 PP', 'CSK 35 PP', 'CSK 40 PP'],
-            image: '/assets/products/one-way-clutch-bearing.png',
+            image: '/assets/products/stieber/stieber-csk-series.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -781,7 +781,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Helicopter Drives', 'Automotive Automatic Transmissions', 'High-Speed Starters', 'Special Reducers'],
             features: ['Ultra-compact design utilizing customer parts as races', 'Highest torque capacity per unit space', 'Precision sprag contour geometry'],
             series: ['DC 22', 'DC 38', 'DC 49', 'DC 72', 'DC 100 to 240'],
-            image: '/assets/products/permaglide-dry-bush.png',
+            image: '/assets/products/permaglide-dry-bush.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -800,7 +800,7 @@ export const STIEBER_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Inclined Belt Conveyors', 'Bucket Elevators', 'Mining Conveyors', 'Pumping Stations'],
             features: ['Instantaneous automatic reverse locking', 'Massive torque capabilities up to 50,000 Nm', 'Oil lubricated sealed housings'],
             series: ['GFR 12 to 150', 'GFR..F1F2', 'RSBW 20 to 90'],
-            image: '/assets/products/one-way-clutch-bearing.png',
+            image: '/assets/products/one-way-clutch-bearing.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -838,7 +838,7 @@ export const TPI_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Electric Motors', 'Machine Spindles', 'Automotive Alternators', 'Pumps'],
             features: ['Super-finished raceways for whisper-quiet running', 'Vacuum-degassed high-carbon chromium steel', 'Tight dimensional and radial runout tolerances'],
             series: ['6000 Series', '6200 Series', '6300 Series', '6800 Series', '6900 Series'],
-            image: '/assets/products/deep-groove-ball-bearing.png',
+            image: '/assets/products/deep-groove-ball-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing',
             pdfFileName: 'All_Bearing_Product.pdf',
             pdfTitle: 'TPI All Bearing Products Catalogue'
@@ -857,7 +857,7 @@ export const TPI_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Two-Wheelers & Motorcycles', 'Home Appliances', 'Agricultural Drives', 'Conveyor Rollers'],
             features: ['Factory-lubricated with high-stability grease', 'Synthetic rubber seals resist moisture and dust', 'Extended fatigue life under adverse conditions'],
             series: ['6000-2RS', '6200-2RS', '6300-2RS', '6000-ZZ', '6200-ZZ', '6300-ZZ'],
-            image: '/assets/products/deep-groove-ball-bearing.png',
+            image: '/assets/products/deep-groove-ball-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing',
             pdfFileName: 'All_Bearing_Product.pdf',
             pdfTitle: 'TPI All Bearing Products Catalogue'
@@ -891,7 +891,7 @@ export const TPI_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Power Tools', 'Medical Handpieces', 'Drone Gimbal Drives', 'Micro Motors'],
             features: ['Bore sizes from 3mm to 9mm', 'Extreme rotational smoothness', 'Low starting and running torque'],
             series: ['608 Series', '624 Series', '625 Series', '626 Series', '688 Series'],
-            image: '/assets/products/deep-groove-ball-bearing.png',
+            image: '/assets/products/deep-groove-ball-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing',
             pdfFileName: 'All_Bearing_Product.pdf',
             pdfTitle: 'TPI Miniature & Precision Bearing Products Catalogue'
@@ -910,7 +910,7 @@ export const TPI_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['HVAC Blower Motors', 'Industrial Fan Drives', 'Submersible Pumps', 'Servo Motors'],
             features: ['100% automated vibration and noise spectrum tested', 'Premium polyurea grease for long thermal life', 'Optimized curvature and sphericity'],
             series: ['6200-EMQ', '6201-EMQ', '6202-EMQ', '6204-EMQ', '6205-EMQ', '6305-EMQ'],
-            image: '/assets/products/deep-groove-ball-bearing.png',
+            image: '/assets/products/deep-groove-ball-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1R5jv1mP7Fag6XST6d3Y-ExwuBcJAxgpH/view?usp=sharing',
             pdfFileName: 'Precision_Rolling_Bearings TPI.pdf',
             pdfTitle: 'TPI Precision Rolling Bearings Technical Catalogue'
@@ -947,7 +947,7 @@ export const HIWIN_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['CNC Machining Centers', 'Lathes & Grinders', 'Heavy Duty Automation', 'Laser Cutting'],
             features: ['Equal four-directional load ratings', 'Self-aligning capability absorbs mounting errors', 'Interchangeable block and rail system'],
             series: ['HGH 15', 'HGH 20', 'HGH 25', 'HGH 30', 'HGH 35', 'HGH 45'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/dual-shaft-guide.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -966,7 +966,7 @@ export const HIWIN_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Gantry Systems', 'Printing Machinery', 'Packaging Equipment', 'Injection Molding Robots'],
             features: ['Flange mounting flexibility', 'High rigidity under moment loads', 'Complete dust-proof end seal and scraper protection'],
             series: ['HGW 15', 'HGW 20', 'HGW 25', 'HGW 30', 'HGW 35', 'HGW 45'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/dual-shaft-guide.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -992,7 +992,7 @@ export const HIWIN_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Semiconductor Equipment', 'SMT Placement', 'PCB Drilling', 'Medical Devices'],
             features: ['Lower center of gravity for dynamic stability', 'Low assembly height', 'High moment load capacity'],
             series: ['EGH 15', 'EGH 20', 'EGH 25', 'EGW 15', 'EGW 20', 'EGW 25'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/dual-shaft-guide.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -1011,7 +1011,7 @@ export const HIWIN_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['3D Printers', 'Lab Automation', 'Optical Inspection', 'Semiconductor Handling'],
             features: ['Compact and lightweight design', 'Stainless steel anti-corrosion executions', 'Ball retainer design prevents ball drop'],
             series: ['MGN 7', 'MGN 9', 'MGN 12', 'MGN 15', 'MGW 9', 'MGW 12', 'MGW 15'],
-            image: '/assets/products/dual-shaft-guide.png',
+            image: '/assets/products/dual-shaft-guide.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -1045,7 +1045,7 @@ export const HIWIN_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['CNC Mill Feed Drives', 'Injection Molding Clamping', 'Linear Actuators', 'Pick & Place Robots'],
             features: ['High mechanical efficiency over 90%', 'Zero backlash with controlled preloading', 'High axial rigidity and smooth travel'],
             series: ['FSI Series', 'FSC Series', 'R16-05', 'R20-05', 'R25-05', 'R32-10'],
-            image: '/assets/products/linear-motion-shaft.png',
+            image: '/assets/products/linear-motion-shaft.webp',
             pdfUrl: null,
             pdfFileName: null,
             pdfTitle: null
@@ -1071,4 +1071,21 @@ export function getBrandProductTree(brandSlug: string): TreeCategory[] {
 export function getAllBrandProducts(brandSlug: string): TreeProduct[] {
   const tree = getBrandProductTree(brandSlug);
   return tree.flatMap((cat) => cat.subcategories.flatMap((sub) => sub.products));
+}
+
+export function findBrandProductById(
+  productId: string | undefined
+): { product: TreeProduct; brandSlug: string } | undefined {
+  if (!productId) return undefined;
+  for (const [brandSlug, tree] of Object.entries(BRAND_PRODUCT_TREES)) {
+    for (const cat of tree) {
+      for (const sub of cat.subcategories) {
+        const match = sub.products.find((p) => p.id === productId);
+        if (match) {
+          return { product: match, brandSlug };
+        }
+      }
+    }
+  }
+  return undefined;
 }

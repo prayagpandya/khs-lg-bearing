@@ -3,9 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   MenuIcon,
-  MoonIcon,
   SearchIcon,
-  SunIcon,
   XIcon,
   ArrowRightIcon,
   ChevronRightIcon
@@ -19,7 +17,6 @@ import { ALL_TREE_PRODUCTS, TreeProduct } from '../../data/productTree';
 import { BearingGlyph } from '../ui/BearingGlyph';
 import { WhatsAppIcon } from '../ui/SocialIcons';
 import { COMPANY_WHATSAPP_URL } from '../../data/company';
-import { useTheme } from '../../hooks/useTheme';
 import { NoProductFoundNotice } from '../ui/NoProductFoundNotice';
 
 export function Logo({ className }: { className?: string }) {
@@ -28,17 +25,15 @@ export function Logo({ className }: { className?: string }) {
       to="/"
       aria-label="KHS-LG home"
       className={cn(
-        'group inline-flex items-center transition-transform duration-300 ease-precision hover:scale-[1.02]',
+        'group inline-flex items-center transition-transform duration-300 ease-precision hover:scale-[1.03]',
         className
       )}
     >
-      <div className="khs-logo-box flex items-center justify-center rounded-md bg-black px-3 py-1.5 sm:px-3.5 sm:py-2 border border-neutral-800 shadow-sm transition-all duration-300 group-hover:border-signal/40">
-        <img
-          src="/khslogo-clean.png"
-          alt="KHS-LG"
-          className="khs-logo block h-8 w-auto object-contain object-left transition-all duration-300 drop-shadow-[0_2px_10px_rgba(245,196,0,0.22)] group-hover:drop-shadow-[0_4px_22px_rgba(245,196,0,0.45)] sm:h-10 lg:h-11"
-        />
-      </div>
+      <img
+        src="/khslogo-clean.webp"
+        alt="KHS-LG"
+        className="khs-logo block h-11 sm:h-13 lg:h-16 w-auto object-contain object-left transition-all duration-300 drop-shadow-[0_2px_10px_rgba(245,196,0,0.22)] group-hover:drop-shadow-[0_4px_22px_rgba(245,196,0,0.45)]"
+      />
     </Link>
   );
 }
@@ -56,10 +51,11 @@ export function Navbar() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const productsCloseTimer = useRef<number | null>(null);
   const brandsCloseTimer = useRef<number | null>(null);
-  const { theme, toggleTheme } = useTheme();
 
-  const isHome = location.pathname === '/';
-  const isTransparentTop = isHome && !scrolled;
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  const isHeroVideoRoute =
+    normalizedPath === '/' || normalizedPath === '/products';
+  const isTransparentTop = isHeroVideoRoute && !scrolled;
 
   // Search product matching logic
   const matchingProducts = useMemo(() => {
@@ -121,9 +117,13 @@ export function Navbar() {
   const handleProductSelect = (product: TreeProduct) => {
     setSearchOpen(false);
     setSearchQuery('');
-    navigate(
-      `/products?category=${encodeURIComponent(product.categoryId)}&sub=${encodeURIComponent(product.subcategoryId)}&product=${encodeURIComponent(product.id)}#product-${product.id}`
-    );
+    navigate('/products', {
+      state: {
+        scrollToCategory: product.categoryId,
+        scrollToSubcategory: product.subcategoryId,
+        scrollToProduct: product.id
+      }
+    });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -133,7 +133,7 @@ export function Navbar() {
       handleProductSelect(matchingProducts[0]);
     } else {
       setSearchOpen(false);
-      navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate('/products', { state: { searchQuery: searchQuery.trim() } });
     }
   };
 
@@ -382,7 +382,7 @@ export function Navbar() {
                         type="button"
                         onClick={() => {
                           setSearchOpen(false);
-                          navigate(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
+                          navigate('/products', { state: { searchQuery: searchQuery.trim() } });
                         }}
                         className="font-mono text-[10px] text-signal hover:underline inline-flex items-center gap-1"
                       >
@@ -412,7 +412,7 @@ export function Navbar() {
                               />
                             ) : (
                               <BearingGlyph
-                                type={
+                                shape={
                                   prod.id.includes('shaft') || prod.id.includes('linear')
                                     ? 'linear'
                                     : 'ball'
@@ -495,20 +495,6 @@ export function Navbar() {
             >
               <WhatsAppIcon className="h-4 w-4" aria-hidden />
             </a>
-
-            {/* Theme Toggle Button */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Toggle light and dark theme"
-              className="navbar-icon-btn flex h-9 w-9 items-center justify-center rounded-full text-steel-300 transition-colors hover:text-signal hover:bg-white/5"
-            >
-              {theme === 'dark' ? (
-                <SunIcon className="h-4 w-4" aria-hidden />
-              ) : (
-                <MoonIcon className="h-4 w-4" aria-hidden />
-              )}
-            </button>
 
             {/* Mobile Hamburger Button */}
             <button

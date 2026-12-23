@@ -22,14 +22,14 @@ export function RevealText({
   return (
     <Tag className={cn(className, 'font-display uppercase leading-[0.88]')}>
       {lines.map((line, i) =>
-      <span key={line + i} className="block overflow-hidden">
+      <span key={line + i} className="block overflow-hidden py-1.5 -my-1.5 px-2 -mx-2">
           <motion.span
           initial={{ y: '100%', opacity: 0 }}
           animate={{ y: '0%', opacity: 1 }}
           transition={{ duration: 0.62, delay: delay + i * 0.08, ease: [0.23, 1, 0.32, 1] }}
           className={cn(
             'block',
-            accentLast && i === lines.length - 1 && 'text-gradient-gold drop-shadow-[0_2px_20px_rgba(245,196,0,0.32)]',
+            accentLast && i === lines.length - 1 ? 'text-gradient-gold' : 'heading-readable-shadow',
             lineClassName
           )}>
           

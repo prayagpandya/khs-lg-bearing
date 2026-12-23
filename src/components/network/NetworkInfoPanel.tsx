@@ -9,25 +9,35 @@ type NetworkInfoPanelProps = {
 
 export function NetworkInfoPanel({ title, subtitle, detailLabel, detailValue, description, accentLabel }: NetworkInfoPanelProps) {
   return (
-    <aside className="rounded-[20px] border border-ink-700 bg-ink-950/90 p-6 shadow-[0_0_0_1px_rgba(255,245,138,0.04)] lg:p-7">
-      <div className="flex items-center justify-between gap-4 border-b border-ink-700 pb-4">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">{detailLabel}</p>
-          <h3 className="mt-2 font-display text-2xl uppercase text-steel-50">{title}</h3>
+    <div className="network-info-panel matte-glass-card rounded-[20px] p-6 sm:p-7 lg:p-8">
+      <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-5">
+        <div className="min-w-0">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-signal">
+            {detailLabel}
+          </p>
+          <h3 className="mt-2.5 font-display text-2xl sm:text-[1.85rem] font-semibold uppercase leading-snug tracking-[0.06em] text-steel-50">
+            {title}
+          </h3>
         </div>
         {accentLabel && (
-          <span className="rounded-full border border-signal/40 bg-signal/5 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-signal">
+          <span className="shrink-0 rounded-full border border-signal/45 bg-signal/10 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">
             {accentLabel}
           </span>
         )}
       </div>
 
-      <div className="mt-5 space-y-2">
-        <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-steel-500">{subtitle}</p>
-        <p className="font-display text-xl uppercase text-steel-50">{detailValue}</p>
+      <div className="mt-5 border-b border-white/10 pb-5">
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-steel-400">
+          {subtitle}
+        </p>
+        <p className="mt-2 font-display text-xl sm:text-2xl font-semibold uppercase leading-snug tracking-[0.06em] text-steel-50">
+          {detailValue}
+        </p>
       </div>
 
-      <p className="mt-6 text-sm leading-relaxed text-steel-400">{description}</p>
-    </aside>
+      <p className="mt-5 text-sm sm:text-[15px] leading-relaxed tracking-[0.01em] text-steel-300">
+        {description}
+      </p>
+    </div>
   );
 }

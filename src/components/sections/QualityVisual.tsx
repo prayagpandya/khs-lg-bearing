@@ -10,7 +10,7 @@ export function QualityVisual({ mode = 'inspection', className }: { mode?: 'hero
   const isInspection = mode === 'inspection';
 
   return (
-    <div ref={ref} className={cn('relative min-h-[360px] overflow-hidden border border-ink-700 bg-ink-950 sm:min-h-[460px]', className)} aria-label={`${mode} bearing visual`}>
+    <div ref={ref} className={cn('matte-glass-card relative min-h-[360px] overflow-hidden rounded-2xl sm:min-h-[460px]', className)} aria-label={`${mode} bearing visual`}>
       <div className="industrial-grid absolute inset-0 opacity-30" aria-hidden />
       {near && <BearingScene className="absolute inset-0" spin={isEngineering ? 0.28 : 0.38} explode={isEngineering ? 0.48 : 0} scan={isInspection ? 0.7 : 0} rings={1} cameraZ={isEngineering ? 4.8 : 4.5} cameraY={0.75} grid={false} particles={false} fallbackLabel="Bearing visual loading" />}
       {isInspection && <div className="quality-scan-line absolute inset-x-8 top-1/2 h-px bg-signal/80 shadow-[0_0_18px_rgba(255,245,138,0.8)] sm:inset-x-16" aria-hidden />}

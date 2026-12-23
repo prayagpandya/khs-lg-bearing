@@ -58,12 +58,12 @@ export const brands: BrandDefinition[] = [
     ],
     categoriesHeading: 'IKO product categories',
     categories: [
-      { name: 'Needle roller bearings', description: 'Compact rolling solutions for applications with limited radial space.', image: '/assets/products/machined-needle-roller-bearing.png' },
-      { name: 'Cam & roller followers', description: 'Track-running components for controlled linear or oscillating motion.', image: '/assets/products/track-roller-bearing-stud-yoke.png' },
-      { name: 'Spherical plain bearings', description: 'Articulating bearing solutions for alignment and oscillating movement.', image: '/assets/products/radial-spherical-plain-bearing.png' },
-      { name: 'Linear motion bearings', description: 'Guided movement components for precise machine travel.', image: '/assets/products/linear-motion-bearing.png' },
-      { name: 'Rod end bearings', description: 'Compact joint components for linkages and adjustable mechanisms.', image: '/rod-end.png' },
-      { name: 'Cylindrical roller bearings', description: 'Radial load support for demanding industrial assemblies.', image: '/assets/products/cylindrical-roller-bearing.png' }
+      { name: 'Needle roller bearings', description: 'Compact rolling solutions for applications with limited radial space.', image: '/assets/products/iko/iko-machined-needle-roller-bearing.webp' },
+      { name: 'Cam & roller followers', description: 'Track-running components for controlled linear or oscillating motion.', image: '/assets/products/iko/iko-cam-follower-stud.webp' },
+      { name: 'Spherical plain bearings', description: 'Articulating bearing solutions for alignment and oscillating movement.', image: '/assets/products/iko/iko-spherical-bushing.webp' },
+      { name: 'Linear motion bearings', description: 'Guided movement components for precise machine travel.', image: '/assets/products/iko/iko-linear-bushing.webp' },
+      { name: 'Rod end bearings', description: 'Compact joint components for linkages and adjustable mechanisms.', image: '/assets/products/iko/iko-rod-end-bearings.webp' },
+      { name: 'Cylindrical roller bearings', description: 'Radial load support for demanding industrial assemblies.', image: '/assets/products/iko/iko-thrust-roller-bearing.webp' }
     ],
     whyHeading: 'Why IKO?',
     features: [
@@ -76,11 +76,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'IKO applications',
     applications: ['Automation', 'Robotics', 'Machine tools', 'Packaging machinery', 'Semiconductor equipment', 'Medical equipment', 'Printing machinery', 'Precision machinery'],
-    applicationImage: '/assets/products/linear-motion-shaft-with-support.png',
+    applicationImage: '/assets/products/iko/iko-linear-guideway-rails.webp',
     ctaHeading: 'Looking for an IKO product or series?',
     ctaDescription: 'Send us the IKO part number or your application requirement and our team can help you identify the appropriate product or series.',
     productLabel: 'Needle roller / linear motion',
-    productImage: '/assets/products/needle-roller-and-cage-assembly.png'
+    productImage: '/assets/products/iko/iko-combined-needle-roller-bearing.webp'
   },
   {
     slug: 'won',
@@ -102,14 +102,14 @@ export const brands: BrandDefinition[] = [
     ],
     categoriesHeading: 'WON product categories',
     categories: [
-      { name: 'Super ball bush', description: 'Recirculating ball bushing assemblies for guided linear travel.', image: '/assets/products/linear-motion-bearing.png' },
-      { name: 'Linear motion shafts', description: 'Precision shafts designed to work with linear bearing systems.', image: '/assets/products/linear-motion-shaft.png' },
-      { name: 'Slide units', description: 'Ready-to-integrate units for compact guided movement.', image: '/assets/products/dual-shaft-guide.png' },
-      { name: 'Cross roller guideways', description: 'Rigid guidance for accurate positioning and controlled travel.', image: '/assets/products/dual-shaft-guide.png' },
-      { name: 'Linear ball bushings', description: 'Low-friction linear supports for automation equipment.', image: '/assets/products/linear-motion-bearing.png' },
-      { name: 'TR guide ways', description: 'Guided motion components for precision machinery assemblies.', image: '/assets/products/linear-motion-shaft-with-support.png' },
-      { name: 'Compact ball splines', description: 'Linear and rotary motion capability in a compact profile.', image: '/assets/products/linear-motion-shaft.png' },
-      { name: 'Housing type ball bushings', description: 'Housed linear bearings for simplified machine integration.', image: '/assets/products/dual-shaft-guide.png' }
+      { name: 'Super ball bush', description: 'Recirculating ball bushing assemblies for guided linear travel.', image: '/assets/products/won/won-super-ball-bushing.webp' },
+      { name: 'Linear motion shafts', description: 'Precision shafts designed to work with linear bearing systems.', image: '/assets/products/linear-motion-shaft.webp' },
+      { name: 'Slide units', description: 'Ready-to-integrate units for compact guided movement.', image: '/assets/products/dual-shaft-guide.webp' },
+      { name: 'Cross roller guideways', description: 'Rigid guidance for accurate positioning and controlled travel.', image: '/assets/products/won/won-cross-roller-guides.webp' },
+      { name: 'Linear ball bushings', description: 'Low-friction linear supports for automation equipment.', image: '/assets/products/won/won-lm-series-bushing.webp' },
+      { name: 'TR guide ways', description: 'Guided motion components for precision machinery assemblies.', image: '/assets/products/linear-motion-shaft-with-support.webp' },
+      { name: 'Compact ball splines', description: 'Linear and rotary motion capability in a compact profile.', image: '/assets/products/won/won-ball-spline.webp' },
+      { name: 'Housing type ball bushings', description: 'Housed linear bearings for simplified machine integration.', image: '/assets/products/won/won-lm-series-bushing.webp' }
     ],
     whyHeading: 'Why WON?',
     features: [
@@ -122,11 +122,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'WON applications',
     applications: ['Automation', 'Robotics', 'Machine tools', 'Packaging machinery', 'Semiconductor equipment', 'Electronics manufacturing', 'Medical equipment', 'Precision machinery'],
-    applicationImage: '/assets/products/dual-shaft-guide.png',
+    applicationImage: '/assets/products/won/won-cross-roller-guides.webp',
     ctaHeading: 'Looking for a WON product or series?',
     ctaDescription: 'Send us the WON part number, shaft size or application requirement and our team can help identify the appropriate product or series.',
     productLabel: 'Linear motion guide',
-    productImage: '/assets/products/linear-motion-bearing.png'
+    productImage: '/assets/products/won/won-super-ball-bushing.webp'
   },
   {
     slug: 'stieber',
@@ -148,12 +148,12 @@ export const brands: BrandDefinition[] = [
     ],
     categoriesHeading: 'STIEBER product series',
     categories: [
-      { name: 'ASNU series', description: 'Overrunning clutch solutions for controlled one-way torque transmission.', image: '/assets/products/one-way-clutch-bearing.png' },
-      { name: 'AS series', description: 'Freewheel components for industrial drive and indexing applications.', image: '/assets/products/drawn-cup-needle-roller-clutch.png' },
-      { name: 'CSK series', description: 'Compact clutch formats for integrated machine arrangements.', image: '/assets/products/one-way-clutch-bearing.png' },
-      { name: 'CSK P series', description: 'Protected freewheel configurations for selected drive applications.', image: '/assets/products/drawn-cup-needle-roller-clutch.png' },
-      { name: 'CSK PP series', description: 'Sealed options for applications requiring additional protection.', image: '/assets/products/one-way-clutch-bearing.png' },
-      { name: 'DC series', description: 'Industrial clutch solutions for demanding torque transmission requirements.', image: '/assets/products/permaglide-dry-bush.png' }
+      { name: 'ASNU series', description: 'Overrunning clutch solutions for controlled one-way torque transmission.', image: '/assets/products/stieber/stieber-asnu-series.webp' },
+      { name: 'AS series', description: 'Freewheel components for industrial drive and indexing applications.', image: '/assets/products/stieber/stieber-as-series.webp' },
+      { name: 'CSK series', description: 'Compact clutch formats for integrated machine arrangements.', image: '/assets/products/stieber/stieber-csk-series.webp' },
+      { name: 'CSK P series', description: 'Protected freewheel configurations for selected drive applications.', image: '/assets/products/stieber/stieber-csk-series.webp' },
+      { name: 'CSK PP series', description: 'Sealed options for applications requiring additional protection.', image: '/assets/products/stieber/stieber-csk-series.webp' },
+      { name: 'DC series', description: 'Industrial clutch solutions for demanding torque transmission requirements.', image: '/assets/products/permaglide-dry-bush.webp' }
     ],
     whyHeading: 'Why STIEBER?',
     features: [
@@ -166,11 +166,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'STIEBER applications',
     applications: ['Conveyors', 'Gearboxes', 'Industrial drives', 'Material handling', 'Mining equipment', 'Packaging machinery', 'Machine tools', 'Fans & blowers', 'Heavy machinery', 'Automation systems'],
-    applicationImage: '/assets/products/drawn-cup-needle-roller-clutch.png',
+    applicationImage: '/assets/products/stieber/stieber-as-series.webp',
     ctaHeading: 'Looking for a STIEBER product or series?',
     ctaDescription: 'Send us the Stieber part number, torque requirement or application details and our team can help identify the appropriate product or series.',
     productLabel: 'Freewheel / clutch',
-    productImage: '/assets/products/one-way-clutch-bearing.png'
+    productImage: '/assets/products/stieber/stieber-asnu-series.webp'
   },
   {
     slug: 'tpi',
@@ -192,12 +192,12 @@ export const brands: BrandDefinition[] = [
     ],
     categoriesHeading: 'TPI product categories',
     categories: [
-      { name: 'Deep groove ball bearings', description: 'Versatile rolling bearings supporting radial and light axial loads at high speeds.', image: '/assets/products/deep-groove-ball-bearing.png' },
-      { name: 'Miniature ball bearings', description: 'Compact precision bearings for small motors, instruments, and precision drives.', image: '/assets/products/deep-groove-ball-bearing.png' },
-      { name: 'Shielded & sealed bearings', description: 'Pre-lubricated bearings with rubber seals or steel shields for maintenance-free life.', image: '/assets/products/deep-groove-ball-bearing.png' },
-      { name: 'Angular contact bearings', description: 'Combined radial and axial load capacity for high-speed machine spindles.', image: '/assets/products/angular-contact-ball-bearing.png' },
-      { name: 'Self-aligning ball bearings', description: 'Accommodates shaft deflection and mounting misalignments smoothly.', image: '/assets/products/self-aligning-ball-bearing.png' },
-      { name: 'EMQ electric motor bearings', description: 'Specially tested for whisper-quiet vibration levels and motor reliability.', image: '/assets/products/deep-groove-ball-bearing.png' }
+      { name: 'Deep groove ball bearings', description: 'Versatile rolling bearings supporting radial and light axial loads at high speeds.', image: '/assets/products/deep-groove-ball-bearing.webp' },
+      { name: 'Miniature ball bearings', description: 'Compact precision bearings for small motors, instruments, and precision drives.', image: '/assets/products/deep-groove-ball-bearing.webp' },
+      { name: 'Shielded & sealed bearings', description: 'Pre-lubricated bearings with rubber seals or steel shields for maintenance-free life.', image: '/assets/products/deep-groove-ball-bearing.webp' },
+      { name: 'Angular contact bearings', description: 'Combined radial and axial load capacity for high-speed machine spindles.', image: '/assets/products/precision-angular-contact-bearing.webp' },
+      { name: 'Self-aligning ball bearings', description: 'Accommodates shaft deflection and mounting misalignments smoothly.', image: '/assets/products/self-aligning-ball-bearing.webp' },
+      { name: 'EMQ electric motor bearings', description: 'Specially tested for whisper-quiet vibration levels and motor reliability.', image: '/assets/products/deep-groove-ball-bearing.webp' }
     ],
     whyHeading: 'Why TPI?',
     features: [
@@ -210,11 +210,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'TPI applications',
     applications: ['Electric Motors', 'Automotive Alternators & Starters', 'Motorcycles & Two-Wheelers', 'Industrial Fans & Blowers', 'Power Tools', 'Pumps & Compressors', 'Home Appliances', 'Agricultural Equipment'],
-    applicationImage: '/assets/products/deep-groove-ball-bearing.png',
+    applicationImage: '/assets/products/deep-groove-ball-bearing.webp',
     ctaHeading: 'Looking for a TPI bearing specification?',
     ctaDescription: 'Send us the TPI part number or dimensional requirement (bore, OD, width) and our technical team will quote competitive prices with prompt delivery.',
     productLabel: 'Deep groove ball bearing',
-    productImage: '/assets/products/deep-groove-ball-bearing.png'
+    productImage: '/assets/products/deep-groove-ball-bearing.webp'
   },
   {
     slug: 'hiwin',
@@ -236,12 +236,12 @@ export const brands: BrandDefinition[] = [
     ],
     categoriesHeading: 'HIWIN product categories',
     categories: [
-      { name: 'Heavy load linear guides (HG)', description: 'Four-row circular-arc groove design with high rigidity and high load ratings.', image: '/assets/products/dual-shaft-guide.png' },
-      { name: 'Low profile linear guides (EG)', description: 'Compact low assembly height for space-constrained automated machinery.', image: '/assets/products/dual-shaft-guide.png' },
-      { name: 'Miniature linear guides (MG)', description: 'Compact Gothic-arch contact linear rails for medical and semiconductor equipment.', image: '/assets/products/dual-shaft-guide.png' },
-      { name: 'Precision ground ballscrews', description: 'High-lead ground ballscrews for high-speed, high-precision positioning.', image: '/assets/products/linear-motion-shaft.png' },
-      { name: 'Rolled ballscrews', description: 'Cost-effective high-efficiency ballscrew assemblies for general automation.', image: '/assets/products/linear-motion-shaft.png' },
-      { name: 'Linear motion blocks & carriages', description: 'Interchangeable block designs with flange and square block formats.', image: '/assets/products/linear-motion-bearing.png' }
+      { name: 'Heavy load linear guides (HG)', description: 'Four-row circular-arc groove design with high rigidity and high load ratings.', image: '/assets/products/dual-shaft-guide.webp' },
+      { name: 'Low profile linear guides (EG)', description: 'Compact low assembly height for space-constrained automated machinery.', image: '/assets/products/dual-shaft-guide.webp' },
+      { name: 'Miniature linear guides (MG)', description: 'Compact Gothic-arch contact linear rails for medical and semiconductor equipment.', image: '/assets/products/dual-shaft-guide.webp' },
+      { name: 'Precision ground ballscrews', description: 'High-lead ground ballscrews for high-speed, high-precision positioning.', image: '/assets/products/linear-motion-shaft.webp' },
+      { name: 'Rolled ballscrews', description: 'Cost-effective high-efficiency ballscrew assemblies for general automation.', image: '/assets/products/linear-motion-shaft.webp' },
+      { name: 'Linear motion blocks & carriages', description: 'Interchangeable block designs with flange and square block formats.', image: '/assets/products/linear-motion-bearing.webp' }
     ],
     whyHeading: 'Why HIWIN?',
     features: [
@@ -254,11 +254,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'HIWIN applications',
     applications: ['CNC Machine Tools', 'Industrial Automation', 'Semiconductor Assembly', 'Robotics & Pick-and-Place', 'Packaging Machinery', 'Medical Equipment', 'Laser Cutting Machines', '3D Printing'],
-    applicationImage: '/assets/products/dual-shaft-guide.png',
+    applicationImage: '/assets/products/dual-shaft-guide.webp',
     ctaHeading: 'Need HIWIN rails, blocks, or ballscrews?',
     ctaDescription: 'Share your HIWIN block/rail model (e.g., HGH, HGW, EGH, MGN) or travel stroke length and our team will provide prompt pricing and availability.',
     productLabel: 'Linear guideway & block',
-    productImage: '/assets/products/dual-shaft-guide.png'
+    productImage: '/assets/products/dual-shaft-guide.webp'
   }
 ];
 

@@ -531,7 +531,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Semiconductor inspection stages', 'Optical measuring equipment', 'Precision EDM machine tables'],
             features: ['Extremely high rigidity and load capacity', 'Zero stick-slip and sub-micron positioning accuracy', 'Cage creep prevention options'],
             series: ['CB Series', 'CS Series', 'VR Series', 'Cross Roller Table Series'],
-            image: bearingImages['linear-motion-bearings'],
+            image: '/assets/products/cross-roller-guideway.webp',
             pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
             pdfFileName: 'won-catalogue.pdf',
             pdfTitle: 'WON ST Crossed Roller Guideway Catalogue'
@@ -792,7 +792,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Agricultural conveyors & harvesting equipment', 'Mining conveyor pulleys', 'Food processing lines'],
             features: ['Self-aligning spherical insert', 'Set-screw or eccentric locking collar', 'Pre-lubricated with grease fitting'],
             series: ['UCP Series', 'UCF Series', 'UCFL Series', 'UCT Series'],
-            image: bearingImages['pillow-block-bearings'],
+            image: '/assets/products/heavy-duty-pillow-block-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing',
             pdfFileName: 'Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf',
             pdfTitle: 'KHS-LG Bearing Units & Housings Catalogue'
@@ -811,7 +811,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Quarry stone crushers', 'Ball mill countershafts', 'Heavy industrial blowers'],
             features: ['High-grade grey or spheroidal graphite cast iron', 'Multiple labyrinth and taconite seal options', 'Split housing for easy bearing replacement'],
             series: ['SNL Series', 'SNH Series', 'SAF Series'],
-            image: bearingImages['pillow-block-bearings'],
+            image: '/assets/products/heavy-duty-pillow-block-bearing.webp',
             pdfUrl: 'https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing',
             pdfFileName: 'Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf',
             pdfTitle: 'KHS-LG Heavy Duty Pillow Block Bearings Catalogue'
@@ -917,7 +917,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Industrial pump & compressor drives', 'Ventilation blowers', 'Crushers & agricultural machinery'],
             features: ['High tensile cords resist stretching', 'Anti-static, oil and heat resistant jacket', 'Matched set precision'],
             series: ['A Section', 'B Section', 'C Section', 'D Section'],
-            image: '/assets/products/v-belt.png',
+            image: '/assets/products/v-belt.webp',
             pdfUrl: 'https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing',
             pdfFileName: 'KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf',
             pdfTitle: 'KHS-LG Industrial V-Belts & Timing Belts Technical Brochure'
@@ -936,7 +936,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Automotive engine front accessories', 'Heavy machine tool drives', 'High-speed blowers'],
             features: ['Molded cogs allow small pulley diameters', 'Raw edge sidewalls provide superior grip', 'Lower operating temperature'],
             series: ['SPZ Section', 'SPA Section', 'SPB Section', 'SPC Section'],
-            image: '/assets/products/v-belt.png',
+            image: '/assets/products/v-belt.webp',
             pdfUrl: 'https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing',
             pdfFileName: 'KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf',
             pdfTitle: 'KHS-LG Wedge Cogged V-Belts Technical Brochure'
@@ -955,7 +955,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Automotive serpentine drives', 'Washing machines & appliances', 'High-speed industrial machinery'],
             features: ['Exceptional flexibility over backside idlers', 'High power transmission per unit width', 'Quiet and smooth operation'],
             series: ['PH', 'PJ', 'PK', 'PL', 'PM'],
-            image: '/assets/products/v-belt.png',
+            image: '/assets/products/v-belt.webp',
             pdfUrl: 'https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing',
             pdfFileName: 'KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf',
             pdfTitle: 'KHS-LG Poly-Ribbed V-Belts Technical Brochure'
@@ -981,7 +981,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Automotive camshaft timing', 'Textile spinning synchronization', 'Packaging machines'],
             features: ['Zero slip positive engagement', 'No lubrication required', 'Curvilinear tooth profiles (HTD / STD)'],
             series: ['HTD (3M, 5M, 8M, 14M)', 'STD', 'Trapezoidal (XL, L, H, XH)'],
-            image: '/assets/products/timing-belt.png',
+            image: '/assets/products/timing-belt.webp',
             pdfUrl: 'https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing',
             pdfFileName: 'KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf',
             pdfTitle: 'KHS-LG Rubber Timing Belts Technical Brochure'
@@ -1000,7 +1000,7 @@ export const PRODUCT_CATEGORIES_TREE: TreeCategory[] = [
             applications: ['Clean-room automation', 'Conveyor flight positioning', 'Linear actuator drives'],
             features: ['Steel cord tension members for high tensile modulus', 'Clean, dust-free polyurethane compound', 'Available open-ended or truly endless'],
             series: ['T5', 'T10', 'AT5', 'AT10', 'AT20'],
-            image: '/assets/products/timing-belt.png',
+            image: '/assets/products/timing-belt.webp',
             pdfUrl: 'https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing',
             pdfFileName: 'KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf',
             pdfTitle: 'KHS-LG Polyurethane Timing Belts Technical Brochure'

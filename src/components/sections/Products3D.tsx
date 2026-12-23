@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRightIcon } from 'lucide-react';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Reveal } from '../ui/RevealText';
+import { AmbientLivingArc } from '../ui/AmbientLivingArc';
 
 interface FeaturedProduct {
   name: string;
@@ -19,54 +20,54 @@ const FEATURED_HOMEPAGE_PRODUCTS: FeaturedProduct[] = [
     code: 'LNS',
     category: 'Linear Motion',
     motion: 'Precision Stroke',
-    image: '/assets/products/linear-motion-shaft-with-support.png',
+    image: '/assets/products/linear-motion-shaft-with-support.webp',
     short: 'Hard-chrome induction-hardened linear shafts and supported rail systems engineered for maximum stiffness and low runout.',
-    link: '/products?category=linear-shafts'
+    link: '/products/shafts-with-support'
   },
   {
     name: 'Linear Motion Bearings',
     code: 'LMB',
     category: 'Linear Motion',
     motion: 'Linear Travel',
-    image: '/assets/products/linear-motion-bearing.png',
+    image: '/assets/products/linear-motion-bearing.webp',
     short: 'Recirculating linear ball bushings engineered for smooth, low-friction axial travel in precision automation and machine tools.',
-    link: '/products?category=linear-motion'
+    link: '/products/linear-motion-bearings'
   },
   {
     name: 'Spherical Roller Bearings',
     code: 'SRB',
     category: 'Bearings',
     motion: 'Self-Aligning',
-    image: '/assets/products/spherical-roller-bearing.png',
+    image: '/assets/products/spherical-roller-bearing.webp',
     short: 'Heavy-duty self-aligning double-row roller bearings engineered to absorb severe radial shock loads and shaft misalignment.',
-    link: '/products?category=rolling-bearings'
+    link: '/products/spherical-roller-bearings'
   },
   {
     name: 'Pillow Block Bearings',
     code: 'PBB',
     category: 'Bearing Units',
     motion: 'Mounted Unit',
-    image: '/assets/products/pillow-block-bearing.png',
+    image: '/assets/products/pillow-block-bearing.webp',
     short: 'Rigid cast-iron housing units with self-aligning insert bearings, built for continuous operation across conveyors and drive shafts.',
-    link: '/products?category=bearing-units-housings'
+    link: '/products/pillow-block-bearings'
   },
   {
     name: 'Deep Groove Ball Bearings',
     code: 'DGBB',
     category: 'Bearings',
     motion: 'High Speed',
-    image: '/assets/products/deep-groove-ball-bearing.png',
+    image: '/assets/products/deep-groove-ball-bearing.webp',
     short: 'Precision chrome ball bearings running quietly at high rotational velocities while carrying radial and moderate axial thrust.',
-    link: '/products?category=rolling-bearings&sub=ball-bearings'
+    link: '/products/deep-groove-ball-bearings'
   },
   {
     name: 'Taper Roller Bearings',
     code: 'TRB',
     category: 'Bearings',
     motion: 'Combined Load',
-    image: '/assets/products/taper-roller-bearing.png',
+    image: '/assets/products/taper-roller-bearing.webp',
     short: 'High-capacity tapered roller cup-and-cone assemblies engineered for combined radial and axial thrust in gearboxes and vehicle axles.',
-    link: '/products?category=rolling-bearings'
+    link: '/products/taper-roller-bearings'
   }
 ];
 
@@ -77,10 +78,12 @@ export function Products3D({ limit = 6 }: { limit?: number }) {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="relative border-t border-ink-700 bg-ink-900 py-12 lg:py-20">
-      
-      <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+      className="relative overflow-visible py-12 lg:py-20"
+    >
+      {/* Living Ambient Golden Arc Background — Multi-Ring for Tall Portfolio Section */}
+      <AmbientLivingArc variant="double" glowDelay="-3.0s" />
+
+      <div className="relative z-[2] mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             code="03 / Range"
@@ -101,20 +104,22 @@ export function Products3D({ limit = 6 }: { limit?: number }) {
           ))}
         </ul>
 
-        {/* SHOW ALL PRODUCTS CTA directly underneath */}
+        {/* SHOW ALL PRODUCTS CTA directly underneath with increased gap and high contrast text */}
         <div className="mt-14 flex flex-col items-center justify-center text-center">
           <Reveal delay={0.15}>
             <Link
               to="/products"
               data-cursor="open"
-              className="group inline-flex items-center gap-3 border border-signal bg-signal px-9 py-4 font-display text-sm font-bold uppercase tracking-[0.16em] text-ink-950 shadow-[0_0_20px_rgba(245,196,0,0.3)] transition-all duration-300 hover:bg-signal-bright hover:shadow-[0_0_30px_rgba(245,196,0,0.55)] hover:scale-[1.02]">
+              className="group inline-flex items-center gap-3 rounded-xl border border-signal bg-signal px-9 py-4 font-display text-sm font-bold uppercase tracking-[0.16em] text-ink-950 shadow-[0_0_20px_rgba(245,196,0,0.3)] transition-all duration-300 hover:bg-signal-bright hover:shadow-[0_0_30px_rgba(245,196,0,0.55)] hover:scale-[1.02]">
               Show All Products
               <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 ease-precision group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
           </Reveal>
-          <p className="mt-3 font-mono text-xs uppercase tracking-tech text-steel-400">
-            Explore the complete 13,500+ KHS-LG SKU range
-          </p>
+          <div className="mt-8 sm:mt-10">
+            <span className="inline-block font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-white font-bold drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] bg-black/75 px-5 py-2 rounded-full border border-white/15 backdrop-blur-md">
+              Explore the complete 13,500+ KHS-LG SKU range
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -122,21 +127,31 @@ export function Products3D({ limit = 6 }: { limit?: number }) {
 }
 
 function FeaturedCard({ product, index }: { product: FeaturedProduct; index: number }) {
+  const navigate = useNavigate();
   return (
-    <li className="group relative flex h-full flex-col justify-between border border-ink-800 bg-ink-950 p-7 transition-all duration-300 hover:border-signal/50 hover:bg-ink-900/90 lg:p-8">
+    <li
+      role="link"
+      tabIndex={0}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest('a')) return;
+        navigate(product.link);
+      }}
+      onKeyDown={(e) => {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          navigate(product.link);
+        }
+      }}
+      className="matte-glass-card group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 cursor-pointer lg:p-8"
+    >
       <Reveal delay={Math.min(index * 0.05, 0.25)} className="flex h-full flex-col justify-between">
         <div>
-          {/* Card Top: Code and Motion Badge */}
+          {/* Card Top: Category and Motion Type (Yellow acronym codes removed) */}
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="border border-signal/40 bg-signal/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-tech text-signal">
-                {product.code}
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-tech text-steel-500">
-                {product.category}
-              </span>
-            </div>
-            <span className="font-mono text-[9px] uppercase tracking-tech text-steel-400">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-tech text-steel-200">
+              {product.category}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-tech text-steel-300">
               {product.motion}
             </span>
           </div>
@@ -144,10 +159,7 @@ function FeaturedCard({ product, index }: { product: FeaturedProduct; index: num
           {/* Centered Uniform Product Image Container */}
           <div className="relative mx-auto my-7 flex h-44 w-44 items-center justify-center transition-transform duration-500 ease-precision group-hover:-translate-y-2 group-hover:scale-[1.06] sm:h-48 sm:w-48">
             <div
-              className="absolute inset-0 rounded-full opacity-0 blur-xl transition-opacity duration-500 ease-precision group-hover:opacity-100"
-              style={{
-                background: 'radial-gradient(circle, rgba(245,196,0,0.20) 0%, transparent 68%)'
-              }}
+              className="pointer-events-none absolute h-36 w-36 rounded-full bg-[#F5C400] opacity-15 blur-2xl transition-opacity duration-500 ease-precision group-hover:opacity-30"
               aria-hidden
             />
             <img
@@ -159,10 +171,10 @@ function FeaturedCard({ product, index }: { product: FeaturedProduct; index: num
           </div>
 
           {/* Title & Short Description */}
-          <h3 className="font-display text-2xl font-bold uppercase leading-tight text-steel-50 transition-colors duration-300 group-hover:text-signal">
+          <h3 className="font-display text-2xl font-bold uppercase leading-tight text-white transition-colors duration-300 group-hover:text-signal">
             {product.name}
           </h3>
-          <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel-400">
+          <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-steel-200">
             {product.short}
           </p>
         </div>

@@ -16,12 +16,15 @@ import indiaOfficial from '../../data/india-official.json';
 const RADIUS = 1.25;
 const HOME = markets.find((m) => m.country === 'India');
 
-// Exact Mumbai coordinates (19.0760° N, 72.8777° E)
+// Exact Mumbai coordinates (19.0760° N, 72.8777° E) and India geographic center (21.0° N, 78.5° E)
 const MUMBAI_LAT = HOME?.lat ?? 19.0760;
 const MUMBAI_LON = HOME?.lon ?? 72.8777;
+const INDIA_VIEW_LAT = 21.0;
+const INDIA_VIEW_LON = 78.5;
 
-// Exact rotation values to place Mumbai at the dead center (0, 0) in 'XYZ' order
-const MUMBAI_ROT_Y = ((-MUMBAI_LON - 90) * Math.PI) / 180;
+// Exact rotation values to place India squarely at the dead center (0, 0) in 'XYZ' order on arrival
+const INDIA_ROT_Y = ((-INDIA_VIEW_LON - 90) * Math.PI) / 180;
+const INDIA_ROT_X = (INDIA_VIEW_LAT * Math.PI) / 180;
 const MUMBAI_ROT_X = (MUMBAI_LAT * Math.PI) / 180;
 
 /**
@@ -132,20 +135,22 @@ function createEarthTexture(): THREE.CanvasTexture {
 
 export interface GlobeProps {
   className?: string;
+  active?: boolean;
   hoveredCountry?: string | null;
   onHoverCountry?: (country: string | null) => void;
 }
 
 /**
  * Realistic industrial slate globe:
- * - Default position: Mumbai, India perfectly in the center (0, 0)
+ * - Default position when user reaches section: India squarely in the center (0, 0)
  * - Source location accurately set to Mumbai (19.076° N, 72.878° E)
  * - Entire Jammu, Kashmir & Ladakh seamlessly shown as India
- * - Holds center position initially, then smoothly rotates horizontally
+ * - Holds on India initially when scrolled into view, then smoothly starts rotating
  * - 360° movable via mouse/touch drag
  */
-export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps) {
+export function Globe({ className, active = true, hoveredCountry, onHoverCountry }: GlobeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<boolean>(active);
   const hoveredRef = useRef<string | null>(hoveredCountry ?? null);
   const onHoverCountryRef = useRef(onHoverCountry);
 
@@ -156,6 +161,10 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
   const tagTitleRef = useRef<HTMLParagraphElement>(null);
   const tagSubRef = useRef<HTMLParagraphElement>(null);
   const tagIndicatorRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
 
   useEffect(() => {
     hoveredRef.current = hoveredCountry ?? null;
@@ -181,8 +190,8 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
     const group = new THREE.Group();
     group.rotation.order = 'XYZ';
     group.position.set(0, 0, 0);
-    // Initial rotation places Mumbai squarely in the front center (0, 0)
-    group.rotation.set(MUMBAI_ROT_X, MUMBAI_ROT_Y, 0);
+    // Initial rotation places India squarely in the front center (0, 0)
+    group.rotation.set(INDIA_ROT_X, INDIA_ROT_Y, 0);
     ctx.scene.add(group);
 
     const earthTexture = createEarthTexture();
@@ -208,52 +217,52 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
     });
     materials.push(arcMat);
 
-    // Destination markers: Natural metallic steel core with subtle gold aura
-    const destNodeGeo = new THREE.SphereGeometry(0.024, 12, 12);
+    // Destination markers: Ultra-clean minimal precision pinpoints (Zero clutter)
+    const destNodeGeo = new THREE.SphereGeometry(0.0075, 12, 12);
     const destNodeMat = new THREE.MeshStandardMaterial({
-      color: '#E2E8F0',
-      metalness: 0.8,
-      roughness: 0.25,
+      color: '#FFFFFF',
+      metalness: 0.9,
+      roughness: 0.2,
       emissive: '#F5C400',
-      emissiveIntensity: 0.3
+      emissiveIntensity: 0.6
     });
-    const destHaloGeo = new THREE.SphereGeometry(0.046, 12, 12);
+    const destHaloGeo = new THREE.SphereGeometry(0.012, 12, 12);
     const destHaloMat = new THREE.MeshBasicMaterial({
       color: '#F5C400',
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.22,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     geometries.push(destNodeGeo, destHaloGeo);
     materials.push(destNodeMat, destHaloMat);
 
-    // Mumbai source origin hub: Radiant Electric Cyan beacon (High-contrast against gold arcs)
-    const hubNodeGeo = new THREE.SphereGeometry(0.058, 24, 24);
+    // Mumbai source origin hub: Tight minimal luminous cyan pinpoint
+    const hubNodeGeo = new THREE.SphereGeometry(0.011, 16, 16);
     const hubNodeMat = new THREE.MeshStandardMaterial({
       color: '#00F0FF',
-      metalness: 0.2,
-      roughness: 0.1,
-      emissive: '#00E5FF',
-      emissiveIntensity: 1.8
+      metalness: 0.3,
+      roughness: 0.15,
+      emissive: '#00F0FF',
+      emissiveIntensity: 0.9
     });
-    const hubHaloGeo = new THREE.SphereGeometry(0.14, 24, 24);
+    const hubHaloGeo = new THREE.SphereGeometry(0.018, 16, 16);
     const hubHaloMat = new THREE.MeshBasicMaterial({
       color: '#00F0FF',
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.35,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
     geometries.push(hubNodeGeo, hubHaloGeo);
     materials.push(hubNodeMat, hubHaloMat);
 
-    // Dynamic pulsing radar ring around Mumbai source origin
-    const pulseRingGeo = new THREE.RingGeometry(0.045, 0.075, 32);
+    // Subtle localized pulse radar ring anchored tightly around Mumbai
+    const pulseRingGeo = new THREE.RingGeometry(0.011, 0.018, 32);
     const pulseRingMat = new THREE.MeshBasicMaterial({
       color: '#00F0FF',
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.45,
       side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false
@@ -265,12 +274,22 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
     pulseRing.lookAt(origin.clone().multiplyScalar(2));
     group.add(pulseRing);
 
+    // Invisible hit-sphere to keep hover detection effortless and smooth without visual clutter
+    const hitGeo = new THREE.SphereGeometry(0.032, 8, 8);
+    const hitMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false
+    });
+    geometries.push(hitGeo);
+    materials.push(hitMat);
 
     // Track market meshes for raycasting and dynamic front-facing focus
     const nodeItems: {
       market: (typeof markets)[0];
       node: THREE.Mesh;
       halo: THREE.Mesh;
+      hitMesh: THREE.Mesh;
       isHome: boolean;
     }[] = [];
 
@@ -290,7 +309,12 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
       halo.userData = { country: market.country, isHome, pos };
       group.add(halo);
 
-      nodeItems.push({ market, node, halo, isHome });
+      const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+      hitMesh.position.copy(pos);
+      hitMesh.userData = { country: market.country, isHome, pos };
+      group.add(hitMesh);
+
+      nodeItems.push({ market, node, halo, hitMesh, isHome });
 
       if (isHome) return;
 
@@ -326,7 +350,7 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
     // 360-Degree Interactive Drag and Pointer Hover
     const raycaster = new THREE.Raycaster();
     const mouse = new THREE.Vector2();
-    const interactiveMeshes = nodeItems.flatMap((item) => [item.node, item.halo]);
+    const interactiveMeshes = nodeItems.flatMap((item) => [item.node, item.halo, item.hitMesh]);
 
     let isDragging = false;
     let dragStartX = 0;
@@ -408,10 +432,35 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
     domElement.addEventListener('pointerleave', handlePointerLeave);
 
     const tempWorldPos = new THREE.Vector3();
+    let hasEnteredView = false;
+    let arrivalElapsed = 0;
 
     return {
       update(delta) {
         if (ctx.reduced) return;
+
+        // Keep globe locked squarely on India until the user actually scrolls the globe section into view
+        const isSectionVisible = activeRef.current;
+        if (!isSectionVisible) {
+          if (!isDragging) {
+            hasEnteredView = false;
+            arrivalElapsed = 0;
+            group.rotation.set(INDIA_ROT_X, INDIA_ROT_Y, 0);
+            if (tagRef.current) {
+              tagRef.current.style.opacity = '0';
+              tagRef.current.style.display = 'none';
+            }
+          }
+          return;
+        }
+
+        if (!hasEnteredView) {
+          hasEnteredView = true;
+          arrivalElapsed = 0;
+          group.rotation.set(INDIA_ROT_X, INDIA_ROT_Y, 0);
+        } else {
+          arrivalElapsed += Math.min(delta, 0.1);
+        }
 
         const currentHover = hoveredRef.current;
         const targetMarket = currentHover
@@ -421,8 +470,8 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
         if (!isDragging) {
           if (targetMarket) {
             // Target country rotation angles in 'XYZ' order (globe position stays strictly at 0, 0, 0)
-            const targetLat = targetMarket.country === 'India' ? MUMBAI_LAT : targetMarket.lat;
-            const targetLon = targetMarket.country === 'India' ? MUMBAI_LON : targetMarket.lon;
+            const targetLat = targetMarket.country === 'India' ? INDIA_VIEW_LAT : targetMarket.lat;
+            const targetLon = targetMarket.country === 'India' ? INDIA_VIEW_LON : targetMarket.lon;
 
             const targetRotY = ((-targetLon - 90) * Math.PI) / 180;
             const targetRotX = (targetLat * Math.PI) / 180;
@@ -436,23 +485,30 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
             const diffX = targetRotX - group.rotation.x;
             group.rotation.x += diffX * Math.min(delta * 4.8, 1);
           } else {
-            // Smoothly ease X tilt back to Mumbai's baseline tilt
-            group.rotation.x += (MUMBAI_ROT_X - group.rotation.x) * Math.min(delta * 2.0, 1);
-            // Smooth, continuous horizontal rotation when not hovering any country
-            group.rotation.y += delta * 0.24;
+            // Hold squarely on India for the first 1.5s when user reaches the section, then smoothly ease into rotation
+            const holdSeconds = 1.5;
+            const rampSeconds = 1.4;
+            const speedFactor =
+              arrivalElapsed <= holdSeconds
+                ? 0
+                : THREE.MathUtils.smoothstep(arrivalElapsed, holdSeconds, holdSeconds + rampSeconds);
+
+            const baselineTiltX = arrivalElapsed <= holdSeconds ? INDIA_ROT_X : MUMBAI_ROT_X;
+            group.rotation.x += (baselineTiltX - group.rotation.x) * Math.min(delta * 2.0, 1);
+            group.rotation.y += delta * 0.24 * speedFactor;
           }
         }
 
-        // Animate radiant electric cyan pulse ripple ring from Mumbai
+        // Subtle, tight radar ripple ring from Mumbai (anchored close to the source point)
         pulseTimer += delta * 1.5;
         const ringCycle = pulseTimer % 1;
-        const ringScale = 1.0 + ringCycle * 2.4;
+        const ringScale = 1.0 + ringCycle * 0.9;
         pulseRing.scale.set(ringScale, ringScale, 1);
-        pulseRingMat.opacity = Math.max(0, (1 - ringCycle) * 0.85);
+        pulseRingMat.opacity = Math.max(0, (1 - ringCycle) * 0.45);
 
-        // Highlight active node in center & position dynamic floating name tag
+        // Highlight active node in center (including initial arrival spotlight on India!) & position dynamic floating name tag
         let activeFound = false;
-        const activeCountryToTrack = currentHover;
+        const activeCountryToTrack = currentHover ?? (arrivalElapsed < 1.8 && !isDragging ? 'India' : null);
 
         nodeItems.forEach((item) => {
           const isActive = Boolean(
@@ -460,8 +516,8 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
           );
 
           if (isActive) {
-            item.node.scale.setScalar(1.85);
-            item.halo.scale.setScalar(2.25);
+            item.node.scale.setScalar(2.0);
+            item.halo.scale.setScalar(2.5);
 
             // Compute 3D world position
             item.node.getWorldPosition(tempWorldPos);
@@ -477,7 +533,7 @@ export function Globe({ className, hoveredCountry, onHoverCountry }: GlobeProps)
               const screenX = ((projected.x + 1) / 2) * w;
               const screenY = ((-projected.y + 1) / 2) * h;
 
-              const verticalOffset = item.isHome ? -42 : -22;
+              const verticalOffset = item.isHome ? -22 : -18;
               tagRef.current.style.display = 'block';
               tagRef.current.style.opacity = '1';
               tagRef.current.style.transform = `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, -100%) translateY(${verticalOffset}px)`;

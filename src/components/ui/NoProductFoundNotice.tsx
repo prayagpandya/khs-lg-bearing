@@ -68,14 +68,8 @@ export function NoProductFoundNotice({
 
   return (
     <div
-      className={`no-product-notice-card relative overflow-hidden rounded-2xl border border-signal/30 bg-gradient-to-b from-ink-900/90 to-ink-950 p-8 sm:p-10 shadow-[0_8px_32px_rgba(0,0,0,0.6)] text-center ${className}`}
+      className={`no-product-notice-card matte-glass-card relative overflow-hidden rounded-2xl p-8 sm:p-10 text-center ${className}`}
     >
-      {/* Background glow accent */}
-      <div
-        className="no-product-notice-glow pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full opacity-15 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #F5C400 0%, transparent 70%)' }}
-        aria-hidden
-      />
 
       <div className="relative mx-auto max-w-2xl">
         {/* Badge */}
@@ -100,17 +94,17 @@ export function NoProductFoundNotice({
 
         {/* Feature bullets */}
         <div className="no-product-notice-features mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-          <div className="no-product-notice-feature-item flex items-center gap-2 rounded-lg border border-ink-800 bg-ink-950/70 p-3">
+          <div className="no-product-notice-feature-item matte-glass-subcard flex items-center gap-2 rounded-xl p-3">
             <CheckCircle2Icon className="no-product-feature-icon h-4 w-4 text-signal shrink-0" />
-            <span className="no-product-feature-text font-mono text-[11px] text-steel-300">Guaranteed Best Price</span>
+            <span className="no-product-feature-text font-mono text-[11px] text-steel-200">Guaranteed Best Price</span>
           </div>
-          <div className="no-product-notice-feature-item flex items-center gap-2 rounded-lg border border-ink-800 bg-ink-950/70 p-3">
+          <div className="no-product-notice-feature-item matte-glass-subcard flex items-center gap-2 rounded-xl p-3">
             <CheckCircle2Icon className="no-product-feature-icon h-4 w-4 text-signal shrink-0" />
-            <span className="no-product-feature-text font-mono text-[11px] text-steel-300">Fast Technical Response</span>
+            <span className="no-product-feature-text font-mono text-[11px] text-steel-200">Fast Technical Response</span>
           </div>
-          <div className="no-product-notice-feature-item flex items-center gap-2 rounded-lg border border-ink-800 bg-ink-950/70 p-3">
+          <div className="no-product-notice-feature-item matte-glass-subcard flex items-center gap-2 rounded-xl p-3">
             <CheckCircle2Icon className="no-product-feature-icon h-4 w-4 text-signal shrink-0" />
-            <span className="no-product-feature-text font-mono text-[11px] text-steel-300">OEM & Custom Sourcing</span>
+            <span className="no-product-feature-text font-mono text-[11px] text-steel-200">OEM & Custom Sourcing</span>
           </div>
         </div>
 

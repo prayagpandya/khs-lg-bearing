@@ -1,49 +1,19 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
-import { useReducedMotion } from './useEnvironment';
 
-let lenisInstance: Lenis | null = null;
-
-/** Lenis smooth scrolling, disabled when the user prefers reduced motion. */
+/**
+ * Native 1:1 hardware-accelerated browser scrolling (zero wheel/touch interception lag),
+ * with instant scroll-to-top on route navigation.
+ */
 export function useSmoothScroll(): void {
-  const reduced = useReducedMotion();
   const { pathname } = useLocation();
 
   useEffect(() => {
-    if (reduced) return;
-    const lenis = new Lenis({
-      duration: 0.35,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      wheelMultiplier: 1.2,
-      touchMultiplier: 1.5
-    });
-    lenisInstance = lenis;
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
-      lenisInstance = null;
-    };
-  }, [reduced]);
-
-  useEffect(() => {
-    if (lenisInstance) lenisInstance.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   }, [pathname]);
 }
 
-/** Suspends smooth scroll (e.g., when a modal or dialog is open) */
-export function stopSmoothScroll(): void {
-  lenisInstance?.stop();
-}
+/** Modal helper hooks retained as no-ops since modals lock body overflow directly */
+export function stopSmoothScroll(): void {}
 
-/** Resumes smooth scroll */
-export function startSmoothScroll(): void {
-  lenisInstance?.start();
-}
+export function startSmoothScroll(): void {}

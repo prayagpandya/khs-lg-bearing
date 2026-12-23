@@ -1,13 +1,34 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Globe } from '../3d/Globe';
 import { SectionHeading } from '../ui/SectionHeading';
 import { Reveal } from '../ui/RevealText';
 import { markets } from '../../data/company';
 import { useNearViewport } from '../../hooks/useNearViewport';
+import { AmbientLivingArc } from '../ui/AmbientLivingArc';
 
 export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
   const [ref, near] = useNearViewport<HTMLDivElement>();
+  const globeWrapRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
+
+  useEffect(() => {
+    const node = globeWrapRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setInView(entry.isIntersecting && entry.intersectionRatio >= 0.2);
+        });
+      },
+      { threshold: [0, 0.2, 0.5] }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const exportMarkets = markets.filter((m) => m.country !== 'India');
   const isIndiaHovered = hoveredCountry?.toLowerCase() === 'india';
@@ -16,20 +37,12 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
     <section
       ref={ref}
       aria-label="Global presence"
-      className="relative border-t border-ink-700 bg-ink-900 py-12 sm:py-16 lg:py-20 overflow-hidden"
+      className="relative overflow-visible py-12 sm:py-16 lg:py-20"
     >
-      {/* Background technical grid pattern */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #F5C400 1px, transparent 1px), linear-gradient(to bottom, #F5C400 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
-        }}
-        aria-hidden
-      />
+      {/* Continuous Ambient Golden Arc Flow */}
+      <AmbientLivingArc variant="left" glowDelay="-1.2s" />
 
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+      <div className="relative z-[2] mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center xl:gap-12">
           {/* Left Column: Heading & Space-Efficient Country Chips (NO Scrollbar) */}
           <div className="lg:col-span-6 xl:col-span-6">
@@ -42,16 +55,16 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
 
             <Reveal delay={0.12}>
               {/* Compact Origin Hub Pill & Export Counter */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-b border-ink-800 pb-2.5">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
                 <button
                   type="button"
                   onMouseEnter={() => setHoveredCountry('India')}
                   onMouseLeave={() => setHoveredCountry(null)}
                   onClick={() => setHoveredCountry('India')}
-                  className={`flex items-center gap-2 rounded px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                  className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-[background-color,border-color,color,box-shadow] duration-200 ${
                     isIndiaHovered
-                      ? 'bg-cyan-400 text-ink-950 shadow-[0_0_14px_rgba(0,240,255,0.6)] scale-[1.02]'
-                      : 'border border-cyan-400/50 bg-cyan-950/40 text-cyan-400 hover:bg-cyan-900/50'
+                      ? 'border-cyan-400 bg-cyan-400 text-ink-950 shadow-[0_0_14px_rgba(0,240,255,0.6)]'
+                      : 'border-cyan-400/60 bg-ink-950/90 text-cyan-400 hover:bg-cyan-950'
                   }`}
                 >
                   <span className="relative flex h-2 w-2">
@@ -61,7 +74,7 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
                   <span>★ Origin: Mumbai, India (Global Supply Hub)</span>
                 </button>
 
-                <span className="font-mono text-[10px] uppercase text-steel-500">
+                <span className="font-mono text-[11px] font-semibold uppercase text-white text-readable-shadow">
                   {exportMarkets.length} Export Destinations
                 </span>
               </div>
@@ -77,15 +90,15 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
                       onMouseEnter={() => setHoveredCountry(m.country)}
                       onMouseLeave={() => setHoveredCountry(null)}
                       onClick={() => setHoveredCountry(m.country)}
-                      className={`group inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-all duration-150 ${
+                      className={`group inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider backdrop-blur-md transition-[background-color,border-color,color,box-shadow] duration-150 ${
                         isHovered
-                          ? 'border-signal bg-signal text-ink-950 font-bold shadow-[0_0_12px_rgba(245,196,0,0.5)] scale-105 z-10'
-                          : 'border-ink-800/90 bg-ink-950/70 text-steel-400 hover:border-signal/50 hover:text-signal hover:bg-ink-900'
+                          ? 'border-signal bg-signal text-ink-950 shadow-[0_0_14px_rgba(245,196,0,0.45)] z-10'
+                          : 'border-white/15 bg-white/[0.055] text-steel-100 shadow-[0_6px_20px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-signal/60 hover:text-signal'
                       }`}
                     >
                       <span
                         className={`h-1 w-1 rounded-full transition-colors ${
-                          isHovered ? 'bg-ink-950' : 'bg-steel-500 group-hover:bg-signal'
+                          isHovered ? 'bg-ink-950' : 'bg-steel-400 group-hover:bg-signal'
                         }`}
                         aria-hidden
                       />
@@ -96,7 +109,7 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
               </div>
 
               {/* Interactive Helper Cue */}
-              <p className="mt-3.5 flex items-center gap-2 font-mono text-[10px] text-steel-500">
+              <p className="mt-3.5 flex items-center gap-2 font-mono text-[11px] text-white/90 text-readable-shadow">
                 <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" />
                 <span>Hover any country to center on the globe • Drag to rotate 360° freely</span>
               </p>
@@ -105,10 +118,13 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
 
           {/* Right Column: 360° Movable Slate Globe */}
           <div className="lg:col-span-6 xl:col-span-6 flex items-center justify-center">
-            <div className="relative aspect-square w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto flex items-center justify-center p-3">
-              {/* Radial ambient glow backdrop */}
+            <div
+              ref={globeWrapRef}
+              className="relative aspect-square w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] mx-auto flex items-center justify-center p-3"
+            >
+              {/* Radial ambient glow backdrop (Home page only; hidden on fixed-ambient inner pages) */}
               <div
-                className="pointer-events-none absolute inset-0 opacity-30"
+                className="globe-ambient-glow pointer-events-none absolute inset-0 opacity-30"
                 style={{
                   background:
                     'radial-gradient(circle at 50% 50%, rgba(245,196,0,0.20) 0%, rgba(245,196,0,0.04) 50%, transparent 70%)'
@@ -119,6 +135,7 @@ export function GlobalPresence({ code = '06 / Global' }: { code?: string }) {
               {near && (
                 <Globe
                   className="h-full w-full"
+                  active={inView}
                   hoveredCountry={hoveredCountry}
                   onHoverCountry={setHoveredCountry}
                 />

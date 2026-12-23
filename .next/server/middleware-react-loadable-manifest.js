@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"app\\\\ClientRoot.tsx -> ../App\":{\"id\":\"app\\\\ClientRoot.tsx -> ../App\",\"files\":[\"static/chunks/_app-pages-browser_src_App_tsx.js\"]}}"

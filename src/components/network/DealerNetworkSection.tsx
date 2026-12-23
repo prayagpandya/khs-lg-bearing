@@ -110,21 +110,21 @@ export function DealerNetworkSection() {
         <TechnicalLabel code="Our network">Strong across India. Closer to every market.</TechnicalLabel>
         <div className="mx-auto mt-8 max-w-4xl text-center">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">Our network</p>
-          <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.92] text-steel-50">Our dealer network</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-steel-400">
+          <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-steel-50">Our dealer network</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-steel-300">
             Strong across India. Closer to every market. Our growing domestic network connects customers with bearing solutions across key industrial and commercial centres.
           </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.85fr_0.85fr] lg:items-stretch">
-          <div className="rounded-[20px] border border-ink-700 bg-ink-950/70 p-2 sm:p-5">
+          <div className="matte-glass-card rounded-[20px] p-2 sm:p-5">
             <div className="relative overflow-hidden rounded-[14px] border border-ink-700 bg-[#070b10] p-1 sm:p-4">
               <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_42%_48%,rgba(255,245,138,0.1),transparent_32%)]" aria-hidden />
               <svg viewBox={`${-INDIA_VIEWBOX_PADDING} ${-INDIA_VIEWBOX_PADDING} ${INDIA_MAP_WIDTH + INDIA_VIEWBOX_PADDING * 2} ${INDIA_MAP_HEIGHT + INDIA_VIEWBOX_PADDING * 2}`} preserveAspectRatio="xMidYMid meet" className="relative z-10 mx-auto block h-auto w-full max-w-[560px] transition-transform duration-700 ease-out" role="img" aria-label="Accurate India dealer network map">
                 <g className="india-map-focus transition-transform duration-700 ease-out motion-reduce:transition-none" style={{ transform: mapFocusTransform, transformOrigin: `${INDIA_MAP_WIDTH / 2}px ${INDIA_MAP_HEIGHT / 2}px` }}>
                   <g aria-hidden="true" fill="#12181e" stroke="#9a8c45" strokeWidth="1.2">
-                    {indiaMap.locations.map((location) => <path key={location.id} d={location.path} />)}
+                    {indiaMap.locations.map((location: { id: string; path: string }) => <path key={location.id} d={location.path} />)}
                   </g>
                   {dealerCities.map((city) => {
                     const position = projectIndiaPosition(city.latitude, city.longitude);
@@ -161,8 +161,8 @@ export function DealerNetworkSection() {
 
         </div>
 
-        <nav aria-label="Zonal office map locations" className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="mr-2 font-mono text-[9px] uppercase tracking-tech text-steel-500">Zonal offices</span>
+        <nav aria-label="Zonal office map locations" className="mt-6 flex flex-wrap items-center gap-2.5">
+          <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.16em] text-steel-400">Zonal offices</span>
           {zonalOfficeCities.map((city) => {
             const active = city.id === selectedCityId;
             return (
@@ -171,7 +171,7 @@ export function DealerNetworkSection() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => selectCity(city.id)}
-                className={`border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${active ? 'border-signal bg-signal text-ink-950' : 'border-ink-600 text-steel-400 hover:border-signal/60 hover:text-signal'}`}
+                className={`rounded-lg border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${active ? 'border-signal bg-signal font-bold text-ink-950' : 'matte-glass-pill text-steel-300 hover:border-signal/60 hover:text-signal'}`}
               >
                 {city.city}
               </button>
@@ -180,17 +180,17 @@ export function DealerNetworkSection() {
         </nav>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-4xl font-semibold uppercase text-signal">{dealerCount}</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Dealer Cities</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{dealerCount}</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Dealer Cities</p>
           </div>
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-4xl font-semibold uppercase text-signal">Pan-India</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Distribution Network</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Pan-India</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Distribution Network</p>
           </div>
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-4xl font-semibold uppercase text-signal">Key</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Industrial Locations</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Key</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Industrial Locations</p>
           </div>
         </div>
       </div>

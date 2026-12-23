@@ -74,12 +74,12 @@ export function BrandMegaMenu({
                 />
 
                 <div>
-                  {/* Clean High-Contrast Logo Container */}
-                  <div className="mb-3 flex h-14 w-full items-center justify-center rounded-md bg-white p-2.5 shadow-xs border border-slate-100 transition-transform duration-200 group-hover:scale-[1.02]">
+                  {/* Clean Logo Container (No white background) */}
+                  <div className="mb-3 flex h-14 w-full items-center justify-center rounded-md bg-white/[0.04] p-2.5 border border-white/10 transition-transform duration-200 group-hover:scale-[1.02] group-hover:bg-white/[0.08]">
                     <img
                       src={brand.logo}
                       alt={`${brand.name} logo`}
-                      className="max-h-10 max-w-full object-contain"
+                      className="max-h-10 max-w-full object-contain filter drop-shadow-[0_2px_8px_rgba(255,255,255,0.12)]"
                       loading="lazy"
                     />
                   </div>
@@ -123,8 +123,8 @@ export function BrandMobileMenu({ onNavigate }: { onNavigate: () => void }) {
           className="group flex items-center justify-between border-b border-ink-800 py-2.5 text-steel-300"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-20 items-center justify-center rounded bg-white p-1.5 shadow-xs border border-slate-200">
-              <img src={brand.logo} alt={brand.name} className="max-h-7 max-w-full object-contain" />
+            <div className="flex h-9 w-20 items-center justify-center rounded bg-white/[0.04] p-1.5 border border-white/10">
+              <img src={brand.logo} alt={brand.name} className="max-h-7 max-w-full object-contain filter drop-shadow-[0_2px_6px_rgba(255,255,255,0.12)]" />
             </div>
             <span>
               <strong className="block font-display text-sm uppercase text-steel-50 group-hover:text-signal">

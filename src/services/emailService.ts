@@ -14,6 +14,7 @@ import { CatalogueRecord } from '../data/catalogues';
 export interface CatalogueDownloadFormPayload {
   fullName: string;
   companyName: string;
+  designation?: string;
   mobile: string;
   email: string;
   city: string;
@@ -37,7 +38,7 @@ export async function sendCatalogueLeadEmail(
   catalogue: CatalogueRecord,
   payload: CatalogueDownloadFormPayload
 ): Promise<EmailSendResult> {
-  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
   // Fallback mode for development/preview before the user adds their Web3Forms key
   if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY_HERE') {
@@ -69,6 +70,7 @@ export async function sendCatalogueLeadEmail(
         catalogue_id: catalogue.id,
         full_name: payload.fullName,
         company_name: payload.companyName,
+        designation: payload.designation || 'Not specified',
         mobile_number: payload.mobile,
         email_address: payload.email,
         city_location: payload.city,

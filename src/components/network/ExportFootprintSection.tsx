@@ -39,7 +39,7 @@ const worldLocationIds: Record<string, string> = {
 
 const WORLD_WIDTH = 1010;
 const WORLD_HEIGHT = 666;
-const worldGeoJson = feature(worldTopology as unknown as Topology, 'countries');
+const worldGeoJson = feature(worldTopology as unknown as Topology, 'countries') as any;
 const projection = geoNaturalEarth1().fitExtent(
   [[30, 28], [WORLD_WIDTH - 30, WORLD_HEIGHT - 28]],
   worldGeoJson
@@ -123,17 +123,16 @@ export function ExportFootprintSection() {
         <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">Global reach</p>
-            <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.92] text-steel-50">Export footprint</h2>
+            <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-steel-50">Export footprint</h2>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-steel-400">
+          <p className="max-w-xl text-sm leading-relaxed text-steel-300">
             KHS-LG's international footprint extends across diverse markets, connecting Indian engineering capability with customers and industrial applications around the world.
           </p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.7fr_0.9fr] lg:items-stretch">
-          <div className="rounded-[22px] border border-ink-700 bg-ink-950/70 p-2 sm:p-5">
-            <div className="relative overflow-hidden rounded-[18px] border border-ink-700 bg-[#070b10] p-2 sm:p-5">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,245,138,0.08),transparent_30%),radial-gradient(circle_at_56%_70%,rgba(255,245,138,0.05),transparent_32%)]" aria-hidden />
+          <div className="matte-glass-card rounded-[22px] p-2 sm:p-5">
+            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#070b10]/70 p-2 sm:p-5">
               <svg viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`} preserveAspectRatio="xMidYMid meet" className="relative z-10 h-[360px] w-full md:h-[400px] lg:h-[400px] xl:h-[min(560px,40vw)]" role="img" aria-label="World export footprint map">
                 <defs>
                   <filter id="export-map-glow" x="-100%" y="-100%" width="300%" height="300%">
@@ -143,7 +142,7 @@ export function ExportFootprintSection() {
                 </defs>
 
                 <g aria-hidden="true" fill="#131b22" stroke="#59636b" strokeWidth="1.1">
-                  {worldGeoJson.features.map((location, index) => {
+                  {worldGeoJson.features.map((location: any, index: number) => {
                     const locationId = String(Number(location.id ?? ''));
                     const isExportMarket = Object.values(worldLocationIds).includes(locationId);
                     const isSelected = locationId === worldLocationIds[selectedCountryId];
@@ -230,23 +229,23 @@ export function ExportFootprintSection() {
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-4xl font-semibold uppercase text-signal">{exportCount}</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Export Countries</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{exportCount}</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Export Countries</p>
           </div>
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-xl font-semibold uppercase text-signal">India</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Origin</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">India</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Origin</p>
           </div>
-          <div className="rounded-[16px] border border-ink-700 bg-ink-950/70 p-5">
-            <p className="font-display text-xl font-semibold uppercase text-signal">Global</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-500">Supply Reach</p>
+          <div className="matte-glass-card rounded-[16px] p-6">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Global</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Supply Reach</p>
           </div>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-3">
           {regionSummary.map(({ label, count }) => (
-            <div key={label} className="rounded-full border border-ink-700 bg-ink-950/70 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-steel-400">
+            <div key={label} className="matte-glass-pill rounded-full px-4 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-steel-300">
               {label} <span className="ml-2 text-signal">{count} markets</span>
             </div>
           ))}

@@ -6,7 +6,7 @@ import { BearingGlyph } from '../ui/BearingGlyph';
 export function BlogVisual({ post, large = false }: { post: BlogPost; large?: boolean }) {
   const shape = post.category === 'Linear Motion' || post.category === 'Maintenance' ? 'linear' : post.category === 'Engineering' ? 'roller' : 'ball';
   return (
-    <div className={`relative overflow-hidden border border-ink-700 bg-ink-950 flex items-center justify-center ${large ? 'w-full aspect-[16/9] max-h-[520px]' : 'w-full aspect-[16/9]'}`}>
+    <div className={`relative overflow-hidden border-b border-white/10 bg-white/[0.02] flex items-center justify-center ${large ? 'matte-glass-card rounded-2xl w-full aspect-[16/9] max-h-[520px]' : 'w-full aspect-[16/9]'}`}>
       {post.image ? (
         <img
           src={post.image}
