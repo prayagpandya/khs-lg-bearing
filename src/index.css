@@ -126,16 +126,18 @@ textarea {
   background: linear-gradient(135deg, #FFF8B3 0%, #F5C400 48%, #D97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: none !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
   text-shadow: none !important;
   box-shadow: none !important;
 }
 
-/* Clean typography without shadow boxes behind text */
-.heading-readable-shadow,
+/* Subtle dark text shadow for legibility over yellow ambient light (no container box) */
+.heading-readable-shadow {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
 .text-readable-shadow {
-  text-shadow: none !important;
-  filter: none !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.95);
 }
 
 /* Soft elliptical radial mask so ambient golden rings flow organically across sections with zero straight seams */

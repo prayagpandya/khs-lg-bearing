@@ -96,7 +96,7 @@ const bearingDefinitions = [
   ['one-way-clutch', 'One Way Clutch', 'One-direction motion control for overrunning and indexing systems.', ['CSK Series', 'HF Series']],
   ['cylindrical-roller-thrust-bearings', 'Cylindrical Roller Thrust Bearings', 'High axial-load capacity with robust roller contact.', ['811 Series', '812 Series']],
   ['drawn-cup-needle-roller-clutches', 'Drawn Cup Needle Roller Clutches', 'Compact one-way clutch assemblies for precision mechanisms.', ['HF Series', 'HFL Series']],
-  ['permaglide-dry-bush', 'Permaglide Dry Bush', 'Maintenance-reduced dry-running bearing surfaces.', ['P Series', 'E Series']],
+  ['self-lubricating-dry-bushes', 'Self-Lubricating Dry Bushes', 'Maintenance-reduced dry-running composite bearing surfaces.', ['PAP', 'PSP', 'PAF', 'PAW', 'PCMW', 'P10']],
   ['needle-roller-and-cage-assemblies', 'Needle Roller and Cage Assemblies', 'Low-section rolling elements for compact shaft arrangements.', ['K Series', 'KZK Series']],
   ['track-roller-bearings', 'Track Roller Bearings', 'Profiled rolling support for cam and track guidance.', ['NATR Series', 'NUTR Series']],
   ['flat-roller-cages', 'Flat Roller Cages', 'Guided roller cage assemblies for linear precision systems.', ['Flat Cage Series']],
@@ -294,9 +294,9 @@ export const linearShaftsCatalogues: CatalogueRecord[] = linearShaftsDefinitions
   series: [...series],
   productSlug: id,
   pdfAvailable: true,
-  pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-  pdfFileName: 'won-catalogue.pdf',
-  downloadType: 'external'
+  pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+  pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+  downloadType: 'pdf'
 }));
 
 // Linear Motion Guideways and Units
@@ -321,9 +321,9 @@ const linearMotionDocuments: Record<string, CatalogueDocument> = {
   },
   'linear-motion-shafts-with-support': {
     pdfAvailable: true,
-    pdfUrl: 'https://drive.google.com/file/d/1j07mM1F1uPtXYK0lu_VNpp6xhJ9KNeZD/view?usp=sharing',
-    pdfFileName: 'DUAL SHAFT GUIDES_V3.pdf',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    downloadType: 'pdf'
   }
 };
 
@@ -666,10 +666,16 @@ export const LOCAL_PDF_CATALOGUES: Record<string, ProductPdfInfo> = {
     title: 'KHS-LG Drawn Cup Roller Clutches Technical Catalogue',
     downloadType: 'external'
   },
-  'permaglide-dry-bush': {
+  'self-lubricating-dry-bushes': {
     pdfUrl: 'https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing',
     pdfFileName: 'DRAWN CUP ROLLER CLUTCHES_V2.pdf',
-    title: 'KHS-LG Dry Bush & Clutch Technical Specifications',
+    title: 'KHS-LG Self-Lubricating Dry Bushes Technical Specifications',
+    downloadType: 'external'
+  },
+  'bronze-bushes': {
+    pdfUrl: 'https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing',
+    pdfFileName: 'DRAWN CUP ROLLER CLUTCHES_V2.pdf',
+    title: 'KHS-LG Bronze Bushes Technical Catalogue',
     downloadType: 'external'
   },
   'needle-roller-and-cage-assemblies': {
@@ -747,10 +753,10 @@ export const LOCAL_PDF_CATALOGUES: Record<string, ProductPdfInfo> = {
     downloadType: 'external'
   },
   'linear-motion-shafts-with-support': {
-    pdfUrl: 'https://drive.google.com/file/d/1j07mM1F1uPtXYK0lu_VNpp6xhJ9KNeZD/view?usp=sharing',
-    pdfFileName: 'DUAL SHAFT GUIDES_V3.pdf',
-    title: 'KHS-LG Supported Linear Shafts & Rails Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'cross-roller-guideway': {
     pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
@@ -759,58 +765,58 @@ export const LOCAL_PDF_CATALOGUES: Record<string, ProductPdfInfo> = {
     downloadType: 'external'
   },
   'hard-chrome-shafts': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'WON ST Precision Shafts & Guideway Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shafts-with-support': {
-    pdfUrl: 'https://drive.google.com/file/d/1j07mM1F1uPtXYK0lu_VNpp6xhJ9KNeZD/view?usp=sharing',
-    pdfFileName: 'DUAL SHAFT GUIDES_V3.pdf',
-    title: 'KHS-LG Supported Shaft Rails Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-supporting-units': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'WON ST Shaft Supporting Units Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-custom-made': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'WON ST Precision Linear Shafts Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-s-st': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'S-ST Shaft Support Units Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-s-stu': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'S-STU Flanged Shaft Support Units Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-st': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'ST Supported Shaft Rails Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-stu': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'STU Supported Shaft Rails Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
   'shaft-was-solid': {
-    pdfUrl: 'https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing',
-    pdfFileName: 'won-catalogue.pdf',
-    title: 'WAS Solid Induction Hardened Shafts Catalogue',
-    downloadType: 'external'
+    pdfUrl: '/assets/khs-lg-linear-shafts-supports-brochure.pdf',
+    pdfFileName: 'KHS-LG Linear Shafts & Supports Brochure.pdf',
+    title: 'KHS-LG Linear Shafts & Supports Brochure',
+    downloadType: 'pdf'
   },
 
   // 3. Power Transmission Belts

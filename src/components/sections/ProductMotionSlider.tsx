@@ -116,18 +116,18 @@ export const MOTION_PRODUCTS: MotionProduct[] = [
     code: 'SK / SHF Series',
     headline: 'Precision Aluminum End Mounts',
     image: '/assets/products/shaft-support-unit.webp',
-    link: '/products?category=linear-shafts'
+    link: '/products?category=linear-shafts-supports'
   },
   {
-    id: 'permaglide-bush',
-    name: 'Dry Permaglide Bushes',
-    category: 'Linear Motion',
+    id: 'self-lubricating-dry-bushes',
+    name: 'Self-Lubricating Dry Bushes',
+    category: 'Dry & Bronze Bushes',
     pillarId: '02',
     pillarName: 'Linear Motion',
     code: 'PAP Series (PTFE/Composite)',
     headline: 'Self-Lubricating • Maintenance-Free',
     image: '/assets/products/permaglide-dry-bush.webp',
-    link: '/products?category=linear-motion'
+    link: '/products?category=dry-bronze-bushes'
   },
 
   // Pillar 03: Power Transmission
@@ -140,7 +140,7 @@ export const MOTION_PRODUCTS: MotionProduct[] = [
     code: 'Classical & Wedge Series',
     headline: 'High Torque • Heat & Oil Resistant',
     image: '/assets/products/v-belt.webp',
-    link: '/products?category=power-transmission'
+    link: '/products?category=v-belts-timing-belts'
   },
   {
     id: 'timing-belts',
@@ -151,7 +151,7 @@ export const MOTION_PRODUCTS: MotionProduct[] = [
     code: 'HTD / STD / RPP Series',
     headline: 'Synchronous Drives • Zero Slip',
     image: '/assets/products/timing-belt.webp',
-    link: '/products?category=power-transmission'
+    link: '/products?category=v-belts-timing-belts'
   }
 ];
 

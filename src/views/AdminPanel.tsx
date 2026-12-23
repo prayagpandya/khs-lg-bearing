@@ -1,14 +1,17 @@
 import { FormEvent, Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  BriefcaseIcon,
   Building2Icon,
   CheckCircle2Icon,
   ChevronDownIcon,
   ChevronRightIcon,
   DatabaseIcon,
+  DownloadIcon,
   Edit3Icon,
   EyeIcon,
   EyeOffIcon,
   FileTextIcon,
+  GraduationCapIcon,
   LockIcon,
   LogOutIcon,
   MailIcon,
@@ -84,6 +87,69 @@ const LEAD_STATUS_OPTIONS: Array<{
   }
 ];
 
+type CandidateStatus =
+  | 'applied'
+  | 'shortlisted'
+  | 'interviewed'
+  | 'offered'
+  | 'hired'
+  | 'rejected';
+
+interface CandidateRecord {
+  _id: string;
+  fullName: string;
+  mobile: string;
+  email: string;
+  location: string;
+  qualification: string;
+  experience: string;
+  currentCompany: string;
+  resumeLink: string;
+  cvFileName: string;
+  cvMimeType: string;
+  message: string;
+  jobId: string;
+  jobTitle: string;
+  department: string;
+  status: CandidateStatus;
+  notes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+const CANDIDATE_STATUS_OPTIONS: Array<{
+  value: CandidateStatus;
+  label: string;
+  badgeClass: string;
+}> = [
+  { value: 'applied', label: 'Applied', badgeClass: 'border-signal/50 bg-signal/15 text-signal' },
+  {
+    value: 'shortlisted',
+    label: 'Shortlisted',
+    badgeClass: 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+  },
+  {
+    value: 'interviewed',
+    label: 'Interviewed',
+    badgeClass: 'border-indigo-400/50 bg-indigo-500/15 text-indigo-300'
+  },
+  {
+    value: 'offered',
+    label: 'Offered',
+    badgeClass: 'border-amber-400/50 bg-amber-500/15 text-amber-300'
+  },
+  {
+    value: 'hired',
+    label: 'Hired',
+    badgeClass: 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+  },
+  {
+    value: 'rejected',
+    label: 'Rejected',
+    badgeClass: 'border-red-400/50 bg-red-500/15 text-red-300'
+  }
+];
+
 interface ProductFormState {
   id: string;
   name: string;
@@ -139,6 +205,15 @@ function slugify(value: string) {
     .replace(/(^-|-$)/g, '');
 }
 
+function formatExperience(value: string) {
+  const trimmed = (value || '').trim();
+  if (!trimmed) return '—';
+  if (/^\d+(\.\d+)?$/.test(trimmed)) {
+    return `${trimmed} ${Number(trimmed) === 1 ? 'Year' : 'Years'}`;
+  }
+  return trimmed;
+}
+
 export function AdminPanel() {
   const [token, setToken] = useState<string>(() =>
     typeof window !== 'undefined' ? sessionStorage.getItem(TOKEN_STORAGE_KEY) ?? '' : ''
@@ -151,14 +226,22 @@ export function AdminPanel() {
   const [products, setProducts] = useState<TreeProduct[]>([]);
   const [categories, setCategories] = useState<DbCategory[]>([]);
   const [leads, setLeads] = useState<BrochureLeadRecord[]>([]);
-  const [activeTab, setActiveTab] = useState<'products' | 'product-form' | 'categories' | 'leads'>(
-    'products'
-  );
+  const [candidates, setCandidates] = useState<CandidateRecord[]>([]);
+  const [activeTab, setActiveTab] = useState<
+    'products' | 'product-form' | 'categories' | 'leads' | 'candidates'
+  >('products');
   const [leadSearch, setLeadSearch] = useState('');
   const [leadStatusFilter, setLeadStatusFilter] = useState<'all' | LeadStatus>('all');
   const [leadNotesDraft, setLeadNotesDraft] = useState<Record<string, string>>({});
   const [expandedLeadId, setExpandedLeadId] = useState<string | null>(null);
   const [updatingLeadId, setUpdatingLeadId] = useState<string | null>(null);
+
+  const [candidateSearch, setCandidateSearch] = useState('');
+  const [candidateStatusFilter, setCandidateStatusFilter] = useState<'all' | CandidateStatus>('all');
+  const [candidateNotesDraft, setCandidateNotesDraft] = useState<Record<string, string>>({});
+  const [expandedCandidateId, setExpandedCandidateId] = useState<string | null>(null);
+  const [updatingCandidateId, setUpdatingCandidateId] = useState<string | null>(null);
+  const [downloadingCvId, setDownloadingCvId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(
@@ -182,19 +265,25 @@ export function AdminPanel() {
     id: string;
     name: string;
     code: string;
+    description: string;
     subcategories: Array<{ id: string; name: string }>;
-  }>({ id: '', name: '', code: '', subcategories: [] });
+  }>({ id: '', name: '', code: '', description: '', subcategories: [] });
   const [newSubName, setNewSubName] = useState('');
   const [savingCat, setSavingCat] = useState(false);
 
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     try {
-      const [prodRes, catRes, leadsRes] = await Promise.all([
+      const [prodRes, catRes, leadsRes, candRes] = await Promise.all([
         fetch('/api/products'),
         fetch('/api/categories'),
         token
           ? fetch('/api/leads', {
+              headers: { Authorization: `Bearer ${token}` }
+            })
+          : Promise.resolve(null),
+        token
+          ? fetch('/api/candidates', {
               headers: { Authorization: `Bearer ${token}` }
             })
           : Promise.resolve(null)
@@ -212,6 +301,17 @@ export function AdminPanel() {
         setLeads(fetchedLeads);
         setLeadNotesDraft(
           fetchedLeads.reduce<Record<string, string>>((acc, item) => {
+            acc[item._id] = item.notes || '';
+            return acc;
+          }, {})
+        );
+      }
+      if (candRes && candRes.ok) {
+        const candData = await candRes.json();
+        const fetchedCandidates: CandidateRecord[] = candData.candidates || [];
+        setCandidates(fetchedCandidates);
+        setCandidateNotesDraft(
+          fetchedCandidates.reduce<Record<string, string>>((acc, item) => {
             acc[item._id] = item.notes || '';
             return acc;
           }, {})
@@ -271,6 +371,7 @@ export function AdminPanel() {
         id: cat.id,
         name: cat.name,
         code: cat.code,
+        description: (cat.description || '').slice(0, 110),
         subcategories: cat.subcategories.map((sub) => ({ id: sub.id, name: sub.name }))
       }));
 
@@ -491,6 +592,7 @@ export function AdminPanel() {
       id: '',
       name: '',
       code: String(categories.length + 1).padStart(2, '0'),
+      description: '',
       subcategories: []
     });
     setNewSubName('');
@@ -503,6 +605,7 @@ export function AdminPanel() {
       id: cat.id,
       name: cat.name,
       code: cat.code,
+      description: cat.description || '',
       subcategories: [...(cat.subcategories || [])]
     });
     setNewSubName('');
@@ -536,6 +639,7 @@ export function AdminPanel() {
       id: (catForm.id || slugify(catForm.name)).trim(),
       name: catForm.name.trim(),
       code: catForm.code.trim(),
+      description: catForm.description.trim().slice(0, 110),
       subcategories: catForm.subcategories
     };
     try {
@@ -692,6 +796,147 @@ export function AdminPanel() {
     });
   }, [leads, leadStatusFilter, leadSearch]);
 
+  const handleCandidateStatusChange = async (
+    candidateId: string,
+    nextStatus: CandidateStatus
+  ) => {
+    setUpdatingCandidateId(candidateId);
+    try {
+      const res = await fetch(`/api/candidates/${encodeURIComponent(candidateId)}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ status: nextStatus })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update candidate status');
+      setCandidates((prev) =>
+        prev.map((c) => (c._id === candidateId ? data.candidate : c))
+      );
+      setStatusMessage({
+        type: 'ok',
+        text: `Candidate status updated to "${nextStatus.toUpperCase()}".`
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Status update failed'
+      });
+    } finally {
+      setUpdatingCandidateId(null);
+    }
+  };
+
+  const handleCandidateNotesSave = async (candidateId: string) => {
+    setUpdatingCandidateId(candidateId);
+    try {
+      const res = await fetch(`/api/candidates/${encodeURIComponent(candidateId)}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ notes: candidateNotesDraft[candidateId] ?? '' })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to save candidate notes');
+      setCandidates((prev) =>
+        prev.map((c) => (c._id === candidateId ? data.candidate : c))
+      );
+      setStatusMessage({ type: 'ok', text: 'Candidate notes saved.' });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to save notes'
+      });
+    } finally {
+      setUpdatingCandidateId(null);
+    }
+  };
+
+  const handleDeleteCandidate = async (candidate: CandidateRecord) => {
+    if (!window.confirm(`Delete application from "${candidate.fullName}"?`)) return;
+    try {
+      const res = await fetch(`/api/candidates/${encodeURIComponent(candidate._id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete candidate');
+      setCandidates((prev) => prev.filter((c) => c._id !== candidate._id));
+      setStatusMessage({
+        type: 'ok',
+        text: `Deleted candidate application from ${candidate.fullName}.`
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Delete candidate failed'
+      });
+    }
+  };
+
+  const handleDownloadCv = async (candidate: CandidateRecord) => {
+    setDownloadingCvId(candidate._id);
+    try {
+      const res = await fetch(`/api/candidates/${encodeURIComponent(candidate._id)}/cv`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || 'Failed to download CV PDF');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download =
+        candidate.cvFileName || `${candidate.fullName.replace(/\s+/g, '_')}_CV.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Unable to download CV PDF'
+      });
+    } finally {
+      setDownloadingCvId(null);
+    }
+  };
+
+  const newCandidatesCount = useMemo(
+    () => candidates.filter((c) => c.status === 'applied').length,
+    [candidates]
+  );
+
+  const filteredCandidates = useMemo(() => {
+    return candidates.filter((c) => {
+      if (candidateStatusFilter !== 'all' && c.status !== candidateStatusFilter) return false;
+      if (candidateSearch.trim()) {
+        const q = candidateSearch.trim().toLowerCase();
+        const hay = [
+          c.fullName,
+          c.email,
+          c.mobile,
+          c.location,
+          c.qualification,
+          c.experience,
+          c.currentCompany,
+          c.jobTitle,
+          c.department
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [candidates, candidateStatusFilter, candidateSearch]);
+
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       if (categoryFilter !== 'all' && p.categoryId !== categoryFilter) return false;
@@ -799,28 +1044,12 @@ export function AdminPanel() {
               type="button"
               onClick={() => setActiveTab('products')}
               className={`rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
-                activeTab === 'products'
+                activeTab === 'products' || activeTab === 'product-form'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
               }`}
             >
               Products ({products.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (activeTab !== 'product-form') {
-                  openAddModal();
-                }
-              }}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
-                activeTab === 'product-form'
-                  ? 'border-signal bg-signal text-ink-950'
-                  : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
-              }`}
-            >
-              <PlusIcon className="h-3.5 w-3.5" />
-              {editingId ? `Editing: ${form.name || editingId}` : 'Add Product'}
             </button>
             <button
               type="button"
@@ -856,19 +1085,32 @@ export function AdminPanel() {
                 </span>
               )}
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('candidates')}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === 'candidates'
+                  ? 'border-signal bg-signal text-ink-950'
+                  : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
+              }`}
+            >
+              <BriefcaseIcon className="h-3.5 w-3.5" />
+              Candidates ({candidates.length})
+              {newCandidatesCount > 0 && (
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                    activeTab === 'candidates'
+                      ? 'bg-ink-950/20 text-ink-950'
+                      : 'bg-signal/20 text-signal'
+                  }`}
+                >
+                  {newCandidatesCount} new
+                </span>
+              )}
+            </button>
           </nav>
 
           <div className="flex flex-wrap items-center gap-2">
-            {activeTab === 'categories' && (
-              <button
-                type="button"
-                onClick={openAddCategoryModal}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-signal px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
-              >
-                <PlusIcon className="h-3.5 w-3.5" />
-                Add Category
-              </button>
-            )}
 
             <button
               type="button"
@@ -1412,7 +1654,27 @@ export function AdminPanel() {
             </div>
           </form>
         ) : activeTab === 'categories' ? (
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                  Catalog Hierarchy
+                </p>
+                <h2 className="mt-0.5 font-display text-xl font-bold uppercase text-white">
+                  Categories &amp; Subcategories ({categories.length})
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={openAddCategoryModal}
+                className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
+              >
+                <PlusIcon className="h-4 w-4" />
+                Add Category
+              </button>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
             {categories.map((cat) => (
               <div
                 key={cat.id}
@@ -1426,6 +1688,11 @@ export function AdminPanel() {
                         {cat.name}
                       </h3>
                       <p className="font-mono text-[11px] text-steel-400">{cat.id}</p>
+                      {cat.description && (
+                        <p className="mt-1.5 text-xs text-steel-300 line-clamp-2">
+                          {cat.description}
+                        </p>
+                      )}
                     </div>
                     <div className="flex items-center gap-2">
                       <button
@@ -1465,6 +1732,7 @@ export function AdminPanel() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
         ) : activeTab === 'leads' ? (
           <div className="space-y-5">
@@ -1670,6 +1938,7 @@ export function AdminPanel() {
                                     </p>
                                     <p className="flex items-center gap-2 text-steel-200">
                                       <MailIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Email:</span>
                                       <a
                                         href={`mailto:${lead.email}`}
                                         className="break-all underline-offset-2 hover:text-signal hover:underline"
@@ -1679,6 +1948,7 @@ export function AdminPanel() {
                                     </p>
                                     <p className="flex items-center gap-2 text-steel-200">
                                       <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Phone:</span>
                                       <a
                                         href={`tel:${lead.mobile.replace(/\s+/g, '')}`}
                                         className="underline-offset-2 hover:text-signal hover:underline"
@@ -1690,10 +1960,12 @@ export function AdminPanel() {
                                     </p>
                                     <p className="flex items-center gap-2 text-steel-200">
                                       <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">City:</span>
                                       {lead.city}
                                     </p>
-                                    <p className="flex items-center gap-2 text-steel-400">
+                                    <p className="flex items-center gap-2 text-steel-300">
                                       <Building2Icon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Company:</span>
                                       {lead.companyName}
                                       {lead.designation ? ` · ${lead.designation}` : ''}
                                     </p>
@@ -1705,7 +1977,10 @@ export function AdminPanel() {
                                     </p>
                                     <p className="flex items-start gap-2 font-medium text-white">
                                       <FileTextIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-signal" />
-                                      <span>{lead.productName}</span>
+                                      <span>
+                                        <span className="font-normal text-steel-400">Brochure: </span>
+                                        {lead.productName}
+                                      </span>
                                     </p>
                                     {lead.brochureTitle &&
                                       lead.brochureTitle !== lead.productName && (
@@ -1774,6 +2049,359 @@ export function AdminPanel() {
               </div>
             )}
           </div>
+        ) : activeTab === 'candidates' ? (
+          <div className="space-y-5">
+            {/* Candidates Filter Bar */}
+            <div className="space-y-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="relative min-w-[240px] flex-1">
+                  <SearchIcon className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-steel-400" />
+                  <input
+                    type="text"
+                    value={candidateSearch}
+                    onChange={(e) => setCandidateSearch(e.target.value)}
+                    placeholder="Search candidates by name, job title, qualification, location, email or phone..."
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={fetchProducts}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider text-steel-200 hover:border-signal hover:text-signal"
+                >
+                  <RefreshCwIcon className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                  Refresh
+                </button>
+              </div>
+
+              {/* Candidate Status Filter Pills */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCandidateStatusFilter('all')}
+                  className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                    candidateStatusFilter === 'all'
+                      ? 'border-signal bg-signal text-ink-950'
+                      : 'border-white/15 bg-[#05070B] text-steel-300 hover:border-signal/60 hover:text-signal'
+                  }`}
+                >
+                  All ({candidates.length})
+                </button>
+                {CANDIDATE_STATUS_OPTIONS.map((opt) => {
+                  const count = candidates.filter((c) => c.status === opt.value).length;
+                  const active = candidateStatusFilter === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setCandidateStatusFilter(opt.value)}
+                      className={`rounded-lg border px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+                        active
+                          ? 'border-signal bg-signal text-ink-950'
+                          : 'border-white/15 bg-[#05070B] text-steel-300 hover:border-signal/60 hover:text-signal'
+                      }`}
+                    >
+                      {opt.label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Candidates Table */}
+            {filteredCandidates.length === 0 ? (
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-10 text-center">
+                <BriefcaseIcon className="mx-auto h-8 w-8 text-steel-500" />
+                <p className="mt-3 font-display text-lg font-bold uppercase text-white">
+                  No Candidate Applications Found
+                </p>
+                <p className="mt-1 text-xs text-steel-400">
+                  {candidates.length === 0
+                    ? 'When applicants submit the Careers form, their profiles and CVs will appear here.'
+                    : 'Try adjusting your search or status filter.'}
+                </p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-white/12 bg-[#0B0F18]">
+                <table className="w-full min-w-[820px] text-left text-xs">
+                  <thead className="border-b border-white/10 bg-[#080B12] font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                    <tr>
+                      <th className="px-4 py-3.5">Candidate / Applied Role</th>
+                      <th className="px-4 py-3.5">Phone / Location</th>
+                      <th className="px-4 py-3.5">Qualification &amp; Exp</th>
+                      <th className="px-4 py-3.5">Applied Date</th>
+                      <th className="px-4 py-3.5">Status</th>
+                      <th className="px-4 py-3.5 text-right">CV &amp; Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/8">
+                    {filteredCandidates.map((cand) => {
+                      const statusMeta =
+                        CANDIDATE_STATUS_OPTIONS.find((s) => s.value === cand.status) ||
+                        CANDIDATE_STATUS_OPTIONS[0];
+                      const isExpanded = expandedCandidateId === cand._id;
+                      const notesChanged =
+                        (candidateNotesDraft[cand._id] ?? '') !== (cand.notes ?? '');
+
+                      return (
+                        <Fragment key={cand._id}>
+                          <tr
+                            onClick={() =>
+                              setExpandedCandidateId((cur) =>
+                                cur === cand._id ? null : cand._id
+                              )
+                            }
+                            className={`cursor-pointer transition-colors hover:bg-white/[0.03] ${
+                              isExpanded ? 'bg-white/[0.03]' : ''
+                            }`}
+                          >
+                            <td className="px-4 py-3.5">
+                              <div className="flex items-center gap-2.5">
+                                {isExpanded ? (
+                                  <ChevronDownIcon className="h-4 w-4 shrink-0 text-signal" />
+                                ) : (
+                                  <ChevronRightIcon className="h-4 w-4 shrink-0 text-steel-400" />
+                                )}
+                                <div>
+                                  <p className="font-display text-sm font-bold uppercase text-white">
+                                    {cand.fullName}
+                                  </p>
+                                  <p className="text-[11px] text-signal">
+                                    {cand.jobTitle}
+                                    {cand.department ? ` · ${cand.department}` : ''}
+                                  </p>
+                                </div>
+                              </div>
+                            </td>
+
+                            <td className="px-4 py-3.5">
+                              <p className="font-mono text-xs text-steel-200">{cand.mobile}</p>
+                              <p className="text-[11px] text-steel-400">
+                                {cand.location || '—'}
+                              </p>
+                            </td>
+
+                            <td className="px-4 py-3.5">
+                              <p className="font-medium text-white">
+                                <span className="font-normal text-steel-400">Qual: </span>
+                                {cand.qualification || '—'}
+                              </p>
+                              <p className="text-[11px] text-steel-300">
+                                <span className="text-steel-400">Exp: </span>
+                                {formatExperience(cand.experience)}
+                              </p>
+                            </td>
+
+                            <td className="px-4 py-3.5 font-mono text-[11px] text-steel-300">
+                              {new Date(cand.createdAt).toLocaleDateString('en-IN', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric'
+                              })}
+                            </td>
+
+                            <td className="px-4 py-3.5">
+                              <select
+                                aria-label={`Candidate status for ${cand.fullName}`}
+                                value={cand.status}
+                                disabled={updatingCandidateId === cand._id}
+                                onClick={(e) => e.stopPropagation()}
+                                onChange={(e) =>
+                                  handleCandidateStatusChange(
+                                    cand._id,
+                                    e.target.value as CandidateStatus
+                                  )
+                                }
+                                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider focus:outline-none disabled:opacity-50 ${statusMeta.badgeClass}`}
+                              >
+                                {CANDIDATE_STATUS_OPTIONS.map((opt) => (
+                                  <option
+                                    key={opt.value}
+                                    value={opt.value}
+                                    className="bg-[#0B0F18] text-white"
+                                  >
+                                    {opt.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </td>
+
+                            <td className="px-4 py-3.5 text-right">
+                              <div className="inline-flex items-center gap-2">
+                                {cand.cvFileName && (
+                                  <button
+                                    type="button"
+                                    disabled={downloadingCvId === cand._id}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleDownloadCv(cand);
+                                    }}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-signal/40 bg-signal/10 px-2.5 py-1.5 text-xs font-semibold text-signal hover:bg-signal hover:text-ink-950 disabled:opacity-50"
+                                    title={`Download ${cand.cvFileName}`}
+                                  >
+                                    <DownloadIcon className="h-3.5 w-3.5" />
+                                    {downloadingCvId === cand._id ? 'Loading...' : 'CV PDF'}
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDeleteCandidate(cand);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-300 hover:border-red-400/60 hover:text-red-400"
+                                  title="Delete candidate"
+                                >
+                                  <Trash2Icon className="h-3.5 w-3.5" />
+                                  Delete
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+
+                          {isExpanded && (
+                            <tr className="bg-[#080B12]/70">
+                              <td colSpan={6} className="px-6 py-5">
+                                <div className="grid gap-5 md:grid-cols-3">
+                                  <div className="space-y-1.5 text-xs">
+                                    <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                      Contact &amp; Current Company
+                                    </p>
+                                    <p className="flex items-center gap-2 text-steel-200">
+                                      <MailIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Email:</span>
+                                      <a
+                                        href={`mailto:${cand.email}`}
+                                        className="break-all underline-offset-2 hover:text-signal hover:underline"
+                                      >
+                                        {cand.email}
+                                      </a>
+                                    </p>
+                                    <p className="flex items-center gap-2 text-steel-200">
+                                      <PhoneIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Phone:</span>
+                                      <a
+                                        href={`tel:${cand.mobile.replace(/\s+/g, '')}`}
+                                        className="underline-offset-2 hover:text-signal hover:underline"
+                                      >
+                                        {cand.mobile}
+                                      </a>
+                                    </p>
+                                    <p className="flex items-center gap-2 text-steel-200">
+                                      <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span className="text-steel-400">Location:</span>
+                                      {cand.location || 'Not provided'}
+                                    </p>
+                                    {cand.currentCompany && (
+                                      <p className="flex items-center gap-2 text-steel-300">
+                                        <Building2Icon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                        <span className="text-steel-400">Company:</span>
+                                        {cand.currentCompany}
+                                      </p>
+                                    )}
+                                  </div>
+
+                                  <div className="space-y-1.5 text-xs">
+                                    <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                      Profile &amp; CV
+                                    </p>
+                                    <p className="flex items-center gap-2 text-white font-medium">
+                                      <GraduationCapIcon className="h-3.5 w-3.5 shrink-0 text-signal" />
+                                      <span>
+                                        <span className="font-normal text-steel-400">Qual: </span>
+                                        {cand.qualification || '—'}
+                                        <span className="mx-1.5 text-steel-500">·</span>
+                                        <span className="font-normal text-steel-400">Exp: </span>
+                                        {formatExperience(cand.experience)}
+                                      </span>
+                                    </p>
+                                    {cand.cvFileName && (
+                                      <div className="pt-1">
+                                        <button
+                                          type="button"
+                                          disabled={downloadingCvId === cand._id}
+                                          onClick={() => handleDownloadCv(cand)}
+                                          className="inline-flex items-center gap-2 rounded-xl border border-signal/40 bg-signal/15 px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-signal hover:bg-signal hover:text-ink-950 disabled:opacity-50"
+                                        >
+                                          <DownloadIcon className="h-3.5 w-3.5" />
+                                          Download CV ({cand.cvFileName})
+                                        </button>
+                                      </div>
+                                    )}
+                                    {cand.resumeLink && (
+                                      <p className="pt-1">
+                                        <a
+                                          href={cand.resumeLink}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="text-signal underline underline-offset-2 hover:text-signal-bright break-all"
+                                        >
+                                          External Resume / Portfolio Link
+                                        </a>
+                                      </p>
+                                    )}
+                                    {cand.message && (
+                                      <div className="mt-2 rounded-lg border border-white/10 bg-[#05070B] px-3 py-2 text-steel-300">
+                                        <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                          Cover Note
+                                        </span>
+                                        {cand.message}
+                                      </div>
+                                    )}
+                                  </div>
+
+                                  <div className="space-y-1.5 text-xs">
+                                    <label className="block font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                      Internal HR Notes
+                                    </label>
+                                    <div className="flex gap-2">
+                                      <input
+                                        type="text"
+                                        value={candidateNotesDraft[cand._id] ?? ''}
+                                        onChange={(e) =>
+                                          setCandidateNotesDraft((prev) => ({
+                                            ...prev,
+                                            [cand._id]: e.target.value
+                                          }))
+                                        }
+                                        placeholder="Interview feedback, CTC, notice period..."
+                                        className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3 py-2 text-xs text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
+                                      />
+                                      {notesChanged && (
+                                        <button
+                                          type="button"
+                                          disabled={updatingCandidateId === cand._id}
+                                          onClick={() => handleCandidateNotesSave(cand._id)}
+                                          className="rounded-xl bg-signal px-3.5 py-2 font-display text-[11px] font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright disabled:opacity-50"
+                                        >
+                                          Save
+                                        </button>
+                                      )}
+                                    </div>
+                                    <p className="pt-1 font-mono text-[10px] text-steel-400">
+                                      Applied:{' '}
+                                      {new Date(cand.createdAt).toLocaleString('en-IN', {
+                                        day: '2-digit',
+                                        month: 'short',
+                                        year: 'numeric',
+                                        hour: '2-digit',
+                                        minute: '2-digit'
+                                      })}
+                                    </p>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                        </Fragment>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         ) : (
           <>
         {/* Filter & Search Bar */}
@@ -1810,6 +2438,15 @@ export function AdminPanel() {
               className="rounded-xl border border-white/15 bg-[#05070B] p-2.5 text-steel-300 hover:border-signal hover:text-signal"
             >
               <RefreshCwIcon className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            </button>
+
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
+            >
+              <PlusIcon className="h-4 w-4" />
+              Add Product
             </button>
           </div>
         </div>
@@ -1975,6 +2612,30 @@ export function AdminPanel() {
                   value={catForm.id}
                   onChange={(e) => setCatForm((prev) => ({ ...prev, id: slugify(e.target.value) }))}
                   className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white disabled:opacity-60 focus:border-signal focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <div className="mb-1 flex items-center justify-between">
+                  <label className="block text-xs font-medium text-steel-200">
+                    Dropdown Description (shown in Products menu)
+                  </label>
+                  <span className="font-mono text-[10px] text-steel-400">
+                    {catForm.description.length}/110
+                  </span>
+                </div>
+                <textarea
+                  rows={2}
+                  maxLength={110}
+                  value={catForm.description}
+                  onChange={(e) =>
+                    setCatForm((prev) => ({
+                      ...prev,
+                      description: e.target.value.slice(0, 110)
+                    }))
+                  }
+                  placeholder="Short summary for Products dropdown (max 110 characters)..."
+                  className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2 text-xs text-white placeholder:text-steel-500 focus:border-signal focus:outline-none resize-none"
                 />
               </div>
 

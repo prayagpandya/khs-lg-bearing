@@ -1,17 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { productFamilies } from '../../data/productFamilies';
+import { useCatalogData } from '../../hooks/useCatalogData';
 import { cn } from '../../utils/cn';
 
-type Family = (typeof productFamilies)[number];
+interface MenuFamily {
+  id: string;
+  title: string;
+  description: string;
+  products: Array<{ id: string; title: string; sourceId: string }>;
+}
 
 function CategoryCard({
   family,
   mobile,
   onSelect
 }: {
-  family: Family;
+  family: MenuFamily;
   mobile?: boolean;
   onSelect: () => void;
 }) {
@@ -38,10 +43,12 @@ function CategoryCard({
     );
   }
 
-  const previewList = family.products
-    .slice(0, 3)
-    .map((p) => p.title)
-    .join(' · ');
+  const previewText =
+    family.description.trim() ||
+    family.products
+      .slice(0, 3)
+      .map((p) => p.title)
+      .join(' · ');
 
   return (
     <button
@@ -70,13 +77,9 @@ function CategoryCard({
         </p>
 
         <p className="mt-2 text-[11px] leading-relaxed text-steel-300 line-clamp-2">
-          {previewList}
+          {previewText}
         </p>
       </div>
-
-      <span className="mt-3.5 inline-flex items-center gap-1 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-steel-300 transition-colors group-hover:text-signal">
-        Explore range &rarr;
-      </span>
     </button>
   );
 }
@@ -87,7 +90,7 @@ function ProductList({
   onBack,
   onNavigate
 }: {
-  family: Family;
+  family: MenuFamily;
   mobile?: boolean;
   onBack: () => void;
   onNavigate: () => void;
@@ -156,7 +159,25 @@ function ProductList({
 }
 
 function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNavigate: () => void }) {
-  const [selectedFamily, setSelectedFamily] = useState<Family | null>(null);
+  const { categoriesTree } = useCatalogData();
+  const menuFamilies = useMemo<MenuFamily[]>(
+    () =>
+      categoriesTree.map((cat) => ({
+        id: cat.id,
+        title: cat.name,
+        description: cat.description || '',
+        products: cat.subcategories.flatMap((sub) =>
+          sub.products.map((p) => ({
+            id: p.id,
+            title: p.name,
+            sourceId: p.id
+          }))
+        )
+      })),
+    [categoriesTree]
+  );
+
+  const [selectedFamily, setSelectedFamily] = useState<MenuFamily | null>(null);
 
   useEffect(() => {
     setSelectedFamily(null);
@@ -174,7 +195,7 @@ function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNaviga
       ) : (
         <div className="animate-[fadeIn_180ms_ease-out]">
           <div className={cn(mobile ? 'grid grid-cols-1' : 'grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4')}>
-            {productFamilies.map((family) => (
+            {menuFamilies.map((family) => (
               <CategoryCard
                 key={family.id}
                 family={family}

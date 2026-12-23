@@ -6,64 +6,88 @@ export interface ProductFamilyDefinition {
   products: Array<{ id: string; title: string; sourceId: string }>;
 }
 
-const family = (id: string, title: string, products: Array<[string, string, string?]>): ProductFamilyDefinition => ({
+const family = (
+  id: string,
+  title: string,
+  products: Array<[string, string, string?]>
+): ProductFamilyDefinition => ({
   id,
   title,
-  products: products.map(([productId, productTitle, sourceId = productId]) => ({ id: productId, title: productTitle, sourceId }))
+  products: products.map(([productId, productTitle, sourceId = productId]) => ({
+    id: productId,
+    title: productTitle,
+    sourceId
+  }))
 });
 
 export const productFamilyDefinitions: ProductFamilyDefinition[] = [
-  family('rolling-bearings', 'Rolling Bearings', [
+  family('ball-bearings', 'Ball Bearings', [
     ['deep-groove-ball-bearings', 'Deep Groove Ball Bearings'],
+    ['miniature-ball-bearings', 'Miniature Ball Bearings'],
+    ['precision-angular-contact-bearings', 'Angular Contact Ball Bearings'],
+    ['self-aligning-ball-bearings', 'Self-Aligning Ball Bearings'],
+    ['thrust-ball-bearings', 'Thrust Ball Bearings']
+  ]),
+  family('roller-bearings', 'Roller Bearings', [
     ['taper-roller-bearings', 'Taper Roller Bearings'],
     ['spherical-roller-bearings', 'Spherical Roller Bearings'],
-    ['self-aligning-ball-bearings', 'Self-Aligning Ball Bearings'],
-    ['thrust-ball-bearings', 'Thrust Ball Bearings'],
+    ['cylindrical-roller-bearings', 'Cylindrical Roller Bearings'],
     ['cylindrical-roller-thrust-bearings', 'Cylindrical Roller Thrust Bearings'],
-    ['spherical-roller-thrust-bearings', 'Spherical Roller Thrust Bearings'],
-    ['precision-angular-contact-bearings', 'Precision Angular Contact Bearings'],
-    ['miniature-ball-bearings', 'Miniature Ball Bearings'],
-    ['cylindrical-roller-bearings', 'Cylindrical Roller Bearings']
+    ['spherical-roller-thrust-bearings', 'Spherical Roller Thrust Bearings']
   ]),
-  family('needle-roller-bearings', 'Needle Roller Bearings', [
-    ['machined-type-needle-roller-bearings', 'Machined Type Needle Roller Bearings'],
+  family('needle-bearings', 'Needle Bearings', [
     ['drawn-cup-needle-roller-bearings', 'Drawn Cup Needle Roller Bearings'],
-    ['thrust-needle-roller-bearings', 'Thrust Needle Roller Bearings'],
-    ['flat-roller-cages', 'Flat Roller Cages']
+    ['machined-type-needle-roller-bearings', 'Machined Needle Roller Bearings'],
+    ['needle-roller-and-cage-assemblies', 'Needle Roller and Cage Assemblies'],
+    ['flat-roller-cages', 'Flat Needle Roller Cages'],
+    ['thrust-needle-roller-bearings', 'Thrust Needle Roller Bearings & Washers']
   ]),
-  family('bearing-units-housings', 'Bearing Units & Housings', [
+  family('track-rollers-cam-followers', 'Track Rollers & Cam Followers', [
+    ['stud-and-yoke-track-roller-bearings', 'Stud Type Track Rollers (Cam Followers)'],
+    ['track-roller-bearings', 'Yoke Type Track Rollers']
+  ]),
+  family('pillow-blocks-housings', 'Pillow Blocks & Housings', [
     ['pillow-block-bearings', 'Pillow Block Bearings'],
-    ['heavy-duty-pillow-block-bearings', 'Heavy Duty Pillow Block Bearings', 'pillow-block-bearings'],
-    ['support-unit-for-ball-screw', 'Support Unit for Ball Screw', 'pillow-block-bearings']
+    ['heavy-duty-pillow-block-bearings', 'XLF Heavy Duty Pillow Block Bearings'],
+    ['thermoplastic-body-pillow-block-bearings', 'Thermoplastic Body Pillow Block Bearings'],
+    ['insert-bearings', 'Insert Bearings'],
+    ['pillow-block-housings', 'Pillow Block Housings']
   ]),
-  family('linear-motion', 'Linear Motion', [
+  family('linear-bushings-guides', 'Linear Bushings & Guides', [
     ['linear-motion-bearings', 'Linear Motion Bearings'],
-    ['linear-motion-bearings-with-housing', 'Linear Motion Bearings with Housing', 'linear-motion-shafts-with-support'],
-    ['dual-shaft-guides-blocks', 'Dual Shaft Guides & Blocks', 'dual-shaft-guides'],
-    ['cross-roller-guideway', 'Cross Roller Guideway', 'linear-motion-bearings']
+    ['super-ball-bushings', 'Super Ball Bushings'],
+    ['linear-bushing-housing-units', 'Linear Bushing Housing Units'],
+    ['plastic-body-linear-motion-bushings', 'Plastic Body Linear Motion Bushings'],
+    ['oilless-linear-bushings', 'Oilless Linear Bushings'],
+    ['dual-shaft-guides', 'Dual Guides'],
+    ['support-unit-for-ball-screw', 'Ball Screw Support Units']
   ]),
-  family('linear-shafts', 'Linear Shafts', [
-    ['hard-chrome-shafts', 'Hard-Chrome Shafts', 'hard-chrome-shafts'],
-    ['shafts-with-support', 'Shafts with support', 'shafts-with-support'],
-    ['shaft-supporting-units', 'Shaft Supporting Units', 'shaft-supporting-units']
+  family('linear-shafts-supports', 'Linear Shafts & Supports', [
+    ['hard-chrome-shafts', 'Hard-Chrome Shafts'],
+    ['hard-chrome-hollow-shafts', 'Hard Chrome Hollow Shafts'],
+    ['soft-chrome-shafts', 'Soft Chrome Shafts'],
+    ['shafts-with-support', 'Shafts with Aluminium Support'],
+    ['shaft-supporting-units', 'Shaft Support Units'],
+    ['shaft-custom-made', 'Custom Machined Shafts']
   ]),
-  family('rod-ends-track-rollers', 'Rod Ends, Spherical & Track Roller Bearings', [
+  family('rod-ends-spherical-bearings', 'Rod Ends & Spherical Bearings', [
     ['rod-end-bearings', 'Rod End Bearings'],
-    ['radial-spherical-plain-bearings', 'Radial Spherical Plain Bearings'],
-    ['stud-type-track-roller-bearings', 'Stud Type Track Roller Bearings', 'stud-and-yoke-track-roller-bearings'],
-    ['yoke-type-track-roller-bearings', 'Yoke Type Track Roller Bearings', 'stud-and-yoke-track-roller-bearings'],
-    ['track-roller-bearings', 'Track Roller Bearings']
+    ['radial-spherical-plain-bearings', 'Radial Spherical Plain Bearings']
   ]),
-  family('clutches-bushes', 'Clutches & Bushes', [
-    ['drawn-cup-needle-roller-clutches', 'Drawn Cup Needle Roller Clutches'],
-    ['one-way-clutch', 'One Way Clutch'],
-    ['permaglide-dry-bush', 'Permaglide Dry Bush']
+  family('dry-bronze-bushes', 'Dry & Bronze Bushes', [
+    ['self-lubricating-dry-bushes', 'Self-Lubricating Dry Bushes'],
+    ['bronze-bushes', 'Bronze Bushes']
   ]),
-  family('power-transmission', 'Power Transmission', [
-    ['classical-wrapped-v-belt', 'V-Belts'],
-    ['industrial-rubber-timing-belt', 'Timing Belts'],
-    ['poly-ribbed-v-belt', 'Poly-Ribbed Belts'],
-    ['wedge-cogged-v-belt', 'Wedge Cogged Belts']
+  family('one-way-clutches', 'One Way Clutches', [
+    ['one-way-clutch', 'One Way Clutch Bearings'],
+    ['drawn-cup-needle-roller-clutches', 'Drawn Cup Needle Roller Clutches']
+  ]),
+  family('v-belts-timing-belts', 'V-Belts & Timing Belts', [
+    ['classical-wrapped-v-belt', 'Classical Wrapped V-Belt'],
+    ['wedge-cogged-v-belt', 'Wedge Cogged V-Belt'],
+    ['poly-ribbed-v-belt', 'Poly-Ribbed V-Belt'],
+    ['industrial-pu-timing-belt', 'Industrial PU Timing Belt'],
+    ['industrial-rubber-timing-belt', 'Industrial Rubber Timing Belt']
   ])
 ];
 
@@ -82,8 +106,16 @@ export const productFamilies = productFamilyDefinitions.map((definition) => ({
 }));
 
 export const powerTransmissionLinks = [
-  { id: 'v-belts', title: 'V-Belts', href: '/products?category=power-transmission&sub=v-belts-sub' },
-  { id: 'timing-belts', title: 'Timing Belts', href: '/products?category=power-transmission&sub=timing-belts-sub' }
+  {
+    id: 'v-belts',
+    title: 'V-Belts',
+    href: '/products?category=v-belts-timing-belts'
+  },
+  {
+    id: 'timing-belts',
+    title: 'Timing Belts',
+    href: '/products?category=v-belts-timing-belts'
+  }
 ];
 
 export type ProductFamily = (typeof productFamilies)[number];

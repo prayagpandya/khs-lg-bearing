@@ -1,10 +1,24 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowDownIcon, ArrowUpRightIcon, BriefcaseBusinessIcon, CalculatorIcon, ClipboardListIcon, Code2Icon, MegaphoneIcon, UsersIcon, XIcon } from 'lucide-react';
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+  BriefcaseBusinessIcon,
+  CalculatorIcon,
+  CheckCircle2Icon,
+  ClipboardListIcon,
+  Code2Icon,
+  FileTextIcon,
+  MegaphoneIcon,
+  UploadIcon,
+  UsersIcon,
+  XIcon
+} from 'lucide-react';
 import { PageHero } from '../components/layout/PageHero';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { COMPANY_PHONE, COMPANY_PHONE_RAW } from '../data/company';
+import { COUNTRY_CODES } from '../data/countryCodes';
 import { ApplicationFormData, Job, jobs, openWhatsAppApplication } from '../data/jobs';
 import { startSmoothScroll, stopSmoothScroll } from '../hooks/useSmoothScroll';
 import { useSeo } from '../hooks/useSeo';
@@ -19,7 +33,22 @@ const AREAS = [
   { name: 'Management', description: 'Drive strategy, execution and overall business growth.', icon: BriefcaseBusinessIcon }
 ];
 
-const EMPTY_FORM: ApplicationFormData = { fullName: '', mobile: '', email: '', location: '', qualification: '', experience: '', currentCompany: '', resumeLink: '', message: '' };
+interface CareerFormState extends ApplicationFormData {
+  countryCode: string;
+}
+
+const EMPTY_FORM: CareerFormState = {
+  fullName: '',
+  countryCode: '+91',
+  mobile: '',
+  email: '',
+  location: '',
+  qualification: '',
+  experience: '',
+  currentCompany: '',
+  resumeLink: '',
+  message: ''
+};
 
 export function Careers() {
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
@@ -127,14 +156,24 @@ function DetailList({ label, items }: { label: string; items: string[] }) {
 }
 
 function ApplicationModal({ job, onClose }: { job: Job; onClose: () => void }) {
-  const [form, setForm] = useState<ApplicationFormData>(EMPTY_FORM);
-  const [errors, setErrors] = useState<Partial<Record<keyof ApplicationFormData, string>>>({});
+  const [form, setForm] = useState<CareerFormState>(EMPTY_FORM);
+  const [cvFile, setCvFile] = useState<{
+    fileName: string;
+    mimeType: string;
+    data: string;
+  } | null>(null);
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof CareerFormState | 'cvFile', string>>
+  >({});
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     stopSmoothScroll();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape' && !submitting) onClose();
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -144,60 +183,190 @@ function ApplicationModal({ job, onClose }: { job: Job; onClose: () => void }) {
       document.removeEventListener('keydown', onKeyDown);
       startSmoothScroll();
     };
-  }, [onClose]);
+  }, [onClose, submitting]);
+
+  const validateCareerField = (
+    key: keyof CareerFormState,
+    value: string
+  ): string | undefined => {
+    const trimmed = value.trim();
+    switch (key) {
+      case 'fullName':
+        if (!trimmed) return 'Please enter your full name.';
+        if (trimmed.length < 2) return 'Name must be at least 2 characters.';
+        if (!/^[a-zA-Z\s.'-]+$/.test(trimmed)) {
+          return 'Name can only contain alphabetic letters and spaces.';
+        }
+        return undefined;
+      case 'mobile': {
+        const digits = value.replace(/\D/g, '');
+        if (!digits) return 'Please enter your 10-digit mobile number.';
+        if (!/^\d{10}$/.test(digits)) {
+          return 'Mobile number must be exactly 10 digits.';
+        }
+        return undefined;
+      }
+      case 'email':
+        if (!trimmed) return 'Please enter your email address.';
+        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmed)) {
+          return 'Enter a valid email address (e.g. name@company.com).';
+        }
+        return undefined;
+      case 'location':
+        if (!trimmed) return 'Please enter your current location.';
+        if (trimmed.length < 2) return 'Location must be at least 2 characters.';
+        if (!/^[a-zA-Z\s,.-]+$/.test(trimmed)) {
+          return 'Location should contain only letters and spaces.';
+        }
+        return undefined;
+      case 'qualification':
+        if (!trimmed) return 'Please enter your qualification.';
+        if (trimmed.length < 2) return 'Qualification must be at least 2 characters.';
+        return undefined;
+      case 'experience':
+        if (!trimmed) return 'Please enter your total experience.';
+        return undefined;
+      case 'resumeLink':
+        if (trimmed && !/^https?:\/\/[^\s$.?#].[^\s]*$/i.test(trimmed)) {
+          return 'Enter a valid link (starting with http:// or https://).';
+        }
+        return undefined;
+      default:
+        return undefined;
+    }
+  };
 
   const update =
-    (key: keyof ApplicationFormData) =>
-    (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (key: keyof CareerFormState) =>
+    (
+      event: React.ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >
+    ) => {
       let val = event.target.value;
       if (key === 'mobile') {
         val = val.replace(/\D/g, '').slice(0, 10);
       }
       setForm((current) => ({ ...current, [key]: val }));
-      setErrors((current) => ({ ...current, [key]: undefined }));
+      if (hasSubmitted || errors[key]) {
+        const fieldError = validateCareerField(key, val);
+        setErrors((current) => ({ ...current, [key]: fieldError }));
+      }
+      setSubmitError(null);
     };
 
-  const submit = (event: FormEvent) => {
+  const handleCvChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) {
+      setCvFile(null);
+      if (hasSubmitted) {
+        setErrors((cur) => ({ ...cur, cvFile: 'Please upload your CV / Resume PDF.' }));
+      }
+      return;
+    }
+    const isPdf =
+      file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      setCvFile(null);
+      setErrors((cur) => ({
+        ...cur,
+        cvFile: 'Only PDF files are accepted for CV upload.'
+      }));
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      setCvFile(null);
+      setErrors((cur) => ({
+        ...cur,
+        cvFile: 'CV PDF file size must be 4 MB or smaller.'
+      }));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setCvFile({
+        fileName: file.name,
+        mimeType: file.type || 'application/pdf',
+        data: String(reader.result || '')
+      });
+      setErrors((cur) => ({ ...cur, cvFile: undefined }));
+      setSubmitError(null);
+    };
+    reader.onerror = () => {
+      setErrors((cur) => ({
+        ...cur,
+        cvFile: 'Could not read the PDF file. Please try again.'
+      }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
-    const next: Partial<Record<keyof ApplicationFormData, string>> = {};
-
-    const trimmedName = form.fullName.trim();
-    if (!trimmedName) {
-      next.fullName = 'Full name is required.';
-    } else if (trimmedName.length < 2) {
-      next.fullName = 'Name must be at least 2 characters.';
-    } else if (!/^[a-zA-Z\s.'-]+$/.test(trimmedName)) {
-      next.fullName = 'Name can only contain alphabetic letters and spaces.';
+    setHasSubmitted(true);
+    const keysToValidate: Array<keyof CareerFormState> = [
+      'fullName',
+      'mobile',
+      'email',
+      'location',
+      'qualification',
+      'experience',
+      'resumeLink'
+    ];
+    const next: Partial<Record<keyof CareerFormState | 'cvFile', string>> = {};
+    for (const k of keysToValidate) {
+      const err = validateCareerField(k, form[k]);
+      if (err) next[k] = err;
     }
-
-    const cleanMobile = form.mobile.replace(/\D/g, '');
-    if (!cleanMobile) {
-      next.mobile = 'Mobile number is required.';
-    } else if (cleanMobile.length !== 10) {
-      next.mobile = 'Mobile number must be exactly 10 digits.';
-    } else if (!/^[6-9]\d{9}$/.test(cleanMobile)) {
-      next.mobile = 'Enter a valid 10-digit mobile number (e.g. 9876543210).';
-    }
-
-    const trimmedEmail = form.email.trim();
-    if (!trimmedEmail) {
-      next.email = 'Email address is required.';
-    } else if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(trimmedEmail)) {
-      next.email = 'Enter a valid email address (e.g. name@company.com).';
-    }
-
-    if (form.resumeLink.trim() && !/^https?:\/\/[^\s$.?#].[^\s]*$/i.test(form.resumeLink.trim())) {
-      next.resumeLink = 'Enter a valid link (starting with http:// or https://)';
+    if (!cvFile) {
+      next.cvFile = 'Please upload your CV / Resume in PDF format.';
     }
 
     setErrors(next);
     if (Object.keys(next).length > 0) return;
+
     setSubmitting(true);
-    window.setTimeout(() => {
-      openWhatsAppApplication(job, form);
+    setSubmitError(null);
+
+    const formattedMobile = `${form.countryCode} ${form.mobile.replace(/\D/g, '')}`;
+
+    try {
+      const res = await fetch('/api/candidates', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName.trim(),
+          mobile: formattedMobile,
+          email: form.email.trim(),
+          location: form.location.trim(),
+          qualification: form.qualification.trim(),
+          experience: form.experience.trim(),
+          currentCompany: form.currentCompany.trim(),
+          resumeLink: form.resumeLink.trim(),
+          cvFileName: cvFile?.fileName || '',
+          cvMimeType: cvFile?.mimeType || 'application/pdf',
+          cvData: cvFile?.data || '',
+          message: form.message.trim(),
+          jobId: job.id,
+          jobTitle: job.title,
+          department: job.department
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || 'Failed to submit application.');
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit application right now. Please try again.'
+      );
+    } finally {
       setSubmitting(false);
-      onClose();
-    }, 450);
+    }
   };
 
   return createPortal(
@@ -224,130 +393,253 @@ function ApplicationModal({ job, onClose }: { job: Job; onClose: () => void }) {
           <XIcon className="h-5 w-5" aria-hidden />
         </button>
 
-        <TechnicalLabel code="Application">Join the team</TechnicalLabel>
-        <h2
-          id="application-heading"
-          className="mt-5 max-w-xl pr-8 font-display text-3xl font-bold uppercase leading-none text-steel-50 sm:text-4xl"
-        >
-          Apply for <span className="text-signal">{job.title}</span>
-        </h2>
-
-        <form onSubmit={submit} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
-          <div className="flex flex-col sm:col-span-2">
-            <label htmlFor="selected-position" className="field-label text-xs">
-              Selected position
-            </label>
-            <input
-              id="selected-position"
-              value={job.title}
-              readOnly
-              className="field-input text-xs font-semibold text-signal"
-            />
+        {submitted ? (
+          <div className="py-10 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/15 text-emerald-400">
+              <CheckCircle2Icon className="h-7 w-7" aria-hidden />
+            </div>
+            <h2 className="mt-5 font-display text-2xl font-bold uppercase text-steel-50 sm:text-3xl">
+              Application Submitted
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-steel-300">
+              Thank you, <strong className="text-white">{form.fullName}</strong>. Your application
+              and CV for <strong className="text-signal">{job.title}</strong> have been saved. Our
+              HR team will review your profile and reach out soon.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => openWhatsAppApplication(job, { ...form, mobile: `${form.countryCode} ${form.mobile}` })}
+                className="inline-flex items-center gap-2 border border-signal px-5 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.14em] text-signal hover:bg-signal hover:text-ink-950"
+              >
+                Also Notify via WhatsApp
+                <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="bg-signal px-6 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 hover:bg-signal-bright"
+              >
+                Done
+              </button>
+            </div>
           </div>
-
-          <Field
-            id="full-name"
-            label="Full name"
-            placeholder="e.g. Vikram Patil"
-            value={form.fullName}
-            onChange={update('fullName')}
-            required
-            error={errors.fullName}
-          />
-          <Field
-            id="mobile"
-            label="Mobile number"
-            type="tel"
-            inputMode="numeric"
-            maxLength={10}
-            placeholder="10-digit number (e.g. 9876543210)"
-            value={form.mobile}
-            onChange={update('mobile')}
-            required
-            error={errors.mobile}
-          />
-          <Field
-            id="email"
-            label="Email address"
-            type="email"
-            placeholder="e.g. vikram@example.com"
-            value={form.email}
-            onChange={update('email')}
-            required
-            error={errors.email}
-          />
-          <Field
-            id="location"
-            label="Current location"
-            placeholder="e.g. Pune, Maharashtra"
-            value={form.location}
-            onChange={update('location')}
-          />
-          <Field
-            id="qualification"
-            label="Qualification"
-            placeholder="e.g. B.E. Mechanical / Diploma"
-            value={form.qualification}
-            onChange={update('qualification')}
-          />
-          <Field
-            id="experience"
-            label="Total experience"
-            placeholder="e.g. 3 years in CNC precision machining"
-            value={form.experience}
-            onChange={update('experience')}
-          />
-          <Field
-            id="current-company"
-            label="Current company"
-            placeholder="e.g. Precision Engineering Works"
-            value={form.currentCompany}
-            onChange={update('currentCompany')}
-          />
-
-          <div className="flex flex-col sm:col-span-2">
-            <Field
-              id="resume-link"
-              label="Resume / CV link"
-              value={form.resumeLink}
-              onChange={update('resumeLink')}
-              placeholder="Paste your Google Drive / OneDrive / portfolio resume link"
-              hint="Please make sure the link is accessible."
-            />
-          </div>
-
-          <div className="flex flex-col sm:col-span-2">
-            <label htmlFor="application-message" className="field-label text-xs">
-              Message / cover note
-            </label>
-            <textarea
-              id="application-message"
-              value={form.message}
-              onChange={update('message')}
-              rows={4}
-              placeholder="Tell us about your experience, expertise, or reasons for applying..."
-              className="field-input resize-y text-xs"
-            />
-          </div>
-
-          <div className="flex flex-col gap-3 pt-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
-            <button
-              type="button"
-              onClick={onClose}
-              className="border border-ink-600 px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel-400 hover:border-signal hover:text-signal"
+        ) : (
+          <>
+            <TechnicalLabel code="Application">Join the team</TechnicalLabel>
+            <h2
+              id="application-heading"
+              className="mt-5 max-w-xl pr-8 font-display text-3xl font-bold uppercase leading-none text-steel-50 sm:text-4xl"
             >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 bg-signal px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-950 hover:bg-signal-bright disabled:cursor-wait disabled:opacity-70"
-            >
-              {submitting ? 'Opening WhatsApp...' : 'Submit application'}
-              <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
-            </button>
-          </div>
-        </form>
+              Apply for <span className="text-signal">{job.title}</span>
+            </h2>
+
+            {submitError && (
+              <p
+                className="mt-4 border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-400"
+                role="alert"
+              >
+                {submitError}
+              </p>
+            )}
+
+            <form onSubmit={submit} noValidate className="mt-8 grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col sm:col-span-2">
+                <label htmlFor="selected-position" className="field-label text-xs">
+                  Selected position
+                </label>
+                <input
+                  id="selected-position"
+                  value={job.title}
+                  readOnly
+                  className="field-input text-xs font-semibold text-signal"
+                />
+              </div>
+
+              <Field
+                id="full-name"
+                label="Full name"
+                placeholder="e.g. Vikram Patil"
+                value={form.fullName}
+                onChange={update('fullName')}
+                required
+                error={errors.fullName}
+              />
+
+              <div className="flex flex-col">
+                <label htmlFor="mobile" className="field-label text-xs">
+                  Mobile number <span className="text-signal">*</span>
+                </label>
+                <div className="flex gap-1.5">
+                  <select
+                    id="career-country-code"
+                    aria-label="Country code"
+                    value={form.countryCode}
+                    onChange={update('countryCode')}
+                    className="w-[82px] shrink-0 rounded-xl border border-ink-600 bg-ink-950 px-1.5 py-2.5 text-[11px] text-steel-100 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40"
+                  >
+                    {COUNTRY_CODES.map((c) => (
+                      <option key={`${c.iso}-${c.dialCode}`} value={c.dialCode} title={c.name}>
+                        {c.iso} ({c.dialCode})
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    id="mobile"
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="10-digit number (e.g. 9876543210)"
+                    value={form.mobile}
+                    onChange={update('mobile')}
+                    required
+                    aria-invalid={Boolean(errors.mobile)}
+                    className={`field-input min-w-0 flex-1 text-xs ${
+                      errors.mobile ? 'border-red-400/80 ring-1 ring-red-400/30' : ''
+                    }`}
+                  />
+                </div>
+                {errors.mobile && (
+                  <p className="mt-1 text-xs font-medium text-red-500" role="alert">
+                    {errors.mobile}
+                  </p>
+                )}
+              </div>
+
+              <Field
+                id="email"
+                label="Email address"
+                type="email"
+                placeholder="e.g. vikram@example.com"
+                value={form.email}
+                onChange={update('email')}
+                required
+                error={errors.email}
+              />
+              <Field
+                id="location"
+                label="Current location"
+                placeholder="e.g. Pune, Maharashtra"
+                value={form.location}
+                onChange={update('location')}
+                required
+                error={errors.location}
+              />
+              <Field
+                id="qualification"
+                label="Qualification"
+                placeholder="e.g. B.E. Mechanical / Diploma"
+                value={form.qualification}
+                onChange={update('qualification')}
+                required
+                error={errors.qualification}
+              />
+              <Field
+                id="experience"
+                label="Total experience"
+                placeholder="e.g. 3 years in CNC precision machining"
+                value={form.experience}
+                onChange={update('experience')}
+                required
+                error={errors.experience}
+              />
+              <Field
+                id="current-company"
+                label="Current company"
+                placeholder="e.g. Precision Engineering Works"
+                value={form.currentCompany}
+                onChange={update('currentCompany')}
+              />
+
+              {/* CV PDF Upload */}
+              <div className="flex flex-col sm:col-span-2">
+                <label htmlFor="cv-pdf-upload" className="field-label text-xs">
+                  Upload CV / Resume (PDF only, max 4 MB) <span className="text-signal">*</span>
+                </label>
+                <label
+                  htmlFor="cv-pdf-upload"
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed bg-ink-900/60 px-4 py-3 text-xs transition-colors hover:border-signal ${
+                    errors.cvFile ? 'border-red-400/80' : 'border-ink-600'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 text-steel-200 truncate">
+                    {cvFile ? (
+                      <>
+                        <FileTextIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
+                        <span className="truncate font-medium text-white">{cvFile.fileName}</span>
+                      </>
+                    ) : (
+                      <>
+                        <UploadIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
+                        <span className="text-steel-400">
+                          Click to select your CV PDF file...
+                        </span>
+                      </>
+                    )}
+                  </span>
+                  <span className="shrink-0 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-signal">
+                    {cvFile ? 'Change PDF' : 'Browse PDF'}
+                  </span>
+                  <input
+                    id="cv-pdf-upload"
+                    type="file"
+                    accept=".pdf,application/pdf"
+                    onChange={handleCvChange}
+                    className="sr-only"
+                  />
+                </label>
+                {errors.cvFile && (
+                  <p className="mt-1 text-xs font-medium text-red-500" role="alert">
+                    {errors.cvFile}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col sm:col-span-2">
+                <Field
+                  id="resume-link"
+                  label="Portfolio / Drive Link (Optional)"
+                  value={form.resumeLink}
+                  onChange={update('resumeLink')}
+                  placeholder="Paste your Google Drive / OneDrive / portfolio link (optional)"
+                  error={errors.resumeLink}
+                />
+              </div>
+
+              <div className="flex flex-col sm:col-span-2">
+                <label htmlFor="application-message" className="field-label text-xs">
+                  Message / cover note
+                </label>
+                <textarea
+                  id="application-message"
+                  value={form.message}
+                  onChange={update('message')}
+                  rows={4}
+                  placeholder="Tell us about your experience, expertise, or reasons for applying..."
+                  className="field-input resize-y text-xs"
+                />
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-end">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="border border-ink-600 px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel-400 hover:border-signal hover:text-signal"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex items-center justify-center gap-2 bg-signal px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-ink-950 hover:bg-signal-bright disabled:cursor-wait disabled:opacity-70"
+                >
+                  {submitting ? 'Submitting Application...' : 'Submit application'}
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            </form>
+          </>
+        )}
       </div>
     </div>,
     document.body

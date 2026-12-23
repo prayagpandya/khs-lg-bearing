@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
           id: cat.id,
           name: cat.name,
           code: cat.code,
+          description: String(cat.description || '').trim().slice(0, 110),
           subcategories: cat.subcategories || []
         },
         { upsert: true, new: true }

@@ -28,7 +28,13 @@ export async function POST(req: NextRequest) {
 
   try {
     await connectDB();
-    const { id, name, code, subcategories = [] } = await req.json().catch(() => ({}));
+    const {
+      id,
+      name,
+      code,
+      description = '',
+      subcategories = []
+    } = await req.json().catch(() => ({}));
     if (!id || !name || !code) {
       return NextResponse.json(
         { error: 'id, name, and code are required' },
@@ -42,7 +48,13 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
-    const created = await Category.create({ id, name, code, subcategories });
+    const created = await Category.create({
+      id,
+      name,
+      code,
+      description: String(description || '').trim().slice(0, 110),
+      subcategories
+    });
     return NextResponse.json({ category: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
