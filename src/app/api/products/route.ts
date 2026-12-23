@@ -10,21 +10,36 @@ export async function GET(req: NextRequest) {
     await connectDB();
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category');
+    const brand = searchParams.get('brand');
     const search = searchParams.get('search');
 
     const filter: Record<string, unknown> = {};
     if (category && category !== 'all') {
       filter.categoryId = category;
     }
+    if (brand && brand !== 'all') {
+      if (brand === 'KHS-LG') {
+        filter.$or = [{ brand: 'KHS-LG' }, { brand: { $exists: false } }, { brand: '' }];
+      } else {
+        filter.brand = brand;
+      }
+    }
     if (search && search.trim()) {
       const q = search.trim();
-      filter.$or = [
+      const searchCond = [
         { name: { $regex: q, $options: 'i' } },
         { code: { $regex: q, $options: 'i' } },
+        { brand: { $regex: q, $options: 'i' } },
         { categoryName: { $regex: q, $options: 'i' } },
         { subcategoryName: { $regex: q, $options: 'i' } },
         { series: { $regex: q, $options: 'i' } }
       ];
+      if (filter.$or) {
+        filter.$and = [{ $or: filter.$or as Record<string, unknown>[] }, { $or: searchCond }];
+        delete filter.$or;
+      } else {
+        filter.$or = searchCond;
+      }
     }
 
     const products = await Product.find(filter).sort({ categoryId: 1, name: 1 }).lean();

@@ -10,6 +10,7 @@ export interface DbCategory {
   id: string;
   name: string;
   code: string;
+  brand?: string;
   description?: string;
   subcategories: Array<{ id: string; name: string }>;
 }
@@ -40,10 +41,20 @@ export function useCatalogData() {
         if (!active) return;
 
         if (Array.isArray(prodData.products) && prodData.products.length > 0) {
-          setProducts(prodData.products);
+          const khsProducts = prodData.products.filter(
+            (p: TreeProduct) => !p.brand || p.brand === 'KHS-LG'
+          );
+          if (khsProducts.length > 0) {
+            setProducts(khsProducts);
+          }
         }
         if (Array.isArray(catData.categories) && catData.categories.length > 0) {
-          setCategories(catData.categories);
+          const khsCategories = catData.categories.filter(
+            (c: DbCategory) => !c.brand || c.brand === 'KHS-LG'
+          );
+          if (khsCategories.length > 0) {
+            setCategories(khsCategories);
+          }
         }
         setLoadedFromDb(true);
       } catch {

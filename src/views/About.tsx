@@ -60,13 +60,13 @@ export function About() {
                     
                       <span className="h-1.5 w-1.5 bg-signal" />
                     </span>
-                    <p className="font-mono text-[10px] uppercase tracking-tech text-signal">
+                    <p className="font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">
                       {String(i + 1).padStart(2, '0')} / {item.step}
                     </p>
-                    <h2 className="mt-3 font-display text-2xl font-semibold uppercase leading-tight tracking-[0.03em] text-steel-50 sm:text-3xl">
+                    <h2 className="mt-3 font-display text-2xl font-semibold uppercase leading-tight tracking-[0.03em] text-white heading-readable-shadow sm:text-3xl">
                       {item.title}
                     </h2>
-                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-steel-400">
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-steel-100 text-readable-shadow">
                       {item.body}
                     </p>
                   </Reveal>

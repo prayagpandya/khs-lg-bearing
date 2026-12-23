@@ -49,7 +49,7 @@ export const brands: BrandDefinition[] = [
     logo: '/assets/brands/iko-logo.webp',
     category: 'Precision bearings / linear motion',
     summary: 'High-precision needle roller bearings and linear motion solutions.',
-    heroHeading: ['Precision', 'in motion.'],
+    heroHeading: ['Compact Force.', 'Japanese Precision.'],
     heroDescription: 'High-precision bearing and linear motion solutions engineered for demanding industrial applications.',
     aboutHeading: 'Precision where motion matters.',
     about: [
@@ -93,7 +93,7 @@ export const brands: BrandDefinition[] = [
     logo: '/assets/brands/won-logo.webp',
     category: 'Linear motion systems',
     summary: 'Precision linear motion systems and components for industrial automation.',
-    heroHeading: ['Precision', 'linear motion.'],
+    heroHeading: ['Smooth Linear', 'Guidance.'],
     heroDescription: 'Precision linear motion components for smooth, accurate and reliable industrial movement.',
     aboutHeading: 'Motion with a measured response.',
     about: [
@@ -139,7 +139,7 @@ export const brands: BrandDefinition[] = [
     logo: '/assets/brands/stieber-logo.webp',
     category: 'Freewheels / overrunning clutches',
     summary: 'Freewheels, overrunning clutches and backstops for demanding drive systems.',
-    heroHeading: ['German engineering.', 'Controlled motion.'],
+    heroHeading: ['German Engineering.', 'Controlled Torque.'],
     heroDescription: 'Freewheels, overrunning clutches and backstop solutions for demanding industrial drive systems.',
     aboutHeading: 'Controlled torque. Reliable motion.',
     about: [
@@ -183,7 +183,7 @@ export const brands: BrandDefinition[] = [
     logo: '/assets/brands/tpi-logo.webp',
     category: 'Precision ball bearings / miniature bearings',
     summary: 'World-class precision deep groove ball bearings and miniature bearings engineered in Taiwan.',
-    heroHeading: ['Precision ball', 'bearings.'],
+    heroHeading: ['Silent Speed.', 'Rotary Reliability.'],
     heroDescription: 'High-speed, ultra-quiet precision deep groove ball bearings engineered for automotive, electric motor, and precision machinery applications.',
     aboutHeading: 'Quiet running. Extreme precision.',
     about: [
@@ -227,7 +227,7 @@ export const brands: BrandDefinition[] = [
     logo: '/assets/brands/hiwin-logo.webp',
     category: 'Linear guideways / ballscrews / motion systems',
     summary: 'Global technology leader in precision linear guideways, ballscrews, and industrial motion control.',
-    heroHeading: ['High-tech', 'motion control.'],
+    heroHeading: ['High-Speed', 'Drive Control.'],
     heroDescription: 'World-class linear guideways, precision ballscrews, and multi-axis motion modules for high-speed CNC machinery, semiconductor, and industrial automation.',
     aboutHeading: 'HI-tech WINner in precision motion.',
     about: [

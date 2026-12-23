@@ -5,6 +5,7 @@ const ProductSchema = new mongoose.Schema(
     id: { type: String, required: true, unique: true, trim: true },
     name: { type: String, required: true, trim: true },
     code: { type: String, required: true, trim: true, uppercase: true },
+    brand: { type: String, default: 'KHS-LG', trim: true, index: true },
     categoryId: { type: String, required: true, trim: true, index: true },
     categoryName: { type: String, required: true, trim: true },
     subcategoryId: { type: String, required: true, trim: true, index: true },

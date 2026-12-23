@@ -8,7 +8,6 @@ import {
   ChevronRightIcon,
   FileTextIcon,
   LayersIcon,
-  MessageCircleIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   XIcon
@@ -17,6 +16,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { brands, getBrand } from '../data/brands';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { MagneticButton } from '../components/ui/MagneticButton';
+import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { company, COMPANY_WHATSAPP_URL } from '../data/company';
 import {
   getBrandProductTree,
@@ -60,7 +60,7 @@ export function BrandPage() {
 }
 
 function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [mobileTreeOpen, setMobileTreeOpen] = useState(false);
@@ -79,14 +79,119 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   const [scrolledSubcategoryId, setScrolledSubcategoryId] = useState<string>('');
   const sidebarScrollRef = useRef<HTMLDivElement>(null);
 
-  const activeCategoryId = params.get('category') ?? '';
-  const activeSubcategoryId = params.get('sub') ?? '';
-  const activeProductSlug = params.get('product') ?? '';
-  const isShowingAll =
-    !activeCategoryId && !activeSubcategoryId && !activeProductSlug && !query.trim();
+  const isShowingAll = !query.trim();
 
-  const brandTree = useMemo(() => getBrandProductTree(brand.slug), [brand.slug]);
-  const brandProducts = useMemo(() => getAllBrandProducts(brand.slug), [brand.slug]);
+  const staticBrandTree = useMemo(() => getBrandProductTree(brand.slug), [brand.slug]);
+  const [dbBrandProducts, setDbBrandProducts] = useState<TreeProduct[]>([]);
+  const [dbBrandCategories, setDbBrandCategories] = useState<
+    Array<{
+      id: string;
+      name: string;
+      code: string;
+      description?: string;
+      subcategories: Array<{ id: string; name: string }>;
+    }>
+  >([]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      fetch(`/api/products?brand=${encodeURIComponent(brand.name)}`).then((r) =>
+        r.ok ? r.json() : null
+      ),
+      fetch(`/api/categories?brand=${encodeURIComponent(brand.name)}`).then((r) =>
+        r.ok ? r.json() : null
+      )
+    ])
+      .then(([prodData, catData]) => {
+        if (!active) return;
+        if (Array.isArray(prodData?.products)) {
+          setDbBrandProducts(prodData.products);
+        }
+        if (Array.isArray(catData?.categories)) {
+          setDbBrandCategories(catData.categories);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [brand.name]);
+
+  const brandTree = useMemo(() => {
+    if (dbBrandProducts.length === 0 && dbBrandCategories.length === 0) return staticBrandTree;
+    const dbById = new Map(dbBrandProducts.map((p) => [p.id, p]));
+    const mergedTree = staticBrandTree.map((cat) => ({
+      ...cat,
+      subcategories: cat.subcategories.map((sub) => ({
+        ...sub,
+        products: sub.products.map((p) => dbById.get(p.id) ?? p)
+      }))
+    }));
+
+    // Merge DB categories & subcategories for this brand
+    for (const dbCat of dbBrandCategories) {
+      let targetCat = mergedTree.find((c) => c.id === dbCat.id);
+      if (!targetCat) {
+        targetCat = {
+          id: dbCat.id,
+          name: dbCat.name,
+          code: dbCat.code,
+          description: dbCat.description || '',
+          subcategories: []
+        };
+        mergedTree.push(targetCat);
+      } else {
+        targetCat.name = dbCat.name;
+        targetCat.code = dbCat.code;
+        if (dbCat.description) targetCat.description = dbCat.description;
+      }
+      for (const dbSub of dbCat.subcategories || []) {
+        if (!targetCat.subcategories.some((s) => s.id === dbSub.id)) {
+          targetCat.subcategories.push({
+            id: dbSub.id,
+            name: dbSub.name,
+            description: '',
+            products: []
+          });
+        }
+      }
+    }
+    const existingIds = new Set(
+      mergedTree.flatMap((c) => c.subcategories.flatMap((s) => s.products.map((p) => p.id)))
+    );
+    for (const dbProd of dbBrandProducts) {
+      if (existingIds.has(dbProd.id)) continue;
+      let targetCat = mergedTree.find((c) => c.id === dbProd.categoryId);
+      if (!targetCat) {
+        targetCat = {
+          id: dbProd.categoryId,
+          name: dbProd.categoryName || dbProd.categoryId,
+          code: String(mergedTree.length + 1).padStart(2, '0'),
+          description: '',
+          subcategories: []
+        };
+        mergedTree.push(targetCat);
+      }
+      let targetSub = targetCat.subcategories.find((s) => s.id === dbProd.subcategoryId);
+      if (!targetSub) {
+        targetSub = {
+          id: dbProd.subcategoryId || `${dbProd.categoryId}-sub`,
+          name: dbProd.subcategoryName || targetCat.name,
+          description: '',
+          products: []
+        };
+        targetCat.subcategories.push(targetSub);
+      }
+      targetSub.products.push(dbProd);
+    }
+    return mergedTree;
+  }, [staticBrandTree, dbBrandProducts]);
+
+  const brandProducts = useMemo(
+    () => brandTree.flatMap((c) => c.subcategories.flatMap((s) => s.products)),
+    [brandTree]
+  );
 
   useSeo({
     title: `${brand.name} | ${brand.category} - KHS-LG`,
@@ -103,28 +208,36 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     setScrolledSubcategoryId('');
   }, [brand.slug]);
 
-  // Sync expanded states if navigated via URL params
+  // Sync expanded states if navigated via initial URL params (e.g. from external link)
   useEffect(() => {
-    if (activeProductSlug) {
-      const match = brandProducts.find((p) => p.id === activeProductSlug);
+    const paramCat = params.get('category') ?? '';
+    const paramSub = params.get('sub') ?? '';
+    const paramProd = params.get('product') ?? '';
+    if (paramProd) {
+      const match = brandProducts.find((p) => p.id === paramProd);
       if (match) {
-        setExpandedCategories((prev) => ({ ...prev, [match.categoryId]: true }));
-        setExpandedSubcategories((prev) => ({ ...prev, [match.subcategoryId]: true }));
+        setExpandedCategories({ [match.categoryId]: true });
+        setExpandedSubcategories({ [match.subcategoryId]: true });
         setSelectedProductId(match.id);
+        setScrolledCategoryId(match.categoryId);
+        setScrolledSubcategoryId(match.subcategoryId);
       }
-    } else if (activeSubcategoryId) {
+    } else if (paramSub) {
       for (const cat of brandTree) {
-        const sub = cat.subcategories.find((s) => s.id === activeSubcategoryId);
+        const sub = cat.subcategories.find((s) => s.id === paramSub);
         if (sub) {
-          setExpandedCategories((prev) => ({ ...prev, [cat.id]: true }));
-          setExpandedSubcategories((prev) => ({ ...prev, [sub.id]: true }));
+          setExpandedCategories({ [cat.id]: true });
+          setExpandedSubcategories({ [sub.id]: true });
+          setScrolledCategoryId(cat.id);
+          setScrolledSubcategoryId(sub.id);
           break;
         }
       }
-    } else if (activeCategoryId) {
-      setExpandedCategories((prev) => ({ ...prev, [activeCategoryId]: true }));
+    } else if (paramCat) {
+      setExpandedCategories({ [paramCat]: true });
+      setScrolledCategoryId(paramCat);
     }
-  }, [activeCategoryId, activeSubcategoryId, activeProductSlug, brandProducts, brandTree]);
+  }, [params, brandProducts, brandTree]);
 
   // Real-time Scroll-Spy: Highlights & expands active category + subcategory in sidebar as user scrolls
   useEffect(() => {
@@ -202,7 +315,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
 
   // Keep active category button visible inside sticky sidebar WITHOUT calling scrollIntoView (which fights window scrolling!)
   useEffect(() => {
-    const activeId = activeCategoryId || scrolledCategoryId;
+    const activeId = scrolledCategoryId;
     if (!activeId || !sidebarScrollRef.current) return;
     const navBtn = sidebarScrollRef.current.querySelector<HTMLElement>(
       `[data-brand-sidebar-cat="${activeId}"]`
@@ -220,89 +333,84 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
         });
       }
     }
-  }, [activeCategoryId, scrolledCategoryId]);
+  }, [scrolledCategoryId]);
 
   const hasExpandedItems =
     Boolean(scrolledCategoryId && isShowingAll) ||
     Object.values(expandedCategories).some(Boolean) ||
     Object.values(expandedSubcategories).some(Boolean);
 
-  const scrollToBrandProductsTop = () => {
-    const target = document.getElementById('brand-products-content-top');
-    if (target) {
-      const topOffset = target.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({
-        top: Math.max(0, topOffset),
-        behavior: 'smooth'
-      });
-    }
+  const scrollToElementOffset = (el: HTMLElement | null, offsetPx: number) => {
+    if (!el) return;
+    const topOffset = el.getBoundingClientRect().top + window.scrollY - offsetPx;
+    window.scrollTo({
+      top: Math.max(0, topOffset),
+      behavior: 'smooth'
+    });
   };
 
-  // Bi-directional Category & Subcategory Click Handlers (matching Products page)
+  const scrollToBrandProductsTop = () => {
+    const target = document.getElementById('brand-products-content-top');
+    scrollToElementOffset(target, 90);
+  };
+
+  // Smoothly jump to a category section while keeping ALL categories scrollable & URL clean (matching Products page)
+  const selectCategory = (categoryId: string) => {
+    setQuery('');
+    setSelectedProductId(null);
+    setExpandedCategories({ [categoryId]: true });
+    setExpandedSubcategories({});
+    setScrolledCategoryId(categoryId);
+    setScrolledSubcategoryId('');
+    setMobileTreeOpen(false);
+    requestAnimationFrame(() => {
+      const target = document.getElementById(`brand-category-section-${categoryId}`);
+      scrollToElementOffset(target, 96);
+    });
+  };
+
+  // Smoothly jump to a subcategory's products while keeping ALL categories scrollable & URL clean
+  const selectSubcategory = (categoryId: string, subcategoryId: string) => {
+    setQuery('');
+    setSelectedProductId(null);
+    setExpandedCategories({ [categoryId]: true });
+    setExpandedSubcategories({ [subcategoryId]: true });
+    setScrolledCategoryId(categoryId);
+    setScrolledSubcategoryId(subcategoryId);
+    setMobileTreeOpen(false);
+    requestAnimationFrame(() => {
+      const target =
+        document.querySelector<HTMLElement>(
+          `#brand-category-section-${categoryId} [data-scroll-sub="${subcategoryId}"]`
+        ) ?? document.getElementById(`brand-category-section-${categoryId}`);
+      scrollToElementOffset(target, 108);
+    });
+  };
+
   const toggleCategory = (categoryId: string) => {
-    setExpandedCategories((prev) => ({ ...prev, [categoryId]: !prev[categoryId] }));
+    setExpandedCategories((prev) => ({ [categoryId]: !prev[categoryId] }));
   };
 
   const handleCategoryClick = (categoryId: string) => {
-    const isExpanded = expandedCategories[categoryId] ?? false;
-    if (isExpanded && activeCategoryId === categoryId) {
-      setExpandedCategories((prev) => ({ ...prev, [categoryId]: false }));
-      const cat = brandTree.find((c) => c.id === categoryId);
-      if (cat) {
-        setExpandedSubcategories((prev) => {
-          const next = { ...prev };
-          cat.subcategories.forEach((s) => {
-            delete next[s.id];
-          });
-          return next;
-        });
-      }
-      selectAll();
-    } else {
-      setExpandedCategories((prev) => ({ ...prev, [categoryId]: true }));
-      selectCategory(categoryId);
-    }
+    selectCategory(categoryId);
   };
 
   const handleSubcategoryClick = (categoryId: string, subcategoryId: string) => {
     const isExpanded = expandedSubcategories[subcategoryId] ?? false;
-    if (isExpanded && activeSubcategoryId === subcategoryId) {
-      setExpandedSubcategories((prev) => ({ ...prev, [subcategoryId]: false }));
-      selectCategory(categoryId);
-    } else {
-      setExpandedSubcategories((prev) => ({ ...prev, [subcategoryId]: true }));
-      selectSubcategory(categoryId, subcategoryId);
-    }
+    setExpandedSubcategories((prev) => ({
+      ...prev,
+      [subcategoryId]: !isExpanded || scrolledSubcategoryId !== subcategoryId
+    }));
+    selectSubcategory(categoryId, subcategoryId);
   };
 
   const selectAll = () => {
-    setParams({});
     setSelectedProductId(null);
     setQuery('');
     setExpandedCategories({});
     setExpandedSubcategories({});
-    setMobileTreeOpen(false);
-    scrollToBrandProductsTop();
-  };
-
-  const selectCategory = (categoryId: string) => {
-    const next = new URLSearchParams();
-    next.set('category', categoryId);
-    setParams(next);
-    setSelectedProductId(null);
-    setExpandedCategories((prev) => ({ ...prev, [categoryId]: true }));
-    setMobileTreeOpen(false);
-    scrollToBrandProductsTop();
-  };
-
-  const selectSubcategory = (categoryId: string, subcategoryId: string) => {
-    const next = new URLSearchParams();
-    next.set('category', categoryId);
-    next.set('sub', subcategoryId);
-    setParams(next);
-    setSelectedProductId(null);
-    setExpandedCategories((prev) => ({ ...prev, [categoryId]: true }));
-    setExpandedSubcategories((prev) => ({ ...prev, [subcategoryId]: true }));
+    setScrolledCategoryId('');
+    setScrolledSubcategoryId('');
     setMobileTreeOpen(false);
     scrollToBrandProductsTop();
   };
@@ -312,43 +420,28 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     navigate(`/products/${product.id}`);
   };
 
-  // Filter products based on search and hierarchy selection
+  // Only narrows cards locally if the user actively types a text search query
   const filteredProducts = useMemo(() => {
-    let list = brandProducts;
-
-    if (activeCategoryId) {
-      list = list.filter((p) => p.categoryId === activeCategoryId);
-    }
-
-    if (activeSubcategoryId) {
-      list = list.filter((p) => p.subcategoryId === activeSubcategoryId);
-    }
-
-    if (activeProductSlug) {
-      list = list.filter((p) => p.id === activeProductSlug);
-    }
-
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      list = list.filter((p) =>
-        [p.name, p.categoryName, p.subcategoryName, p.short, p.description, ...(p.series ?? [])]
-          .join(' ')
-          .toLowerCase()
-          .includes(q)
-      );
-    }
-
-    return list;
-  }, [brandProducts, activeCategoryId, activeSubcategoryId, activeProductSlug, query]);
+    if (!query.trim()) return brandProducts;
+    const q = query.trim().toLowerCase();
+    return brandProducts.filter((p) =>
+      [p.name, p.categoryName, p.subcategoryName, p.short, p.description, ...(p.series ?? [])]
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [brandProducts, query]);
 
   // Effective breadcrumb labels (reacting to scroll in View All mode)
-  const effectiveCategoryId = activeCategoryId || (isShowingAll ? scrolledCategoryId : '');
-  const effectiveSubcategoryId = activeSubcategoryId || (isShowingAll ? scrolledSubcategoryId : '');
+  const effectiveCategoryId = isShowingAll ? scrolledCategoryId : '';
+  const effectiveSubcategoryId = isShowingAll ? scrolledSubcategoryId : '';
   const currentCategory = brandTree.find((c) => c.id === effectiveCategoryId);
   const currentSubcategory = currentCategory?.subcategories.find(
     (s) => s.id === effectiveSubcategoryId
   );
-  const currentProduct = brandProducts.find((p) => p.id === activeProductSlug);
+  const currentProduct = selectedProductId
+    ? brandProducts.find((p) => p.id === selectedProductId)
+    : undefined;
 
   const quoteHref = `/contact?brand=${encodeURIComponent(brand.name)}`;
   const whatsappMessage = `Hello KHS-LG, I am looking for a ${brand.name} product. Product/Series: ______. Please assist.`;
@@ -360,52 +453,52 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   return (
     <main style={accentStyle} className="bg-[#05070B]">
       {/* 1. Hero Header */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#05070B] pb-10 pt-14 sm:pb-12 sm:pt-18 lg:pb-14 lg:pt-22">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#05070B] pb-8 pt-24 sm:pb-10 sm:pt-24 lg:pb-10 lg:pt-[100px]">
         <div className="industrial-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden />
         <div
           className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-20"
           style={{ background: `radial-gradient(circle at 60% 35%, ${brand.accentSoft}, transparent 55%)` }}
           aria-hidden
         />
-        <div className="relative mx-auto grid w-full max-w-[1600px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
-          <div>
-            <div className="mt-2 sm:mt-4">
+        <div className="relative mx-auto grid w-full max-w-[1380px] items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+          <div className="min-w-0">
+            <div>
               {brand.logo && (
-                <div className="brand-logo-dark-box mb-6 inline-flex items-center rounded-xl border border-white/10 bg-black px-5 py-3 shadow-[0_6px_20px_rgba(0,0,0,0.6)]">
+                <div className="brand-logo-dark-box mb-5 inline-flex items-center rounded-xl border border-white/10 bg-black px-5 py-3 shadow-[0_6px_20px_rgba(0,0,0,0.6)]">
                   <img
                     src={brand.logo}
                     alt={`${brand.name} official logo`}
-                    className="h-10 sm:h-12 w-auto object-contain"
+                    className="h-11 sm:h-14 w-auto object-contain"
                   />
                 </div>
               )}
               <TechnicalLabel code={brand.tag}>{brand.company}</TechnicalLabel>
-              <div className="mt-4 flex items-center gap-3">
+              <div className="mt-3 flex items-center gap-3">
                 <span
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: brand.accent, boxShadow: `0 0 24px ${brand.accent}` }}
                   aria-hidden
                 />
-                <span className="font-display text-sm font-bold uppercase tracking-widest text-steel-200">
+                <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-steel-200 text-readable-shadow">
                   {brand.company} · {brand.country}
                 </span>
               </div>
-              <h1 className="mt-4 max-w-3xl font-display text-[clamp(3.2rem,7.5vw,7rem)] font-bold uppercase leading-[0.86] text-white">
+              <h1 className="mt-3.5 font-display text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold uppercase leading-[0.88] text-white heading-readable-shadow">
                 {brand.heroHeading[0]}
                 <br />
                 <span style={{ color: brand.accent }}>{brand.heroHeading[1]}</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-200">
+              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-steel-200 text-readable-shadow">
                 {brand.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <MagneticButton to={quoteHref} variant="yellow">
                   Request a Quote
                 </MagneticButton>
                 <MagneticButton
                   href={`${COMPANY_WHATSAPP_URL}?text=${encodeURIComponent(whatsappMessage)}`}
                   variant="ghost"
-                  icon={<MessageCircleIcon className="h-4 w-4" aria-hidden />}
+                  icon={<WhatsAppIcon className="h-4 w-4 text-[#25D366]" aria-hidden />}
                 >
                   WhatsApp
                 </MagneticButton>
@@ -413,7 +506,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
             </div>
           </div>
 
-          <div className="matte-glass-card relative mx-auto flex aspect-square w-full max-w-[540px] items-center justify-center overflow-hidden rounded-3xl p-10">
+          <div className="matte-glass-card relative mx-auto flex aspect-square w-full max-w-[520px] max-h-[calc(100vh-140px)] items-center justify-center overflow-hidden rounded-3xl p-8 lg:p-10">
             <div className="industrial-grid absolute inset-0 opacity-20" aria-hidden />
             <div
               className="absolute inset-12 rounded-full border"
@@ -572,17 +665,9 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                   <button
                     type="button"
                     onClick={selectAll}
-                    data-active={
-                      !activeCategoryId &&
-                      !activeSubcategoryId &&
-                      !activeProductSlug &&
-                      !scrolledCategoryId
-                    }
+                    data-active={!scrolledCategoryId && !query.trim()}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 font-display text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
-                      !activeCategoryId &&
-                      !activeSubcategoryId &&
-                      !activeProductSlug &&
-                      !scrolledCategoryId
+                      !scrolledCategoryId && !query.trim()
                         ? 'border-signal bg-signal/15 text-signal shadow-[0_0_12px_rgba(245,196,0,0.22)]'
                         : 'border-white/15 bg-[#06090F] text-steel-200 hover:border-signal/50 hover:text-signal'
                     }`}
@@ -600,7 +685,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                     const isScrollCat = isShowingAll && scrolledCategoryId === category.id;
                     const isCategoryExpanded =
                       (expandedCategories[category.id] ?? false) || isScrollCat;
-                    const isCategoryActive = activeCategoryId === category.id || isScrollCat;
+                    const isCategoryActive = isScrollCat;
                     const catProductCount = category.subcategories.reduce(
                       (acc, sub) => acc + sub.products.length,
                       0
@@ -664,8 +749,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                 isScrollCat && scrolledSubcategoryId === subcategory.id;
                               const isSubExpanded =
                                 expandedSubcategories[subcategory.id] ?? false;
-                              const isSubActive =
-                                activeSubcategoryId === subcategory.id || isScrollSub;
+                              const isSubActive = isScrollSub;
 
                               return (
                                 <div
@@ -713,7 +797,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                   {isSubExpanded && (
                                     <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1.5 pl-2.5">
                                       {subcategory.products.map((prod) => {
-                                        const isProdActive = activeProductSlug === prod.id;
+                                        const isProdActive = selectedProductId === prod.id;
 
                                         return (
                                           <button
@@ -811,7 +895,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                     {brandProducts.length}
                   </span>
 
-                  {(activeCategoryId || activeSubcategoryId || activeProductSlug || query) && (
+                  {query.trim() && (
                     <button
                       type="button"
                       onClick={selectAll}
@@ -852,18 +936,39 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                           </span>
                         </div>
 
-                        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
-                          {catProducts.map((product) => (
-                            <ProductCard
-                              key={product.id}
-                              product={product}
-                              brandName={brand.name}
-                              isSelected={selectedProductId === product.id}
-                              scrollSubcategoryId={product.subcategoryId}
-                              onViewBrochure={setViewingProduct}
-                              onDownloadBrochure={setDownloadingProduct}
-                            />
-                          ))}
+                        <div className="space-y-10">
+                          {category.subcategories
+                            .filter((sub) => sub.products.length > 0)
+                            .map((sub) => (
+                              <div key={sub.id} data-scroll-sub={sub.id} className="scroll-mt-28">
+                                <div className="mb-4 flex items-center justify-between gap-3">
+                                  <div className="flex items-center gap-2.5">
+                                    <span className="h-2 w-2 rounded-full bg-signal" aria-hidden />
+                                    <h4 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wider text-signal">
+                                      {sub.name}
+                                    </h4>
+                                  </div>
+                                  <span className="font-mono text-[11px] uppercase tracking-wider text-steel-400">
+                                    {sub.products.length}{' '}
+                                    {sub.products.length === 1 ? 'product' : 'products'}
+                                  </span>
+                                </div>
+
+                                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
+                                  {sub.products.map((product) => (
+                                    <ProductCard
+                                      key={product.id}
+                                      product={product}
+                                      brandName={brand.name}
+                                      isSelected={selectedProductId === product.id}
+                                      scrollSubcategoryId={product.subcategoryId}
+                                      onViewBrochure={setViewingProduct}
+                                      onDownloadBrochure={setDownloadingProduct}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
                         </div>
                       </div>
                     );
@@ -1079,7 +1184,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
             <MagneticButton
               href={`${COMPANY_WHATSAPP_URL}?text=${encodeURIComponent(whatsappMessage)}`}
               variant="ghost"
-              icon={<MessageCircleIcon className="h-4 w-4" aria-hidden />}
+              icon={<WhatsAppIcon className="h-4 w-4 text-[#25D366]" aria-hidden />}
             >
               Send part number on WhatsApp
             </MagneticButton>

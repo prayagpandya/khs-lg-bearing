@@ -158,10 +158,10 @@ export function Contact() {
             <div className="space-y-6">
               <div>
                 <TechnicalLabel code="Direct">Get in touch</TechnicalLabel>
-                <h2 className="mt-2 font-display text-2xl font-bold uppercase text-steel-50 sm:text-3xl">
-                  Connect With Engineering & Sales
+                <h2 className="mt-2 font-display text-2xl font-bold uppercase text-white heading-readable-shadow sm:text-3xl">
+                  Connect With Engineering &amp; Sales
                 </h2>
-                <p className="mt-2 text-sm text-steel-400">
+                <p className="mt-2 text-sm text-steel-100 text-readable-shadow">
                   Speak directly with our technical application team or submit your requirements for expedited quoting, CAD models, and stock verification.
                 </p>
               </div>
@@ -170,9 +170,9 @@ export function Contact() {
               <div className="space-y-px border border-ink-700 bg-ink-700">
                 <div className="flex flex-col justify-between gap-3 bg-ink-950 p-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">Sales Inquiries</p>
+                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Sales Inquiries</p>
                     <a
-                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-steel-50 transition-colors hover:text-signal"
+                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-white text-readable-shadow transition-colors hover:text-signal"
                       href={company.salesEmailHref}
                     >
                       <MailIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
@@ -190,9 +190,9 @@ export function Contact() {
 
                 <div className="flex flex-col justify-between gap-3 bg-ink-950 p-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">General Support</p>
+                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">General Support</p>
                     <a
-                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-steel-50 transition-colors hover:text-signal"
+                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-white text-readable-shadow transition-colors hover:text-signal"
                       href={company.emailHref}
                     >
                       <MailIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
@@ -201,7 +201,7 @@ export function Contact() {
                   </div>
                   <a
                     href={company.emailHref}
-                    className="inline-flex items-center gap-1.5 self-start font-mono text-[10px] uppercase tracking-tech text-steel-400 hover:text-signal hover:underline"
+                    className="inline-flex items-center gap-1.5 self-start font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow hover:text-signal hover:underline"
                   >
                     Write to us
                     <ArrowUpRightIcon className="h-3 w-3" />
@@ -210,9 +210,9 @@ export function Contact() {
 
                 <div className="flex flex-col justify-between gap-3 bg-ink-950 p-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">Direct Phone Line</p>
+                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Direct Phone Line</p>
                     <a
-                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-steel-50 transition-colors hover:text-signal"
+                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-white text-readable-shadow transition-colors hover:text-signal"
                       href={company.phoneHref}
                     >
                       <PhoneIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
@@ -231,8 +231,8 @@ export function Contact() {
                 <div className="bg-ink-950 p-6">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
-                      <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">Instant WhatsApp Chat</p>
-                      <p className="mt-1 font-display text-lg font-semibold uppercase text-steel-50">+91 91752 75964</p>
+                      <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Instant WhatsApp Chat</p>
+                      <p className="mt-1 font-display text-lg font-semibold uppercase text-white text-readable-shadow">+91 91752 75964</p>
                     </div>
                     <a
                       href={COMPANY_WHATSAPP_URL}
@@ -244,8 +244,8 @@ export function Contact() {
                       <ArrowUpRightIcon className="h-3 w-3" />
                     </a>
                   </div>
-                  <p className="mt-2 text-xs text-steel-400">
-                    Quick technical inquiries, stock confirmation & instant quotes.
+                  <p className="mt-2 text-xs text-steel-200 text-readable-shadow">
+                    Quick technical inquiries, stock confirmation &amp; instant quotes.
                   </p>
                 </div>
               </div>
@@ -253,14 +253,14 @@ export function Contact() {
               {/* Working Hours & SLA */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="matte-glass-card rounded-2xl p-5">
-                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-400">Response SLA</p>
-                  <p className="mt-1 font-display text-base font-bold uppercase text-steel-100">Within 2 Hours</p>
-                  <p className="mt-1 text-xs text-steel-300">For standard catalog bearing RFQs during business hours</p>
+                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Response SLA</p>
+                  <p className="mt-1 font-display text-base font-bold uppercase text-white text-readable-shadow">Within 2 Hours</p>
+                  <p className="mt-1 text-xs text-steel-100 text-readable-shadow">For standard catalog bearing RFQs during business hours</p>
                 </div>
                 <div className="matte-glass-card rounded-2xl p-5">
-                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-400">Operating Hours</p>
-                  <p className="mt-1 font-display text-base font-bold uppercase text-steel-100">Mon – Sat: 9am – 7pm</p>
-                  <p className="mt-1 text-xs text-steel-300">Indian Standard Time (IST) • Dispatches active daily</p>
+                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Operating Hours</p>
+                  <p className="mt-1 font-display text-base font-bold uppercase text-white text-readable-shadow">Mon – Sat: 9am – 7pm</p>
+                  <p className="mt-1 text-xs text-steel-100 text-readable-shadow">Indian Standard Time (IST) • Dispatches active daily</p>
                 </div>
               </div>
             </div>

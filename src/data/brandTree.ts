@@ -1064,6 +1064,28 @@ export const BRAND_PRODUCT_TREES: Record<string, TreeCategory[]> = {
   hiwin: HIWIN_CATEGORIES_TREE
 };
 
+export const BRAND_NAME_BY_SLUG: Record<string, string> = {
+  iko: 'IKO',
+  won: 'WON ST',
+  stieber: 'STIEBER',
+  tpi: 'TPI',
+  hiwin: 'HIWIN'
+};
+
+export const ALL_BRAND_TREE_PRODUCTS: TreeProduct[] = Object.entries(BRAND_PRODUCT_TREES).flatMap(
+  ([slug, tree]) => {
+    const brandName = BRAND_NAME_BY_SLUG[slug] || slug.toUpperCase();
+    return tree.flatMap((cat) =>
+      cat.subcategories.flatMap((sub) =>
+        sub.products.map((p) => ({
+          ...p,
+          brand: brandName
+        }))
+      )
+    );
+  }
+);
+
 export function getBrandProductTree(brandSlug: string): TreeCategory[] {
   return BRAND_PRODUCT_TREES[brandSlug] ?? [];
 }

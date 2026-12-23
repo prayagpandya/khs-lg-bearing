@@ -29,9 +29,16 @@ import {
   PRODUCT_CATEGORIES_TREE,
   type TreeProduct
 } from '../data/productTree';
+import {
+  ALL_BRAND_TREE_PRODUCTS,
+  BRAND_NAME_BY_SLUG,
+  BRAND_PRODUCT_TREES
+} from '../data/brandTree';
 import type { DbCategory } from '../hooks/useCatalogData';
 
 const TOKEN_STORAGE_KEY = 'khs_lg_admin_token';
+
+const BRAND_OPTIONS = ['KHS-LG', 'IKO', 'WON ST', 'STIEBER', 'TPI', 'HIWIN'] as const;
 
 type LeadStatus = 'new' | 'contacted' | 'qualified' | 'quoted' | 'converted' | 'closed';
 
@@ -154,6 +161,7 @@ interface ProductFormState {
   id: string;
   name: string;
   code: string;
+  brand: string;
   categoryId: string;
   categoryName: string;
   subcategoryId: string;
@@ -179,6 +187,7 @@ const EMPTY_FORM: ProductFormState = {
   id: '',
   name: '',
   code: '',
+  brand: 'KHS-LG',
   categoryId: DEFAULT_CAT.id,
   categoryName: DEFAULT_CAT.name,
   subcategoryId: DEFAULT_SUB.id,
@@ -249,6 +258,7 @@ export function AdminPanel() {
   );
 
   const [search, setSearch] = useState('');
+  const [brandFilter, setBrandFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('all');
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -261,13 +271,15 @@ export function AdminPanel() {
   // Category & Subcategory modal state
   const [catModalOpen, setCatModalOpen] = useState(false);
   const [editingCatId, setEditingCatId] = useState<string | null>(null);
+  const [catBrandFilter, setCatBrandFilter] = useState('all');
   const [catForm, setCatForm] = useState<{
     id: string;
     name: string;
     code: string;
+    brand: string;
     description: string;
     subcategories: Array<{ id: string; name: string }>;
-  }>({ id: '', name: '', code: '', description: '', subcategories: [] });
+  }>({ id: '', name: '', code: '', brand: 'KHS-LG', description: '', subcategories: [] });
   const [newSubName, setNewSubName] = useState('');
   const [savingCat, setSavingCat] = useState(false);
 
@@ -367,13 +379,33 @@ export function AdminPanel() {
     setSeeding(true);
     setStatusMessage(null);
     try {
-      const categories = PRODUCT_CATEGORIES_TREE.map((cat) => ({
+      const khsCategories = PRODUCT_CATEGORIES_TREE.map((cat) => ({
         id: cat.id,
         name: cat.name,
         code: cat.code,
+        brand: 'KHS-LG',
         description: (cat.description || '').slice(0, 110),
         subcategories: cat.subcategories.map((sub) => ({ id: sub.id, name: sub.name }))
       }));
+
+      const brandCategories = Object.entries(BRAND_PRODUCT_TREES).flatMap(([slug, tree]) => {
+        const brandName = BRAND_NAME_BY_SLUG[slug] || slug.toUpperCase();
+        return tree.map((cat) => ({
+          id: cat.id,
+          name: cat.name,
+          code: cat.code,
+          brand: brandName,
+          description: (cat.description || '').slice(0, 110),
+          subcategories: cat.subcategories.map((sub) => ({ id: sub.id, name: sub.name }))
+        }));
+      });
+
+      const categories = [...khsCategories, ...brandCategories];
+
+      const allDefaultProducts = [
+        ...ALL_TREE_PRODUCTS.map((p) => ({ ...p, brand: p.brand || 'KHS-LG' })),
+        ...ALL_BRAND_TREE_PRODUCTS
+      ];
 
       const res = await fetch('/api/admin/seed', {
         method: 'POST',
@@ -381,7 +413,7 @@ export function AdminPanel() {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify({ products: ALL_TREE_PRODUCTS, categories })
+        body: JSON.stringify({ products: allDefaultProducts, categories })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to sync products');
@@ -415,6 +447,7 @@ export function AdminPanel() {
       id: product.id,
       name: product.name,
       code: product.code,
+      brand: product.brand || 'KHS-LG',
       categoryId: product.categoryId,
       categoryName: product.categoryName,
       subcategoryId: product.subcategoryId,
@@ -473,14 +506,20 @@ export function AdminPanel() {
   };
 
   const availableCategories = useMemo(() => {
-    if (categories.length > 0) return categories;
-    return PRODUCT_CATEGORIES_TREE.map((c) => ({
-      id: c.id,
-      name: c.name,
-      code: c.code,
-      subcategories: c.subcategories.map((s) => ({ id: s.id, name: s.name }))
-    }));
-  }, [categories]);
+    const allCats =
+      categories.length > 0
+        ? categories
+        : PRODUCT_CATEGORIES_TREE.map((c) => ({
+            id: c.id,
+            name: c.name,
+            code: c.code,
+            brand: 'KHS-LG',
+            subcategories: c.subcategories.map((s) => ({ id: s.id, name: s.name }))
+          }));
+    const targetBrand = form.brand || 'KHS-LG';
+    const brandMatches = allCats.filter((c) => (c.brand || 'KHS-LG') === targetBrand);
+    return brandMatches.length > 0 ? brandMatches : allCats;
+  }, [categories, form.brand]);
 
   const handleCategoryChange = (catId: string) => {
     const cat = availableCategories.find((c) => c.id === catId);
@@ -515,6 +554,7 @@ export function AdminPanel() {
       id: (form.id || slugify(form.name)).trim(),
       name: form.name.trim(),
       code: form.code.trim().toUpperCase(),
+      brand: form.brand || 'KHS-LG',
       categoryId: form.categoryId,
       categoryName: form.categoryName,
       subcategoryId: form.subcategoryId,
@@ -588,10 +628,15 @@ export function AdminPanel() {
 
   const openAddCategoryModal = () => {
     setEditingCatId(null);
+    const defaultBrand = catBrandFilter !== 'all' ? catBrandFilter : 'KHS-LG';
+    const brandCatCount = categories.filter(
+      (c) => (c.brand || 'KHS-LG') === defaultBrand
+    ).length;
     setCatForm({
       id: '',
       name: '',
-      code: String(categories.length + 1).padStart(2, '0'),
+      code: String(brandCatCount + 1).padStart(2, '0'),
+      brand: defaultBrand,
       description: '',
       subcategories: []
     });
@@ -605,6 +650,7 @@ export function AdminPanel() {
       id: cat.id,
       name: cat.name,
       code: cat.code,
+      brand: cat.brand || 'KHS-LG',
       description: cat.description || '',
       subcategories: [...(cat.subcategories || [])]
     });
@@ -639,6 +685,7 @@ export function AdminPanel() {
       id: (catForm.id || slugify(catForm.name)).trim(),
       name: catForm.name.trim(),
       code: catForm.code.trim(),
+      brand: catForm.brand || 'KHS-LG',
       description: catForm.description.trim().slice(0, 110),
       subcategories: catForm.subcategories
     };
@@ -937,19 +984,51 @@ export function AdminPanel() {
     });
   }, [candidates, candidateStatusFilter, candidateSearch]);
 
+  const filteredCategories = useMemo(() => {
+    if (catBrandFilter === 'all') return categories;
+    return categories.filter((c) => (c.brand || 'KHS-LG') === catBrandFilter);
+  }, [categories, catBrandFilter]);
+
+  const brandScopedProducts = useMemo(() => {
+    if (brandFilter === 'all') return products;
+    return products.filter((p) => (p.brand || 'KHS-LG') === brandFilter);
+  }, [products, brandFilter]);
+
+  const productFilterCategories = useMemo(() => {
+    const baseCats =
+      brandFilter === 'all'
+        ? categories
+        : categories.filter((c) => (c.brand || 'KHS-LG') === brandFilter);
+    return baseCats.map((cat) => ({
+      id: cat.id,
+      name: cat.name,
+      brand: cat.brand || 'KHS-LG',
+      count: brandScopedProducts.filter((p) => p.categoryId === cat.id).length
+    }));
+  }, [categories, brandFilter, brandScopedProducts]);
+
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
+      const productBrand = p.brand || 'KHS-LG';
+      if (brandFilter !== 'all' && productBrand !== brandFilter) return false;
       if (categoryFilter !== 'all' && p.categoryId !== categoryFilter) return false;
       if (search.trim()) {
         const q = search.trim().toLowerCase();
-        const hay = [p.name, p.code, p.categoryName, p.subcategoryName, ...(p.series || [])]
+        const hay = [
+          p.name,
+          p.code,
+          productBrand,
+          p.categoryName,
+          p.subcategoryName,
+          ...(p.series || [])
+        ]
           .join(' ')
           .toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [products, categoryFilter, search]);
+  }, [products, brandFilter, categoryFilter, search]);
 
   // 1. Password Login Screen
   if (!token) {
@@ -1295,6 +1374,42 @@ export function AdminPanel() {
                     onChange={(e) => setForm((prev) => ({ ...prev, id: slugify(e.target.value) }))}
                     className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white disabled:opacity-60 focus:border-signal focus:outline-none"
                   />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-steel-200">
+                    Brand *
+                  </label>
+                  <select
+                    value={form.brand}
+                    onChange={(e) => {
+                      const nextBrand = e.target.value;
+                      const brandCats = categories.filter(
+                        (c) => (c.brand || 'KHS-LG') === nextBrand
+                      );
+                      const firstCat = brandCats[0];
+                      const firstSub = firstCat?.subcategories?.[0];
+                      setForm((prev) => ({
+                        ...prev,
+                        brand: nextBrand,
+                        ...(firstCat
+                          ? {
+                              categoryId: firstCat.id,
+                              categoryName: firstCat.name,
+                              subcategoryId: firstSub?.id ?? '',
+                              subcategoryName: firstSub?.name ?? ''
+                            }
+                          : {})
+                      }));
+                    }}
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                  >
+                    {BRAND_OPTIONS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
@@ -1664,18 +1779,36 @@ export function AdminPanel() {
                   Categories &amp; Subcategories ({categories.length})
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={openAddCategoryModal}
-                className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
-              >
-                <PlusIcon className="h-4 w-4" />
-                Add Category
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <select
+                  aria-label="Filter categories by brand"
+                  value={catBrandFilter}
+                  onChange={(e) => setCatBrandFilter(e.target.value)}
+                  className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                >
+                  <option value="all">All Brands ({categories.length})</option>
+                  {BRAND_OPTIONS.map((b) => {
+                    const count = categories.filter((c) => (c.brand || 'KHS-LG') === b).length;
+                    return (
+                      <option key={b} value={b}>
+                        {b} ({count})
+                      </option>
+                    );
+                  })}
+                </select>
+                <button
+                  type="button"
+                  onClick={openAddCategoryModal}
+                  className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                  Add Category
+                </button>
+              </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-            {categories.map((cat) => (
+            {filteredCategories.map((cat) => (
               <div
                 key={cat.id}
                 className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0B0F18] p-5"
@@ -1683,7 +1816,12 @@ export function AdminPanel() {
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="font-mono text-xs font-bold text-signal">{cat.code}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-signal">{cat.code}</span>
+                        <span className="rounded-md border border-white/15 bg-[#05070B] px-2 py-0.5 font-mono text-[10px] font-semibold text-steel-200">
+                          {cat.brand || 'KHS-LG'}
+                        </span>
+                      </div>
                       <h3 className="mt-1 font-display text-xl font-bold uppercase text-white">
                         {cat.name}
                       </h3>
@@ -2417,16 +2555,39 @@ export function AdminPanel() {
             />
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <select
+              aria-label="Filter by brand"
+              value={brandFilter}
+              onChange={(e) => {
+                setBrandFilter(e.target.value);
+                setCategoryFilter('all');
+              }}
+              className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+            >
+              <option value="all">All Brands ({products.length})</option>
+              {BRAND_OPTIONS.map((b) => {
+                const count = products.filter((p) => (p.brand || 'KHS-LG') === b).length;
+                return (
+                  <option key={b} value={b}>
+                    {b} ({count})
+                  </option>
+                );
+              })}
+            </select>
+
+            <select
+              aria-label="Filter by category"
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
               className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
             >
-              <option value="all">All Categories ({products.length})</option>
-              {PRODUCT_CATEGORIES_TREE.map((cat) => (
+              <option value="all">All Categories ({brandScopedProducts.length})</option>
+              {productFilterCategories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
-                  {cat.name}
+                  {brandFilter === 'all'
+                    ? `${cat.name} [${cat.brand}] (${cat.count})`
+                    : `${cat.name} (${cat.count})`}
                 </option>
               ))}
             </select>
@@ -2471,6 +2632,7 @@ export function AdminPanel() {
               <thead className="border-b border-white/10 bg-white/[0.03] font-mono text-[10px] uppercase tracking-wider text-steel-400">
                 <tr>
                   <th className="px-4 py-3.5">Product</th>
+                  <th className="px-4 py-3.5">Brand</th>
                   <th className="px-4 py-3.5">Code</th>
                   <th className="px-4 py-3.5">Category</th>
                   <th className="px-4 py-3.5">Subcategory</th>
@@ -2499,6 +2661,11 @@ export function AdminPanel() {
                           <p className="truncate text-xs text-steel-400 max-w-xs">{product.id}</p>
                         </div>
                       </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="rounded-md border border-white/15 bg-[#05070B] px-2.5 py-1 font-mono text-[11px] font-semibold text-steel-200">
+                        {product.brand || 'KHS-LG'}
+                      </span>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs font-bold text-signal">
                       {product.code}
@@ -2601,18 +2768,37 @@ export function AdminPanel() {
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-medium text-steel-200">
-                  Category ID *
-                </label>
-                <input
-                  type="text"
-                  required
-                  disabled={Boolean(editingCatId)}
-                  value={catForm.id}
-                  onChange={(e) => setCatForm((prev) => ({ ...prev, id: slugify(e.target.value) }))}
-                  className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white disabled:opacity-60 focus:border-signal focus:outline-none"
-                />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-steel-200">
+                    Brand *
+                  </label>
+                  <select
+                    value={catForm.brand}
+                    onChange={(e) => setCatForm((prev) => ({ ...prev, brand: e.target.value }))}
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                  >
+                    {BRAND_OPTIONS.map((b) => (
+                      <option key={b} value={b}>
+                        {b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-steel-200">
+                    Category ID *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    disabled={Boolean(editingCatId)}
+                    value={catForm.id}
+                    onChange={(e) => setCatForm((prev) => ({ ...prev, id: slugify(e.target.value) }))}
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white disabled:opacity-60 focus:border-signal focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>

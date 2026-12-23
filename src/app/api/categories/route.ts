@@ -5,10 +5,20 @@ import { isAdminRequest } from '../../../lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     await connectDB();
-    const categories = await Category.find().sort({ code: 1 }).lean();
+    const { searchParams } = new URL(req.url);
+    const brand = searchParams.get('brand');
+    const filter: Record<string, unknown> = {};
+    if (brand && brand !== 'all') {
+      if (brand === 'KHS-LG') {
+        filter.$or = [{ brand: 'KHS-LG' }, { brand: { $exists: false } }, { brand: '' }];
+      } else {
+        filter.brand = brand;
+      }
+    }
+    const categories = await Category.find(filter).sort({ code: 1 }).lean();
     return NextResponse.json({ categories });
   } catch (err) {
     return NextResponse.json(
@@ -32,6 +42,7 @@ export async function POST(req: NextRequest) {
       id,
       name,
       code,
+      brand = 'KHS-LG',
       description = '',
       subcategories = []
     } = await req.json().catch(() => ({}));
@@ -52,6 +63,7 @@ export async function POST(req: NextRequest) {
       id,
       name,
       code,
+      brand: String(brand || 'KHS-LG').trim(),
       description: String(description || '').trim().slice(0, 110),
       subcategories
     });

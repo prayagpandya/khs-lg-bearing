@@ -4,6 +4,7 @@ export interface TreeProduct {
   id: string;
   name: string;
   code: string;
+  brand?: string;
   categoryId: string;
   categoryName: string;
   subcategoryId: string;
