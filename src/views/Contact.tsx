@@ -15,7 +15,8 @@ import { PageHero } from '../components/layout/PageHero';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { company, COMPANY_PHONE_RAW, COMPANY_WHATSAPP_URL } from '../data/company';
-import { products } from '../data/products';
+import { PRODUCT_CATEGORIES_TREE } from '../data/productTree';
+import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { useSearchParams } from 'react-router-dom';
 
@@ -35,11 +36,12 @@ const EMPTY: FormState = {
   companyName: '',
   phone: '',
   email: '',
-  requirement: products[0].name,
+  requirement: PRODUCT_CATEGORIES_TREE[0]?.name ?? 'Ball Bearings',
   message: ''
 };
 
 export function Contact() {
+  const { categoriesTree } = useCatalogData();
   const [searchParams] = useSearchParams();
   const requestedBrand = searchParams.get('brand');
   const requestedProduct = searchParams.get('product') ?? searchParams.get('category');
@@ -337,10 +339,13 @@ export function Contact() {
                     onChange={update('requirement')}
                     className="field-input cursor-pointer text-xs"
                   >
-                    {requestedRequirement && <option value={requestedRequirement}>{requestedRequirement}</option>}
-                    {products.map((p) => (
-                      <option key={p.slug} value={p.name}>
-                        {p.name}
+                    {requestedRequirement &&
+                      !categoriesTree.some((c) => c.name === requestedRequirement) && (
+                        <option value={requestedRequirement}>{requestedRequirement}</option>
+                      )}
+                    {categoriesTree.map((cat) => (
+                      <option key={cat.id} value={cat.name}>
+                        {cat.name}
                       </option>
                     ))}
                     <option value="Other requirement">Other requirement</option>

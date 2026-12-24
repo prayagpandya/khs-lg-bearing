@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ArrowUpRightIcon } from 'lucide-react';
+import { ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { brands } from '../../data/brands';
+import { BRAND_NAME_BY_SLUG, BRAND_PRODUCT_TREES } from '../../data/brandTree';
 import { cn } from '../../utils/cn';
 
 export function BrandMegaMenu({
@@ -19,6 +20,48 @@ export function BrandMegaMenu({
   onMouseLeave?: () => void;
 }) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const [hoveredBrandSlug, setHoveredBrandSlug] = useState<string | null>(null);
+  const [dbBrandCats, setDbBrandCats] = useState<
+    Array<{ id: string; name: string; code: string; brand?: string }>
+  >([]);
+
+  useEffect(() => {
+    if (!open) {
+      setHoveredBrandSlug(null);
+      return;
+    }
+    fetch('/api/categories')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (Array.isArray(data?.categories)) {
+          setDbBrandCats(data.categories);
+        }
+      })
+      .catch(() => {});
+  }, [open]);
+
+  const hoveredBrand = useMemo(
+    () => brands.find((b) => b.slug === hoveredBrandSlug) ?? null,
+    [hoveredBrandSlug]
+  );
+
+  const hoveredBrandCategories = useMemo(() => {
+    if (!hoveredBrand) return [];
+    const staticCats = (BRAND_PRODUCT_TREES[hoveredBrand.slug] ?? []).map((c) => ({
+      id: c.id,
+      name: c.name,
+      code: c.code
+    }));
+    const brandName = BRAND_NAME_BY_SLUG[hoveredBrand.slug] || hoveredBrand.name;
+    const dbMatches = dbBrandCats.filter((c) => c.brand === brandName);
+    const merged = [...staticCats];
+    for (const c of dbMatches) {
+      if (!merged.some((m) => m.id === c.id)) {
+        merged.push({ id: c.id, name: c.name, code: c.code });
+      }
+    }
+    return merged;
+  }, [hoveredBrand, dbBrandCats]);
 
   useEffect(() => {
     if (!open) return;
@@ -44,28 +87,26 @@ export function BrandMegaMenu({
     <div
       ref={menuRef}
       onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      onMouseLeave={() => {
+        setHoveredBrandSlug(null);
+        onMouseLeave?.();
+      }}
       className={cn('fixed inset-x-0 z-menu-panel h-auto border-y border-ink-700 bg-ink-950 shadow-2xl animate-[fadeIn_180ms_ease-out]', scrolled ? 'top-[64px] lg:top-[70px]' : 'top-16 lg:top-[84px]')}
       role="region"
       aria-label="KHS-LG brand navigation">
         <div className="mx-auto max-h-[min(560px,calc(100vh-96px))] w-full max-w-[1500px] overflow-y-auto px-5 pt-5 pb-5 sm:px-8 lg:pt-6 lg:pb-6">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-ink-800 pb-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-signal font-semibold">Our brands</p>
-              <p className="mt-1 text-xs text-steel-400">Authorized & premium global industrial partner brands supplied by KHS-LG.</p>
-            </div>
-            <Link to="/our-brands" onClick={onClose} className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-tech text-steel-400 transition-colors hover:text-signal">
-              View all brands <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden />
-            </Link>
-          </div>
-
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {brands.map((brand) => (
               <Link
                 key={brand.slug}
                 to={`/our-brands/${brand.slug}`}
                 onClick={onClose}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-ink-800 bg-ink-950/90 p-4 transition-all duration-200 hover:border-signal/50 hover:bg-ink-900 hover:shadow-lg"
+                onMouseEnter={() => setHoveredBrandSlug(brand.slug)}
+                onFocus={() => setHoveredBrandSlug(brand.slug)}
+                className={cn(
+                  'group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-ink-950/90 p-4 transition-all duration-200 hover:border-signal/50 hover:bg-ink-900 hover:shadow-lg',
+                  hoveredBrandSlug === brand.slug ? 'border-signal/60 bg-ink-900' : 'border-ink-800'
+                )}
                 style={{ '--brand-accent': brand.accent, '--brand-accent-soft': brand.accentSoft } as CSSProperties}
               >
                 <span
@@ -100,13 +141,41 @@ export function BrandMegaMenu({
                     {brand.summary}
                   </p>
                 </div>
-
-                <span className="mt-4 inline-flex items-center gap-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-steel-400 group-hover:text-signal">
-                  Explore {brand.name}
-                </span>
               </Link>
             ))}
           </div>
+
+          {hoveredBrand && hoveredBrandCategories.length > 0 && (
+            <div className="mt-4 border-t border-ink-800 pt-4 animate-[fadeIn_150ms_ease-out]">
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: hoveredBrand.accent }}>
+                  {hoveredBrand.name} Categories ({hoveredBrandCategories.length})
+                </p>
+                <span className="font-mono text-[10px] text-steel-400">
+                  Click any category to open
+                </span>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {hoveredBrandCategories.map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={`/our-brands/${hoveredBrand.slug}`}
+                    state={{ scrollToCategory: cat.id }}
+                    onClick={onClose}
+                    className="group/cat flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-ink-900/80 px-3 py-2 text-xs text-steel-100 transition-colors hover:border-signal/55 hover:text-signal"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="font-mono text-[10px] font-bold text-signal">{cat.code}</span>
+                      <span className="truncate font-display font-semibold uppercase tracking-wide">
+                        {cat.name}
+                      </span>
+                    </span>
+                    <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-steel-500 group-hover/cat:text-signal" aria-hidden />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
   );

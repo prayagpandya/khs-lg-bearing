@@ -22,6 +22,7 @@ export function useCatalogData() {
       id: c.id,
       name: c.name,
       code: c.code,
+      description: c.description,
       subcategories: c.subcategories.map((s) => ({ id: s.id, name: s.name }))
     }))
   );
@@ -53,7 +54,15 @@ export function useCatalogData() {
             (c: DbCategory) => !c.brand || c.brand === 'KHS-LG'
           );
           if (khsCategories.length > 0) {
-            setCategories(khsCategories);
+            const staticDescById = new Map(
+              PRODUCT_CATEGORIES_TREE.map((c) => [c.id, c.description])
+            );
+            setCategories(
+              khsCategories.map((c: DbCategory) => ({
+                ...c,
+                description: c.description || staticDescById.get(c.id) || ''
+              }))
+            );
           }
         }
         setLoadedFromDb(true);

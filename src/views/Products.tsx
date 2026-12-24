@@ -4,7 +4,6 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ChevronDownIcon,
   ChevronRightIcon,
-  FileTextIcon,
   LayersIcon,
   SearchIcon,
   SlidersHorizontalIcon,
@@ -354,8 +353,6 @@ export function Products() {
   };
 
   const handleSubcategoryClick = (categoryId: string, subcategoryId: string) => {
-    const isExpanded = expandedSubcategories[subcategoryId] ?? false;
-    setExpandedSubcategories((prev) => ({ ...prev, [subcategoryId]: !isExpanded || scrolledSubcategoryId !== subcategoryId }));
     selectSubcategory(categoryId, subcategoryId);
   };
 
@@ -368,11 +365,6 @@ export function Products() {
     setScrolledSubcategoryId('');
     setMobileTreeOpen(false);
     scrollToProductsTop();
-  };
-
-  const selectProduct = (product: TreeProduct) => {
-    setMobileTreeOpen(false);
-    navigate(`/products/${product.id}`);
   };
 
   // Only narrows cards locally if the user actively types a text search query
@@ -615,8 +607,6 @@ export function Products() {
                             {category.subcategories.map((subcategory) => {
                               const isScrollSub =
                                 isScrollCat && scrolledSubcategoryId === subcategory.id;
-                              const isSubExpanded =
-                                expandedSubcategories[subcategory.id] ?? false;
                               const isSubActive = isScrollSub;
 
                               return (
@@ -629,7 +619,6 @@ export function Products() {
                                     onClick={() =>
                                       handleSubcategoryClick(category.id, subcategory.id)
                                     }
-                                    aria-expanded={isSubExpanded}
                                     data-active={isSubActive}
                                     className={`product-tree-subcat-btn group flex w-full items-center justify-between py-2 pr-2 text-left transition-colors ${
                                       isSubActive
@@ -648,51 +637,10 @@ export function Products() {
                                       <span className="truncate">{subcategory.name}</span>
                                     </div>
 
-                                    <div className="flex items-center gap-1.5 shrink-0">
-                                      <span className="font-sans text-[11px] tabular-nums text-steel-400">
-                                        ({subcategory.products.length})
-                                      </span>
-                                      <span className="p-0.5 text-steel-400 group-hover:text-signal transition-colors">
-                                        {isSubExpanded ? (
-                                          <ChevronDownIcon className="h-3.5 w-3.5 text-signal" />
-                                        ) : (
-                                          <ChevronRightIcon className="h-3.5 w-3.5" />
-                                        )}
-                                      </span>
-                                    </div>
+                                    <span className="shrink-0 font-sans text-[11px] tabular-nums text-steel-400">
+                                      ({subcategory.products.length})
+                                    </span>
                                   </button>
-
-                                  {/* 3. Products List */}
-                                  {isSubExpanded && (
-                                    <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1.5 pl-2.5">
-                                      {subcategory.products.map((prod) => {
-                                        const isProdActive = selectedProductId === prod.id;
-
-                                        return (
-                                          <button
-                                            key={prod.id}
-                                            type="button"
-                                            onClick={() => selectProduct(prod)}
-                                            className={`group flex w-full items-center justify-between py-1 text-left font-sans text-xs transition-colors ${
-                                              isProdActive
-                                                ? 'font-semibold text-signal'
-                                                : 'text-steel-300 hover:text-white'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">- {prod.name}</span>
-                                            {prod.pdfUrl && (
-                                              <span
-                                                className="shrink-0 text-signal/80 group-hover:text-signal"
-                                                title="Brochure available"
-                                              >
-                                                <FileTextIcon className="h-3 w-3" />
-                                              </span>
-                                            )}
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-                                  )}
                                 </div>
                               );
                             })}

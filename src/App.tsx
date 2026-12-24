@@ -36,12 +36,16 @@ export interface AppProps {
   customCursor?: boolean;
 }
 
+const INTRO_SEEN_KEY = 'khs_lg_intro_seen';
+
 export function App({ showIntroLoader = true, customCursor = true }: AppProps) {
   const isStandaloneViewer =
     typeof window !== 'undefined' &&
     (window.location.pathname.startsWith('/brochure-viewer') ||
       window.location.pathname.startsWith('/admin'));
-  const effectiveLoader = showIntroLoader && !isStandaloneViewer;
+  const hasSeenIntro =
+    typeof window !== 'undefined' && sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
+  const effectiveLoader = showIntroLoader && !isStandaloneViewer && !hasSeenIntro;
 
   return (
     <BrowserRouter>
@@ -59,6 +63,9 @@ function AppShell({ showIntroLoader = true, customCursor = true }: AppProps) {
   const markSiteReady = useCallback(() => setSiteReady(true), []);
 
   const handleFinish = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    }
     setLoaderMounted(false);
     markDone();
   }, [markDone]);

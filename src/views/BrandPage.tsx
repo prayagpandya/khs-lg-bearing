@@ -6,13 +6,12 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
-  FileTextIcon,
   LayersIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   XIcon
 } from 'lucide-react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { brands, getBrand } from '../data/brands';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { MagneticButton } from '../components/ui/MagneticButton';
@@ -59,8 +58,15 @@ export function BrandPage() {
   return <BrandPageContent brand={brand} />;
 }
 
+interface BrandLocationState {
+  scrollToCategory?: string;
+  scrollToSubcategory?: string;
+  scrollToProduct?: string;
+}
+
 function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   const [params] = useSearchParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [mobileTreeOpen, setMobileTreeOpen] = useState(false);
@@ -78,6 +84,26 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   const [scrolledCategoryId, setScrolledCategoryId] = useState<string>('');
   const [scrolledSubcategoryId, setScrolledSubcategoryId] = useState<string>('');
   const sidebarScrollRef = useRef<HTMLDivElement>(null);
+  const isProgrammaticScroll = useRef(false);
+  const programmaticTimerRef = useRef<number | null>(null);
+
+  const lockProgrammaticScroll = (durationMs = 680) => {
+    isProgrammaticScroll.current = true;
+    if (programmaticTimerRef.current) {
+      window.clearTimeout(programmaticTimerRef.current);
+    }
+    programmaticTimerRef.current = window.setTimeout(() => {
+      isProgrammaticScroll.current = false;
+    }, durationMs);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (programmaticTimerRef.current) {
+        window.clearTimeout(programmaticTimerRef.current);
+      }
+    };
+  }, []);
 
   const isShowingAll = !query.trim();
 
@@ -208,11 +234,19 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     setScrolledSubcategoryId('');
   }, [brand.slug]);
 
-  // Sync expanded states if navigated via initial URL params (e.g. from external link)
+  // Handle incoming deep-links (from BrandMegaMenu or external URL params), scroll directly, and keep URL clean
   useEffect(() => {
-    const paramCat = params.get('category') ?? '';
-    const paramSub = params.get('sub') ?? '';
-    const paramProd = params.get('product') ?? '';
+    const navState = (location.state as BrandLocationState | null) ?? null;
+    const paramCat = navState?.scrollToCategory || params.get('category') || '';
+    const paramSub = navState?.scrollToSubcategory || params.get('sub') || '';
+    const paramProd = navState?.scrollToProduct || params.get('product') || '';
+
+    if (!navState && !params.get('category') && !params.get('sub') && !params.get('product')) {
+      return;
+    }
+
+    setQuery('');
+
     if (paramProd) {
       const match = brandProducts.find((p) => p.id === paramProd);
       if (match) {
@@ -221,6 +255,12 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
         setSelectedProductId(match.id);
         setScrolledCategoryId(match.categoryId);
         setScrolledSubcategoryId(match.subcategoryId);
+        window.setTimeout(() => {
+          const el =
+            document.getElementById(`product-${match.id}`) ??
+            document.getElementById(`brand-category-section-${match.categoryId}`);
+          scrollToElementOffset(el, 110);
+        }, 120);
       }
     } else if (paramSub) {
       for (const cat of brandTree) {
@@ -230,14 +270,36 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
           setExpandedSubcategories({ [sub.id]: true });
           setScrolledCategoryId(cat.id);
           setScrolledSubcategoryId(sub.id);
+          window.setTimeout(() => {
+            const subEl =
+              document.querySelector<HTMLElement>(
+                `#brand-category-section-${cat.id} [data-scroll-sub="${sub.id}"]`
+              ) ?? document.getElementById(`brand-category-section-${cat.id}`);
+            scrollToElementOffset(subEl, 108);
+          }, 120);
           break;
         }
       }
     } else if (paramCat) {
-      setExpandedCategories({ [paramCat]: true });
-      setScrolledCategoryId(paramCat);
+      const validCat = brandTree.find((c) => c.id === paramCat);
+      if (validCat) {
+        setExpandedCategories({ [validCat.id]: true });
+        setScrolledCategoryId(validCat.id);
+        setScrolledSubcategoryId('');
+        window.setTimeout(() => {
+          scrollToElementOffset(
+            document.getElementById(`brand-category-section-${validCat.id}`),
+            96
+          );
+        }, 120);
+      }
     }
-  }, [params, brandProducts, brandTree]);
+
+    if (location.search || location.state) {
+      navigate(`/our-brands/${brand.slug}`, { replace: true, state: null });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.key, location.search, brand.slug, brandTree]);
 
   // Real-time Scroll-Spy: Highlights & expands active category + subcategory in sidebar as user scrolls
   useEffect(() => {
@@ -250,6 +312,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     let rafId = 0;
 
     const updateScrollSpy = () => {
+      if (isProgrammaticScroll.current) return;
       const sections = Array.from(
         document.querySelectorAll<HTMLElement>('[data-brand-scroll-category]')
       );
@@ -342,6 +405,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
 
   const scrollToElementOffset = (el: HTMLElement | null, offsetPx: number) => {
     if (!el) return;
+    lockProgrammaticScroll();
     const topOffset = el.getBoundingClientRect().top + window.scrollY - offsetPx;
     window.scrollTo({
       top: Math.max(0, topOffset),
@@ -396,11 +460,6 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   };
 
   const handleSubcategoryClick = (categoryId: string, subcategoryId: string) => {
-    const isExpanded = expandedSubcategories[subcategoryId] ?? false;
-    setExpandedSubcategories((prev) => ({
-      ...prev,
-      [subcategoryId]: !isExpanded || scrolledSubcategoryId !== subcategoryId
-    }));
     selectSubcategory(categoryId, subcategoryId);
   };
 
@@ -413,11 +472,6 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     setScrolledSubcategoryId('');
     setMobileTreeOpen(false);
     scrollToBrandProductsTop();
-  };
-
-  const selectProduct = (product: TreeProduct) => {
-    setMobileTreeOpen(false);
-    navigate(`/products/${product.id}`);
   };
 
   // Only narrows cards locally if the user actively types a text search query
@@ -747,8 +801,6 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                             {category.subcategories.map((subcategory) => {
                               const isScrollSub =
                                 isScrollCat && scrolledSubcategoryId === subcategory.id;
-                              const isSubExpanded =
-                                expandedSubcategories[subcategory.id] ?? false;
                               const isSubActive = isScrollSub;
 
                               return (
@@ -761,7 +813,6 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                     onClick={() =>
                                       handleSubcategoryClick(category.id, subcategory.id)
                                     }
-                                    aria-expanded={isSubExpanded}
                                     className={`group flex w-full items-center justify-between py-2 pr-2 text-left transition-colors ${
                                       isSubActive
                                         ? 'text-signal font-semibold'
@@ -779,49 +830,10 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                       <span className="truncate">{subcategory.name}</span>
                                     </div>
 
-                                    <div className="flex items-center gap-1.5 shrink-0">
-                                      <span className="font-sans text-[11px] tabular-nums text-steel-400">
-                                        ({subcategory.products.length})
-                                      </span>
-                                      <span className="p-0.5 text-steel-400 group-hover:text-signal transition-colors">
-                                        {isSubExpanded ? (
-                                          <ChevronDownIcon className="h-3.5 w-3.5 text-signal" />
-                                        ) : (
-                                          <ChevronRightIcon className="h-3.5 w-3.5" />
-                                        )}
-                                      </span>
-                                    </div>
+                                    <span className="shrink-0 font-sans text-[11px] tabular-nums text-steel-400">
+                                      ({subcategory.products.length})
+                                    </span>
                                   </button>
-
-                                  {/* 3. Products List */}
-                                  {isSubExpanded && (
-                                    <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1.5 pl-2.5">
-                                      {subcategory.products.map((prod) => {
-                                        const isProdActive = selectedProductId === prod.id;
-
-                                        return (
-                                          <button
-                                            key={prod.id}
-                                            type="button"
-                                            onClick={() => selectProduct(prod)}
-                                            className={`group flex w-full items-center justify-between py-1 text-left font-sans text-xs transition-colors ${
-                                              isProdActive
-                                                ? 'font-semibold text-signal'
-                                                : 'text-steel-300 hover:text-white'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">- {prod.name}</span>
-                                            <span
-                                              className="shrink-0 text-signal/80 group-hover:text-signal"
-                                              title="Brochure available"
-                                            >
-                                              <FileTextIcon className="h-3 w-3" />
-                                            </span>
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-                                  )}
                                 </div>
                               );
                             })}
