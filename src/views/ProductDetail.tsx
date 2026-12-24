@@ -206,9 +206,11 @@ export function ProductDetail() {
               {/* Studio Footer Metadata */}
               <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-steel-300">
                 <span>
-                  Category: <strong className="text-white">{product.subcategoryName}</strong>
+                  Category: <strong className="text-white">{product.categoryName}</strong>
                 </span>
-                <span>ISO 9001:2015 Quality Controlled</span>
+                {(!product.brand || product.brand === 'KHS-LG') && (
+                  <span>ISO 9001:2015 Quality Controlled</span>
+                )}
               </div>
             </div>
 
@@ -225,7 +227,7 @@ export function ProductDetail() {
               )}
 
               <p className="font-display text-sm font-bold uppercase tracking-widest text-signal">
-                {product.categoryName} · {product.subcategoryName}
+                {product.categoryName}
               </p>
 
               <h1 className="mt-2.5 font-display text-[clamp(2.4rem,5vw,4.4rem)] font-bold uppercase leading-[0.94] tracking-tight text-white">
@@ -377,12 +379,14 @@ export function ProductDetail() {
                   <dt className="text-steel-400">Product Category</dt>
                   <dd className="font-semibold text-white text-right">{product.categoryName}</dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-steel-400">Quality Standard</dt>
-                  <dd className="font-semibold text-signal text-right">
-                    {product.qualityStandard || 'ISO 9001:2015 Certified'}
-                  </dd>
-                </div>
+                {(!product.brand || product.brand === 'KHS-LG') && (
+                  <div className="flex items-center justify-between gap-4 py-3">
+                    <dt className="text-steel-400">Quality Standard</dt>
+                    <dd className="font-semibold text-signal text-right">
+                      {product.qualityStandard || 'ISO 9001:2015 Certified'}
+                    </dd>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="text-steel-400">Availability</dt>
                   <dd className="font-semibold text-white text-right">

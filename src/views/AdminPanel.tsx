@@ -515,7 +515,10 @@ export function AdminPanel() {
       pdfUrl: product.pdfUrl || '',
       pdfFileName: product.pdfFileName || '',
       pdfTitle: product.pdfTitle || '',
-      qualityStandard: product.qualityStandard || 'ISO 9001:2015 Certified',
+      qualityStandard:
+        !product.brand || product.brand === 'KHS-LG'
+          ? product.qualityStandard || 'ISO 9001:2015 Certified'
+          : product.qualityStandard || 'OEM Factory Standard',
       availability: product.availability || 'Ready Stock & OEM Schedules'
     });
     setNewSeriesInput('');
@@ -622,7 +625,10 @@ export function AdminPanel() {
       pdfUrl: form.pdfUrl.trim() || null,
       pdfFileName: form.pdfFileName.trim() || null,
       pdfTitle: form.pdfTitle.trim() || null,
-      qualityStandard: form.qualityStandard.trim() || 'ISO 9001:2015 Certified',
+      qualityStandard:
+        form.brand === 'KHS-LG'
+          ? form.qualityStandard.trim() || 'ISO 9001:2015 Certified'
+          : form.qualityStandard.trim() || 'OEM Factory Standard',
       availability: form.availability.trim() || 'Ready Stock & OEM Schedules'
     };
 

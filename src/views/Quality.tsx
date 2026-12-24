@@ -1,78 +1,742 @@
-import { ActivityIcon, ArrowRightIcon, CheckCircle2Icon, DownloadIcon, DraftingCompassIcon, FileCheck2Icon, RefreshCwIcon, RulerIcon, ScanLineIcon } from 'lucide-react';
-import { QualityVisual } from '../components/sections/QualityVisual';
-import { ProductExplorer } from '../components/sections/ProductExplorer';
+import { useState } from 'react';
+import {
+  ActivityIcon,
+  ArrowRightIcon,
+  CheckCircle2Icon,
+  DownloadIcon,
+  DraftingCompassIcon,
+  EyeIcon,
+  FileCheck2Icon,
+  PackageCheckIcon,
+  RefreshCwIcon,
+  RulerIcon,
+  ScanLineIcon,
+  SparklesIcon,
+  UsersIcon,
+  XIcon
+} from 'lucide-react';
+import { createPortal } from 'react-dom';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { Reveal, RevealText } from '../components/ui/RevealText';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { company } from '../data/company';
-import { qualityApplicationFlow, qualityCapabilities, qualityImprovement, qualityProcess } from '../data/quality';
+import {
+  qualityApplicationFlow,
+  qualityCapabilities,
+  qualityImprovement,
+  qualityProcess
+} from '../data/quality';
 import { useSeo } from '../hooks/useSeo';
 
-const CAPABILITY_ICONS = [DraftingCompassIcon, RulerIcon, FileCheck2Icon, ScanLineIcon, ActivityIcon, RefreshCwIcon, FileCheck2Icon, CheckCircle2Icon];
+const CAPABILITY_ICONS = [
+  DraftingCompassIcon,
+  RulerIcon,
+  FileCheck2Icon,
+  ScanLineIcon,
+  ActivityIcon,
+  RefreshCwIcon,
+  FileCheck2Icon,
+  CheckCircle2Icon
+];
+
+const METROLOGY_TESTS = [
+  {
+    code: '01 / ACOUSTIC & VIBRATION',
+    title: 'Vibration & Noise Testing',
+    image: '/assets/quality/04a-vibration-noise-testing.png',
+    caption:
+      'Rotational acoustic and vibration screening to verify smooth raceway contact, quiet running, and minimal harmonic resonance.'
+  },
+  {
+    code: '02 / GEOMETRIC FORM',
+    title: 'Roundness & Profile Testing',
+    image: '/assets/quality/04b-roundness-testing.png',
+    caption:
+      'High-precision circularity and cylindricity checks on inner and outer rings to prevent uneven load distribution.'
+  },
+  {
+    code: '03 / TRIBOLOGY',
+    title: 'Surface Roughness Analysis',
+    image: '/assets/quality/04c-surface-roughness-testing.png',
+    caption:
+      'Micro-finish Ra evaluation across raceways and rolling elements to support optimal lubrication film retention.'
+  },
+  {
+    code: '04 / METALLURGY',
+    title: 'Hardness Testing',
+    image: '/assets/quality/04d-hardness-testing.png',
+    caption:
+      'Rockwell hardness verification ensuring heat-treatment consistency, fatigue resistance, and heavy-load durability.'
+  },
+  {
+    code: '05 / DIMENSIONAL FIT',
+    title: 'Ring Size & Tolerance Checking',
+    image: '/assets/quality/04e-ring-size-checking.png',
+    caption:
+      'Bore, outer diameter, and width gauging against strict ISO tolerance bands for repeatable shaft and housing fits.'
+  },
+  {
+    code: '06 / VERIFIED OUTCOME',
+    title: 'Zero-Guesswork Quality Decisions',
+    image: '/assets/quality/06-verified-outcome.jpg',
+    caption:
+      'Inspection results are recorded per batch so every dispatched bearing matches documented dimensional, metallurgical, and acoustic standards.'
+  }
+];
+
+const PACKAGING_STEPS = [
+  {
+    code: '01 / PROTECTION',
+    title: 'Protective Bearing Packing',
+    image: '/assets/quality/09a-packing-bearings.png',
+    caption: 'Anti-corrosion wrapping and individual unit protection right after inspection.'
+  },
+  {
+    code: '02 / SEALING',
+    title: 'Carton Wrapping & Sealing',
+    image: '/assets/quality/09b-carton-wrapping.png',
+    caption: 'Moisture-resistant sealing and reinforced carton preparation for domestic & export transit.'
+  },
+  {
+    code: '03 / BRANDING',
+    title: 'KHS-LG Branded Packaging',
+    image: '/assets/quality/09c-khs-lg-boxes.jpg',
+    caption: 'Standardized, tamper-evident KHS-LG cartons with clear part & batch identification.'
+  },
+  {
+    code: '04 / INVENTORY',
+    title: 'Warehouse Stock Readiness',
+    image: '/assets/quality/10-warehouse-stock.png',
+    caption: 'Organized high-bay warehousing in Bhiwandi for rapid dispatch and OEM schedule fulfillment.'
+  }
+];
 
 export function Quality() {
-  useSeo({ title: 'Quality', description: 'KHS-LG quality is built through engineering review, inspection, performance evaluation and continual improvement. ISO 9001:2015.', path: '/quality' });
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
 
-  return <main>
-    <header className="relative overflow-hidden border-b border-ink-700 bg-ink-950 pb-8 pt-24 sm:pb-10 sm:pt-26 lg:pb-12 lg:pt-28" aria-label="Quality assurance introduction">
-      <div className="industrial-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
-      <div className="relative mx-auto grid w-full max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
-        <div>
-          <TechnicalLabel code="Quality assurance">{company.certification} · Engineering quality</TechnicalLabel>
-          <RevealText as="h1" lines={['Engineered for', 'precision.']} accentLast className="mt-3 text-[clamp(2.5rem,5.5vw,4.8rem)] font-bold leading-[0.9] text-steel-50" />
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-400">Quality at KHS-LG is a connected discipline: understand the application, control the details, verify the result and keep learning from every requirement.</p>
-          <div className="mt-7 flex flex-wrap gap-3 font-mono text-[9px] uppercase tracking-tech text-steel-200">
-            <span className="matte-glass-pill rounded-xl px-3.5 py-2">Requirement-led</span>
-            <span className="matte-glass-pill rounded-xl px-3.5 py-2">Evidence-based</span>
-            <span className="matte-glass-pill rounded-xl px-3.5 py-2">Customer-focused</span>
+  useSeo({
+    title: 'Quality Assurance',
+    description:
+      'KHS-LG quality is built through engineering review, precision metrology, pre-dispatch inspection, laser traceability and continual improvement. ISO 9001:2015.',
+    path: '/quality'
+  });
+
+  return (
+    <main>
+      {/* 1. HERO: Bold Typography + Full KHS-LG Team Banner */}
+      <header
+        className="relative overflow-hidden border-b border-ink-700 bg-ink-950 pb-12 pt-24 sm:pb-14 sm:pt-28 lg:pb-16 lg:pt-32"
+        aria-label="Quality assurance introduction"
+      >
+        <div className="industrial-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+        <div className="relative mx-auto grid w-full max-w-[1600px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+          <div>
+            <TechnicalLabel code="Quality assurance">
+              {company.certification} · Engineering Quality
+            </TechnicalLabel>
+            <RevealText
+              as="h1"
+              lines={['Engineered for', 'precision.']}
+              accentLast
+              className="mt-3 text-[clamp(2.6rem,5.5vw,4.8rem)] font-bold leading-[0.9] text-white heading-readable-shadow"
+            />
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-100 text-readable-shadow">
+              Quality at KHS-LG is a connected discipline: understand the application, control every micron, verify performance with documented evidence, and deliver with zero compromise.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-100">
+              <span className="matte-glass-pill rounded-xl px-3.5 py-2">Requirement-led</span>
+              <span className="matte-glass-pill rounded-xl px-3.5 py-2">Evidence-based</span>
+              <span className="matte-glass-pill rounded-xl px-3.5 py-2">100% Batch Traceable</span>
+            </div>
+          </div>
+
+          {/* Large Hero Visual: KHS-LG Team Banner */}
+          <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/35 shadow-2xl">
+            <div className="overflow-hidden border-b border-white/10">
+              <img
+                src="/assets/quality/01-banner-khs-lg-full-team.jpg"
+                alt="KHS-LG Quality & Engineering Team"
+                className="aspect-[16/10] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                People Behind Every Precision Bearing
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-steel-300">
+                {company.certification} Quality Culture
+              </span>
+            </div>
           </div>
         </div>
-        <QualityVisual mode="hero" />
-      </div>
-    </header>
+      </header>
 
-    <section className="border-b border-ink-700 bg-ink-950 py-12 lg:py-18" aria-labelledby="engineering-heading">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
-        <QualityVisual mode="engineering" />
-        <Reveal><TechnicalLabel code="02 / Engineering & design">Technical evaluation before execution</TechnicalLabel><h2 id="engineering-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Design with the <span className="text-signal">application</span> in view.</h2><p className="mt-7 text-[15px] leading-relaxed text-steel-400">Our technical approach connects bearing geometry with the duty it must perform. CAD-based workflows, 3D modelling, stress analysis, design review, verification and reverse-engineering methods can help turn an application requirement into a clearer technical decision.</p><p className="mt-5 text-[15px] leading-relaxed text-steel-500">The objective is practical: understand the load, speed, environment and fit well enough to select a bearing solution that makes sense in the machine.</p></Reveal>
-      </div>
-    </section>
+      {/* 2. ENGINEERING & DESIGN EVALUATION */}
+      <section
+        className="border-b border-ink-700 bg-ink-900 py-14 lg:py-20"
+        aria-labelledby="engineering-heading"
+      >
+        <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+              <div className="overflow-hidden border-b border-white/10">
+                <img
+                  src="/assets/quality/02-contour-measurement.png"
+                  alt="Contour Measurement Equipment"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <p className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+                01 / Contour &amp; Profile Verification
+              </p>
+            </div>
+            <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+              <div className="overflow-hidden border-b border-white/10">
+                <img
+                  src="/assets/quality/03-engineer-studying-bearing-model.jpg"
+                  alt="Engineer studying bearing 3D CAD model"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <p className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+                02 / 3D CAD &amp; Application Review
+              </p>
+            </div>
+          </div>
 
-    <section className="border-b border-ink-700 bg-ink-900 py-12 lg:py-18" aria-labelledby="inspection-heading">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
-        <Reveal><TechnicalLabel code="03 / Precision inspection">Make the invisible measurable</TechnicalLabel><h2 id="inspection-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Precision lives in the <span className="text-signal">details.</span></h2><p className="mt-7 text-[15px] leading-relaxed text-steel-400">Dimensional accuracy, geometry, surface condition and component consistency all influence bearing behavior. Inspection thinking therefore follows the product through the details that matter, from form and profile review to visual and process verification.</p><div className="mt-8 border-l border-signal pl-5 font-mono text-[10px] uppercase leading-relaxed tracking-tech text-steel-500">No invented numbers. The right evidence depends on the product, specification and application.</div></Reveal>
-        <QualityVisual mode="inspection" />
-      </div>
-    </section>
+          <Reveal>
+            <TechnicalLabel code="02 / Engineering & design">
+              Technical evaluation before execution
+            </TechnicalLabel>
+            <h2
+              id="engineering-heading"
+              className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+            >
+              Design with the <span className="text-signal">application</span> in view.
+            </h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-steel-100 text-readable-shadow">
+              Our engineering review connects bearing geometry directly to the duty it must perform. Using CAD modeling, contour analysis, load-stress evaluation, and dimensional verification, we translate application requirements into reliable bearing specifications.
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-steel-200 text-readable-shadow">
+              Understanding load, speed, operating temperature, and shaft/housing fit upfront eliminates premature wear and ensures trouble-free machine performance.
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
-    <ProductExplorer />
+      {/* 3. PRECISION METROLOGY & 5-STAGE TESTING SUITE */}
+      <section
+        className="border-b border-ink-700 bg-ink-950 py-14 lg:py-20"
+        aria-labelledby="metrology-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <TechnicalLabel code="03 / Precision metrology">
+                Make the invisible measurable
+              </TechnicalLabel>
+              <h2
+                id="metrology-heading"
+                className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+              >
+                5-Point Inspection <span className="text-signal">&amp; Testing Suite.</span>
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-relaxed text-steel-200 text-readable-shadow lg:text-right">
+              Every critical parameter — from acoustic vibration and ring roundness to surface roughness, hardness, and bore tolerances — is verified through calibrated metrology.
+            </p>
+          </div>
 
-    <section className="border-b border-ink-700 bg-ink-950 py-12 lg:py-18" aria-labelledby="testing-heading">
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"><Reveal><TechnicalLabel code="04 / Testing & performance">Verification follows the requirement</TechnicalLabel><h2 id="testing-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Rotation becomes <span className="text-signal">evidence.</span></h2></Reveal><Reveal delay={0.1}><p className="max-w-2xl text-[15px] leading-relaxed text-steel-400">Performance evaluation can include load-related review, dimensional verification, rotational behavior, noise and vibration checks, and reliability considerations matched to the operating conditions. The result is a clearer quality decision, not an unsupported promise.</p></Reveal></div><div className="mt-12 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]"><TestNode title="Bearing" detail="Defined requirement" /><ArrowRightIcon className="hidden self-center bg-ink-950 p-3 text-signal md:block" aria-hidden /><TestNode title="Rotation" detail="Controlled behavior" /><ArrowRightIcon className="hidden self-center bg-ink-950 p-3 text-signal md:block" aria-hidden /><TestNode title="Sensor" detail="Measured response" /><ArrowRightIcon className="hidden self-center bg-ink-950 p-3 text-signal md:block" aria-hidden /><TestNode title="Verification" detail="Quality decision" /></div></div>
-    </section>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {METROLOGY_TESTS.map((test) => (
+              <article
+                key={test.code}
+                className="matte-glass-card group flex flex-col overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:-translate-y-1 hover:border-signal/55"
+              >
+                <div className="overflow-hidden border-b border-white/10 bg-[#05070B]">
+                  <img
+                    src={test.image}
+                    alt={test.title}
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                      {test.code}
+                    </span>
+                    <h3 className="mt-2 font-display text-2xl font-bold uppercase text-white group-hover:text-signal transition-colors">
+                      {test.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+                      {test.caption}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    <section className="border-b border-ink-700 bg-ink-900 py-12 lg:py-18" aria-labelledby="process-heading">
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><TechnicalLabel code="05 / Quality control framework">From engineering to delivery</TechnicalLabel><div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"><h2 id="process-heading" className="font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">A connected <span className="text-signal">quality path.</span></h2><p className="max-w-md text-[15px] leading-relaxed text-steel-500">This framework describes how quality decisions can be connected across a supply journey. It is a guide for control and communication, not a claim that every product follows one identical manufacturing route.</p></div><ol className="quality-process-line mt-12 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-2 lg:grid-cols-6">{qualityProcess.map((step, index) => <li key={step.code} className="relative bg-ink-950 p-6"><Reveal delay={index * 0.04}><span className="font-display text-3xl font-bold text-signal">{step.code}</span><h3 className="mt-5 break-words font-display text-xl font-semibold uppercase tracking-[0.1em] text-steel-50">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-steel-500">{step.body}</p></Reveal></li>)}</ol></div>
-    </section>
+      {/* 4. PRE-DISPATCH INSPECTION (PDI) & LASER TRACEABILITY */}
+      <section
+        className="border-b border-ink-700 bg-ink-900 py-14 lg:py-20"
+        aria-labelledby="pdi-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            {/* Left: PDI Report Preview */}
+            <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+              <div
+                className="group relative cursor-pointer overflow-hidden border-b border-white/10 bg-white"
+                onClick={() =>
+                  setLightboxImage({
+                    src: '/assets/quality/05-pdi-report-LM60UU.png',
+                    title: 'Pre-Dispatch Inspection (PDI) Report — LM60UU'
+                  })
+                }
+              >
+                <img
+                  src="/assets/quality/05-pdi-report-LM60UU.png"
+                  alt="Pre-Dispatch Inspection Report LM60UU"
+                  className="aspect-[16/11] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/50 via-transparent to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-signal px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-ink-950">
+                    <EyeIcon className="h-3.5 w-3.5" /> Enlarge Report
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center justify-between px-5 py-3.5">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                  Sample PDI Report · LM60UU
+                </span>
+                <span className="font-mono text-[10px] text-steel-300">Click to inspect</span>
+              </div>
+            </div>
 
-    <section className="border-b border-ink-700 bg-ink-950 py-12 lg:py-18" aria-labelledby="improvement-heading">
-      <div className="mx-auto grid w-full max-w-[1600px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-24"><Reveal><TechnicalLabel code="06 / Continuous improvement">Feedback that moves the system forward</TechnicalLabel><h2 id="improvement-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Plan. Check. <span className="text-signal">Improve.</span></h2><p className="mt-7 max-w-xl text-[15px] leading-relaxed text-steel-400">Monitoring, customer feedback, corrective action and preventive thinking help turn a quality event into technical learning. Continual improvement is the discipline of checking whether the process is effective, then making the next decision stronger.</p></Reveal><div className="relative mx-auto aspect-square w-full max-w-[430px] rounded-full border border-ink-600 p-10 sm:p-14"><div className="quality-orbit absolute inset-5 rounded-full border border-signal/30" aria-hidden /><div className="relative grid h-full grid-cols-2 grid-rows-2 gap-px overflow-hidden border border-ink-700 bg-ink-700">{qualityImprovement.map((step) => <div key={step.code} className="bg-ink-950 p-4 sm:p-6"><span className="font-mono text-[9px] tracking-tech text-signal">{step.code}</span><h3 className="mt-3 font-display text-lg font-semibold uppercase text-steel-50">{step.title}</h3><p className="mt-2 hidden text-xs leading-relaxed text-steel-500 sm:block">{step.body}</p></div>)}</div></div></div>
-    </section>
+            {/* Right: PDI & Laser Marking Traceability */}
+            <div>
+              <TechnicalLabel code="04 / PDI & Traceability">
+                Documented verification before dispatch
+              </TechnicalLabel>
+              <h2
+                id="pdi-heading"
+                className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+              >
+                Pre-Dispatch Inspection &amp; <span className="text-signal">Laser Traceability.</span>
+              </h2>
+              <p className="mt-5 text-[15px] leading-relaxed text-steel-100 text-readable-shadow">
+                Before any shipment leaves our facility, critical dimensions, clearances, and visual finish are logged in structured Pre-Dispatch Inspection (PDI) reports — paired with permanent laser marking on every bearing for complete batch traceability.
+              </p>
 
-    <section className="border-b border-ink-700 bg-ink-900 py-12 lg:py-18" aria-labelledby="application-heading">
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><div className="max-w-3xl"><TechnicalLabel code="07 / Customer-centric quality">Start with the machine, not the catalogue</TechnicalLabel><h2 id="application-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Quality starts with <span className="text-signal">understanding</span> the application.</h2><p className="mt-7 text-[15px] leading-relaxed text-steel-400">Load, speed, temperature, lubrication, mounting, duty cycle and operating environment shape the right bearing choice. KHS-LG brings that application context into the technical conversation so selection and quality verification are connected to the work the bearing must do.</p></div><div className="mt-12 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-5">{qualityApplicationFlow.map((step, index) => <div key={step} className="relative bg-ink-950 p-6"><span className="font-mono text-[9px] tracking-tech text-signal">0{index + 1}</span><p className="mt-5 font-display text-lg font-semibold uppercase leading-tight text-steel-50">{step}</p>{index < qualityApplicationFlow.length - 1 && <ArrowRightIcon className="mt-5 h-4 w-4 text-steel-600 md:absolute md:right-3 md:top-1/2 md:mt-0" aria-hidden />}</div>)}</div></div>
-    </section>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+                  <div className="overflow-hidden border-b border-white/10">
+                    <img
+                      src="/assets/quality/08a-laser-marking.png"
+                      alt="Precision Laser Marking on Bearings"
+                      className="aspect-[16/10] w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+                    Automated Laser Etching
+                  </p>
+                </div>
+                <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+                  <div className="overflow-hidden border-b border-white/10">
+                    <img
+                      src="/assets/quality/08b-khs-lg-mark-closeup.png"
+                      alt="KHS-LG Laser Mark Closeup"
+                      className="aspect-[16/10] w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="px-4 py-3 font-mono text-[10px] uppercase tracking-wider text-signal">
+                    Permanent KHS-LG Mark
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <section className="border-b border-ink-700 bg-ink-950 py-12 lg:py-18" aria-labelledby="capabilities-heading">
-      <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><TechnicalLabel code="08 / Quality capabilities">Technical discipline in practice</TechnicalLabel><h2 id="capabilities-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">Built around <span className="text-signal">evidence.</span></h2><div className="mt-12 grid gap-px border border-ink-700 bg-ink-700 sm:grid-cols-2 xl:grid-cols-4">{qualityCapabilities.map(([title, body], index) => { const Icon = CAPABILITY_ICONS[index]; return <Reveal key={title} delay={index * 0.03} className="bg-ink-950 p-6 transition-colors hover:bg-ink-800 sm:p-7"><Icon className="h-5 w-5 text-signal" aria-hidden /><h3 className="mt-8 font-display text-xl font-semibold uppercase leading-tight text-steel-50">{title}</h3><p className="mt-3 text-sm leading-relaxed text-steel-500">{body}</p></Reveal>; })}</div></div>
-    </section>
+      {/* 5. CONNECTED QUALITY CONTROL FRAMEWORK */}
+      <section
+        className="border-b border-ink-700 bg-ink-950 py-14 lg:py-20"
+        aria-labelledby="process-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <TechnicalLabel code="05 / Quality control framework">
+            From engineering to delivery
+          </TechnicalLabel>
+          <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2
+              id="process-heading"
+              className="font-display text-4xl font-bold uppercase leading-[0.9] text-white heading-readable-shadow sm:text-5xl"
+            >
+              A connected <span className="text-signal">quality path.</span>
+            </h2>
+            <p className="max-w-md text-[15px] leading-relaxed text-steel-200 text-readable-shadow">
+              Every stage from engineering review and incoming material control to final inspection and customer feedback is linked under one disciplined framework.
+            </p>
+          </div>
+          <ol className="quality-process-line mt-10 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-2 lg:grid-cols-6">
+            {qualityProcess.map((step, index) => (
+              <li key={step.code} className="relative bg-ink-950 p-6">
+                <Reveal delay={index * 0.04}>
+                  <span className="font-display text-3xl font-bold text-signal">{step.code}</span>
+                  <h3 className="mt-5 break-words font-display text-xl font-semibold uppercase tracking-[0.08em] text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+                    {step.body}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-    <section className="py-12 lg:py-18" aria-labelledby="certification-heading"><div className="mx-auto grid w-full max-w-[1600px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_0.8fr] lg:items-center lg:gap-16"><Reveal><TechnicalLabel code="09 / Certifications & standards">Verified quality management</TechnicalLabel><h2 id="certification-heading" className="mt-5 font-display text-4xl font-bold uppercase leading-[0.9] text-steel-50 sm:text-6xl">A standard for <span className="text-signal">consistency.</span></h2><p className="mt-7 max-w-xl text-[15px] leading-relaxed text-steel-300">KHS-LG references ISO 9001:2015 as its quality management standard. The certification is part of a broader commitment to documented, repeatable and customer-focused quality practices.</p><div className="mt-8"><a href="/assets/khs-iso-9001-certification.pdf" download="khs-iso-9001-certification.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 rounded-xl bg-signal px-6 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 transition-all hover:bg-signal-bright shadow-[0_4px_14px_rgba(245,180,0,0.3)]"><DownloadIcon className="h-4 w-4" aria-hidden />Download Certificate (PDF)</a></div></Reveal><div className="matte-glass-card rounded-2xl border-signal/50 p-8 sm:p-10"><div className="flex items-start justify-between gap-5"><CheckCircle2Icon className="h-8 w-8 text-signal" aria-hidden /><span className="font-mono text-[9px] uppercase tracking-tech text-steel-400">Verified reference</span></div><p className="mt-12 font-mono text-[10px] uppercase tracking-tech text-signal">Quality management system</p><p className="mt-4 font-display text-4xl font-bold uppercase text-steel-50">{company.certification}</p><p className="mt-5 text-sm leading-relaxed text-steel-300">A clear framework for process discipline, customer requirements and continual improvement.</p><div className="mt-7 pt-6 border-t border-white/10"><a href="/assets/khs-iso-9001-certification.pdf" download="khs-iso-9001-certification.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-tech text-signal hover:underline"><DownloadIcon className="h-3.5 w-3.5" aria-hidden /> View ISO 9001:2015 Certificate</a></div></div></div></section>
+      {/* 6. TRAINING, TEAM ALIGNMENT & CONTINUAL IMPROVEMENT */}
+      <section
+        className="border-b border-ink-700 bg-ink-900 py-14 lg:py-20"
+        aria-labelledby="improvement-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+            <div>
+              <TechnicalLabel code="06 / People & continuous improvement">
+                Training, review &amp; PDCA discipline
+              </TechnicalLabel>
+              <h2
+                id="improvement-heading"
+                className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+              >
+                Plan. Check. <span className="text-signal">Improve.</span>
+              </h2>
+              <p className="mt-5 text-[15px] leading-relaxed text-steel-100 text-readable-shadow">
+                Regular technical training sessions, cross-functional quality reviews, and structured PDCA corrective actions ensure our team stays aligned on tolerance standards, inspection protocols, and customer expectations.
+              </p>
 
-    <section className="relative overflow-hidden border-b border-ink-700 bg-ink-950 py-24 lg:py-32" aria-label="Quality promise"><div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden /><div className="relative mx-auto w-full max-w-[1600px] px-5 text-center sm:px-8"><TechnicalLabel code="10 / KHS-LG quality promise" className="justify-center">Quality that supports every rotation</TechnicalLabel><RevealText as="h2" lines={['Precision that earns', 'customer confidence.']} accentLast className="mx-auto mt-6 max-w-5xl text-[clamp(2.8rem,8vw,7rem)] font-bold text-steel-50" /><Reveal><p className="mx-auto mt-8 max-w-xl text-[15px] leading-relaxed text-steel-400">Tell us about the load, speed and environment behind your requirement. Our team can help connect the application to the right bearing conversation.</p><div className="mt-10"><MagneticButton to="/contact" variant="yellow">Discuss your requirement <ArrowRightIcon className="h-4 w-4" aria-hidden /></MagneticButton></div></Reveal></div></section>
-  </main>;
-}
+              <div className="mt-7 grid grid-cols-2 gap-3">
+                {qualityImprovement.map((step) => (
+                  <div
+                    key={step.code}
+                    className="matte-glass-card rounded-2xl border border-white/12 p-4 sm:p-5"
+                  >
+                    <span className="font-mono text-[10px] tracking-tech text-signal">
+                      {step.code}
+                    </span>
+                    <h3 className="mt-2 font-display text-lg font-bold uppercase text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-steel-200 text-readable-shadow">
+                      {step.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-function TestNode({ title, detail }: { title: string; detail: string }) {
-  return <div className="bg-ink-950 p-6"><span className="font-mono text-[9px] uppercase tracking-tech text-signal">Quality signal</span><h3 className="mt-5 font-display text-xl font-semibold uppercase text-steel-50">{title}</h3><p className="mt-2 text-sm text-steel-500">{detail}</p></div>;
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+                <div className="overflow-hidden border-b border-white/10">
+                  <img
+                    src="/assets/quality/07a-technical-training.jpg"
+                    alt="KHS-LG Technical Training Session"
+                    className="aspect-[4/3] w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex items-center gap-2 px-4 py-3">
+                  <UsersIcon className="h-3.5 w-3.5 text-signal" aria-hidden />
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-signal">
+                    Technical Training
+                  </span>
+                </div>
+              </div>
+              <div className="matte-glass-card overflow-hidden rounded-2xl border border-white/15">
+                <div className="overflow-hidden border-b border-white/10">
+                  <img
+                    src="/assets/quality/07b-team-meeting.jpg"
+                    alt="KHS-LG Quality Review Team Meeting"
+                    className="aspect-[4/3] w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex items-center gap-2 px-4 py-3">
+                  <SparklesIcon className="h-3.5 w-3.5 text-signal" aria-hidden />
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-signal">
+                    Quality Alignment
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. PROTECTIVE PACKAGING & WAREHOUSE READINESS */}
+      <section
+        className="border-b border-ink-700 bg-ink-950 py-14 lg:py-20"
+        aria-labelledby="packaging-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <div className="flex flex-col gap-5 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <TechnicalLabel code="07 / Packaging & dispatch">
+                Preserving precision in transit
+              </TechnicalLabel>
+              <h2
+                id="packaging-heading"
+                className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+              >
+                Protected From Lab <span className="text-signal">To Your Machine.</span>
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-tech text-signal">
+              <PackageCheckIcon className="h-4 w-4" aria-hidden />
+              <span>Export-Grade Packaging &amp; Bhiwandi Stocking</span>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PACKAGING_STEPS.map((step) => (
+              <article
+                key={step.code}
+                className="matte-glass-card group overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:-translate-y-1 hover:border-signal/55"
+              >
+                <div className="overflow-hidden border-b border-white/10 bg-[#05070B]">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                    {step.code}
+                  </span>
+                  <h3 className="mt-2 font-display text-lg font-bold uppercase text-white group-hover:text-signal transition-colors">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-steel-200 text-readable-shadow">
+                    {step.caption}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. APPLICATION-LED QUALITY & CAPABILITIES */}
+      <section
+        className="border-b border-ink-700 bg-ink-900 py-14 lg:py-20"
+        aria-labelledby="capabilities-heading"
+      >
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <TechnicalLabel code="08 / Application & capabilities">
+              Start with the machine, not the catalogue
+            </TechnicalLabel>
+            <h2
+              id="capabilities-heading"
+              className="mt-4 font-display text-4xl font-bold uppercase leading-[0.92] text-white heading-readable-shadow sm:text-5xl"
+            >
+              Built around <span className="text-signal">evidence.</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-5">
+            {qualityApplicationFlow.map((step, index) => (
+              <div key={step} className="relative bg-ink-950 p-6">
+                <span className="font-mono text-[9px] tracking-tech text-signal">
+                  0{index + 1}
+                </span>
+                <p className="mt-4 font-display text-lg font-semibold uppercase leading-tight text-white">
+                  {step}
+                </p>
+                {index < qualityApplicationFlow.length - 1 && (
+                  <ArrowRightIcon
+                    className="mt-4 h-4 w-4 text-steel-400 md:absolute md:right-3 md:top-1/2 md:mt-0"
+                    aria-hidden
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-px border border-ink-700 bg-ink-700 sm:grid-cols-2 xl:grid-cols-4">
+            {qualityCapabilities.map(([title, body], index) => {
+              const Icon = CAPABILITY_ICONS[index];
+              return (
+                <Reveal
+                  key={title}
+                  delay={index * 0.03}
+                  className="bg-ink-950 p-6 transition-colors hover:bg-ink-800 sm:p-7"
+                >
+                  <Icon className="h-5 w-5 text-signal" aria-hidden />
+                  <h3 className="mt-6 font-display text-xl font-semibold uppercase leading-tight text-white">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+                    {body}
+                  </p>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. ISO 9001:2015 CERTIFICATION WITH VISUAL PREVIEW & PDF DOWNLOAD */}
+      <section
+        className="border-b border-ink-700 bg-ink-950 py-14 lg:py-20"
+        aria-labelledby="certification-heading"
+      >
+        <div className="mx-auto grid w-full max-w-[1600px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:gap-16">
+          <Reveal>
+            <TechnicalLabel code="09 / Certifications & standards">
+              Verified quality management
+            </TechnicalLabel>
+            <h2
+              id="certification-heading"
+              className="mt-4 font-display text-4xl font-bold uppercase leading-[0.9] text-white heading-readable-shadow sm:text-5xl"
+            >
+              A standard for <span className="text-signal">consistency.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-steel-100 text-readable-shadow">
+              KHS Innovation &amp; Engineering LLP maintains {company.certification} certification as the backbone of our documented quality management system — ensuring repeatable inspection, batch traceability, and continuous customer satisfaction.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href="/assets/quality/06-iso-9001-2015-certificate.pdf"
+                download="KHS-LG-ISO-9001-2015-Certificate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-signal px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 shadow-[0_4px_14px_rgba(245,180,0,0.3)] transition-all hover:bg-signal-bright"
+              >
+                <DownloadIcon className="h-4 w-4" aria-hidden />
+                Download Certificate (PDF)
+              </a>
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: '/assets/quality/06-iso-9001-2015-certificate.png',
+                    title: 'KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate'
+                  })
+                }
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-signal hover:text-signal"
+              >
+                <EyeIcon className="h-4 w-4" aria-hidden />
+                Preview Certificate
+              </button>
+            </div>
+          </Reveal>
+
+          <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/50 shadow-2xl">
+            <div
+              className="group relative cursor-pointer overflow-hidden border-b border-white/10 bg-white"
+              onClick={() =>
+                setLightboxImage({
+                  src: '/assets/quality/06-iso-9001-2015-certificate.png',
+                  title: 'KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate'
+                })
+              }
+            >
+              <img
+                src="/assets/quality/06-iso-9001-2015-certificate.png"
+                alt="KHS-LG ISO 9001:2015 Registration Certificate"
+                className="aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div className="flex items-center justify-between px-5 py-3.5">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                <CheckCircle2Icon className="h-3.5 w-3.5" aria-hidden />
+                {company.certification} Certified
+              </span>
+              <span className="font-mono text-[10px] text-steel-300">Click to enlarge</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. QUALITY PROMISE CTA */}
+      <section
+        className="relative overflow-hidden border-b border-ink-700 bg-ink-950 py-20 lg:py-28"
+        aria-label="Quality promise"
+      >
+        <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
+        <div className="relative mx-auto w-full max-w-[1600px] px-5 text-center sm:px-8">
+          <TechnicalLabel code="10 / KHS-LG quality promise" className="justify-center">
+            Quality that supports every rotation
+          </TechnicalLabel>
+          <RevealText
+            as="h2"
+            lines={['Precision that earns', 'customer confidence.']}
+            accentLast
+            className="mx-auto mt-6 max-w-5xl text-[clamp(2.6rem,7vw,6.2rem)] font-bold text-white heading-readable-shadow"
+          />
+          <Reveal>
+            <p className="mx-auto mt-7 max-w-xl text-[15px] leading-relaxed text-steel-200 text-readable-shadow">
+              Tell us about the load, speed, and environment behind your requirement. Our engineering team will connect your application to the right bearing solution.
+            </p>
+            <div className="mt-9">
+              <MagneticButton to="/contact" variant="yellow">
+                Discuss your requirement <ArrowRightIcon className="h-4 w-4" aria-hidden />
+              </MagneticButton>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Lightbox Modal for PDI Report & Certificate */}
+      {lightboxImage &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+            onClick={() => setLightboxImage(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxImage.title}
+          >
+            <div
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#0B0F18] p-4 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3">
+                <p className="font-display text-base font-bold uppercase tracking-wide text-white">
+                  {lightboxImage.title}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLightboxImage(null)}
+                  className="rounded-lg p-1.5 text-steel-300 hover:text-signal"
+                  aria-label="Close preview"
+                >
+                  <XIcon className="h-5 w-5" />
+                </button>
+              </div>
+              <div className="max-h-[78vh] overflow-auto rounded-xl bg-white p-2">
+                <img
+                  src={lightboxImage.src}
+                  alt={lightboxImage.title}
+                  className="mx-auto max-h-[74vh] w-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+    </main>
+  );
 }
