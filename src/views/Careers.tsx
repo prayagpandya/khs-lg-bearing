@@ -129,22 +129,58 @@ export function Careers() {
 }
 
 function FeaturedJobs({ onApply }: { onApply: (job: Job) => void }) {
+  const [openings, setOpenings] = useState<Job[]>(jobs);
   const [filter, setFilter] = useState('All');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
-  const filters = ['All', 'Sales', 'Technical', 'Internship'];
-  const filteredJobs = useMemo(() => jobs.filter((job) => {
-    if (filter === 'Sales') return job.department.includes('Sales');
-    if (filter === 'Technical') return job.department === 'Technical Sales';
-    if (filter === 'Internship') return job.type === 'Internship';
-    return true;
-  }), [filter]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/jobs?active=true')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.jobs)) {
+          setOpenings(data.jobs);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const filters = useMemo(() => {
+    const base = ['All', 'Sales', 'Technical', 'Internship'];
+    const extras = new Set<string>();
+    for (const j of openings) {
+      if (
+        j.department &&
+        !j.department.includes('Sales') &&
+        j.type !== 'Internship'
+      ) {
+        extras.add(j.department);
+      }
+    }
+    return [...base, ...Array.from(extras)];
+  }, [openings]);
+
+  const filteredJobs = useMemo(
+    () =>
+      openings.filter((job) => {
+        if (filter === 'All') return true;
+        if (filter === 'Sales') return job.department.includes('Sales');
+        if (filter === 'Technical') return job.department.toLowerCase().includes('technical');
+        if (filter === 'Internship') return job.type === 'Internship';
+        return job.department === filter;
+      }),
+    [openings, filter]
+  );
 
   const chooseFilter = (value: string) => {
     setFilter(value);
     setExpandedJobId(null);
   };
 
-  return <section id="featured-jobs" className="relative border-y border-ink-700 bg-ink-900 py-12 lg:py-18"><div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden /><div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8"><div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between"><div><TechnicalLabel code="03 / Open positions">Featured jobs</TechnicalLabel><h2 className="mt-5 font-display text-4xl font-bold uppercase text-white heading-readable-shadow sm:text-5xl">Find your next move.</h2></div><div className="flex items-end justify-between gap-8 lg:flex-col lg:items-end lg:gap-3"><p className="max-w-sm text-sm leading-relaxed text-steel-100 text-readable-shadow lg:text-right">Explore current opportunities at Mumbai HO and take the next step with KHS-LG.</p><span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">{String(filteredJobs.length).padStart(2, '0')} open positions</span></div></div><div className="matte-glass-bar mt-8 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3"><span className="mr-3 font-mono text-[9px] uppercase tracking-tech text-steel-200 text-readable-shadow">Filter by</span>{filters.map((item) => <button key={item} type="button" onClick={() => chooseFilter(item)} aria-pressed={filter === item} className={`rounded-lg border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${filter === item ? 'border-signal bg-signal text-ink-950 font-bold' : 'border-white/15 bg-white/[0.04] text-steel-100 text-readable-shadow hover:border-signal/60 hover:text-signal'}`}>{item}</button>)}</div><div className="mt-5 space-y-3">{filteredJobs.map((job) => <JobRow key={job.id} job={job} index={jobs.indexOf(job)} expanded={expandedJobId === job.id} onToggle={() => setExpandedJobId((current) => current === job.id ? null : job.id)} onApply={onApply} />)}</div></div></section>;
+  return <section id="featured-jobs" className="relative border-y border-ink-700 bg-ink-900 py-12 lg:py-18"><div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden /><div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8"><div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between"><div><TechnicalLabel code="03 / Open positions">Featured jobs</TechnicalLabel><h2 className="mt-5 font-display text-4xl font-bold uppercase text-white heading-readable-shadow sm:text-5xl">Find your next move.</h2></div><div className="flex items-end justify-between gap-8 lg:flex-col lg:items-end lg:gap-3"><p className="max-w-sm text-sm leading-relaxed text-steel-100 text-readable-shadow lg:text-right">Explore current opportunities at Mumbai HO and take the next step with KHS-LG.</p><span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">{String(filteredJobs.length).padStart(2, '0')} open positions</span></div></div><div className="matte-glass-bar mt-8 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3"><span className="mr-3 font-mono text-[9px] uppercase tracking-tech text-steel-200 text-readable-shadow">Filter by</span>{filters.map((item) => <button key={item} type="button" onClick={() => chooseFilter(item)} aria-pressed={filter === item} className={`rounded-lg border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${filter === item ? 'border-signal bg-signal text-ink-950 font-bold' : 'border-white/15 bg-white/[0.04] text-steel-100 text-readable-shadow hover:border-signal/60 hover:text-signal'}`}>{item}</button>)}</div><div className="mt-5 space-y-3">{filteredJobs.map((job) => <JobRow key={job.id} job={job} index={openings.indexOf(job)} expanded={expandedJobId === job.id} onToggle={() => setExpandedJobId((current) => current === job.id ? null : job.id)} onApply={onApply} />)}</div></div></section>;
 }
 
 function JobRow({ job, index, expanded, onToggle, onApply }: { job: Job; index: number; expanded: boolean; onToggle: () => void; onApply: (job: Job) => void }) {

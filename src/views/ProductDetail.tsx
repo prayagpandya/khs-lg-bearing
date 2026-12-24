@@ -378,10 +378,6 @@ export function ProductDetail() {
                   <dd className="font-semibold text-white text-right">{product.categoryName}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-steel-400">Sub-Group</dt>
-                  <dd className="font-semibold text-white text-right">{product.subcategoryName}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-4 py-3">
                   <dt className="text-steel-400">Quality Standard</dt>
                   <dd className="font-semibold text-signal text-right">
                     {product.qualityStandard || 'ISO 9001:2015 Certified'}

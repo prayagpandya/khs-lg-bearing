@@ -1,10 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { brands } from '../../data/brands';
 import { BRAND_NAME_BY_SLUG, BRAND_PRODUCT_TREES } from '../../data/brandTree';
 import { cn } from '../../utils/cn';
+
+interface BrandMenuSubcategory {
+  id: string;
+  name: string;
+  productCount: number;
+}
+
+interface BrandMenuCategory {
+  id: string;
+  name: string;
+  code: string;
+  subcategories: BrandMenuSubcategory[];
+}
 
 export function BrandMegaMenu({
   open,
@@ -21,13 +34,21 @@ export function BrandMegaMenu({
 }) {
   const menuRef = useRef<HTMLDivElement>(null);
   const [hoveredBrandSlug, setHoveredBrandSlug] = useState<string | null>(null);
+  const [selectedBrandCategoryId, setSelectedBrandCategoryId] = useState<string | null>(null);
   const [dbBrandCats, setDbBrandCats] = useState<
-    Array<{ id: string; name: string; code: string; brand?: string }>
+    Array<{
+      id: string;
+      name: string;
+      code: string;
+      brand?: string;
+      subcategories?: Array<{ id: string; name: string }>;
+    }>
   >([]);
 
   useEffect(() => {
     if (!open) {
       setHoveredBrandSlug(null);
+      setSelectedBrandCategoryId(null);
       return;
     }
     fetch('/api/categories')
@@ -45,23 +66,45 @@ export function BrandMegaMenu({
     [hoveredBrandSlug]
   );
 
-  const hoveredBrandCategories = useMemo(() => {
+  const hoveredBrandCategories = useMemo<BrandMenuCategory[]>(() => {
     if (!hoveredBrand) return [];
-    const staticCats = (BRAND_PRODUCT_TREES[hoveredBrand.slug] ?? []).map((c) => ({
+    const staticCats: BrandMenuCategory[] = (BRAND_PRODUCT_TREES[hoveredBrand.slug] ?? []).map((c) => ({
       id: c.id,
       name: c.name,
-      code: c.code
+      code: c.code,
+      subcategories: c.subcategories.map((s) => ({
+        id: s.id,
+        name: s.name,
+        productCount: s.products.length
+      }))
     }));
     const brandName = BRAND_NAME_BY_SLUG[hoveredBrand.slug] || hoveredBrand.name;
     const dbMatches = dbBrandCats.filter((c) => c.brand === brandName);
-    const merged = [...staticCats];
+    const merged = staticCats.map((c) => ({ ...c, subcategories: [...c.subcategories] }));
     for (const c of dbMatches) {
-      if (!merged.some((m) => m.id === c.id)) {
-        merged.push({ id: c.id, name: c.name, code: c.code });
+      let existing = merged.find((m) => m.id === c.id);
+      if (!existing) {
+        existing = {
+          id: c.id,
+          name: c.name,
+          code: c.code,
+          subcategories: []
+        };
+        merged.push(existing);
+      }
+      for (const s of c.subcategories || []) {
+        if (!existing.subcategories.some((es) => es.id === s.id)) {
+          existing.subcategories.push({ id: s.id, name: s.name, productCount: 0 });
+        }
       }
     }
     return merged;
   }, [hoveredBrand, dbBrandCats]);
+
+  const selectedBrandCategory = useMemo(
+    () => hoveredBrandCategories.find((c) => c.id === selectedBrandCategoryId) ?? null,
+    [hoveredBrandCategories, selectedBrandCategoryId]
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -89,6 +132,7 @@ export function BrandMegaMenu({
       onMouseEnter={onMouseEnter}
       onMouseLeave={() => {
         setHoveredBrandSlug(null);
+        setSelectedBrandCategoryId(null);
         onMouseLeave?.();
       }}
       className={cn('fixed inset-x-0 z-menu-panel h-auto border-y border-ink-700 bg-ink-950 shadow-2xl animate-[fadeIn_180ms_ease-out]', scrolled ? 'top-[64px] lg:top-[70px]' : 'top-16 lg:top-[84px]')}
@@ -101,8 +145,18 @@ export function BrandMegaMenu({
                 key={brand.slug}
                 to={`/our-brands/${brand.slug}`}
                 onClick={onClose}
-                onMouseEnter={() => setHoveredBrandSlug(brand.slug)}
-                onFocus={() => setHoveredBrandSlug(brand.slug)}
+                onMouseEnter={() => {
+                  if (hoveredBrandSlug !== brand.slug) {
+                    setSelectedBrandCategoryId(null);
+                    setHoveredBrandSlug(brand.slug);
+                  }
+                }}
+                onFocus={() => {
+                  if (hoveredBrandSlug !== brand.slug) {
+                    setSelectedBrandCategoryId(null);
+                    setHoveredBrandSlug(brand.slug);
+                  }
+                }}
                 className={cn(
                   'group relative flex flex-col justify-between overflow-hidden rounded-lg border bg-ink-950/90 p-4 transition-all duration-200 hover:border-signal/50 hover:bg-ink-900 hover:shadow-lg',
                   hoveredBrandSlug === brand.slug ? 'border-signal/60 bg-ink-900' : 'border-ink-800'
@@ -147,33 +201,80 @@ export function BrandMegaMenu({
 
           {hoveredBrand && hoveredBrandCategories.length > 0 && (
             <div className="mt-4 border-t border-ink-800 pt-4 animate-[fadeIn_150ms_ease-out]">
-              <div className="mb-2.5 flex items-center justify-between gap-2">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: hoveredBrand.accent }}>
-                  {hoveredBrand.name} Categories ({hoveredBrandCategories.length})
-                </p>
-                <span className="font-mono text-[10px] text-steel-400">
-                  Click any category to open
-                </span>
-              </div>
-              <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                {hoveredBrandCategories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    to={`/our-brands/${hoveredBrand.slug}`}
-                    state={{ scrollToCategory: cat.id }}
-                    onClick={onClose}
-                    className="group/cat flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-ink-900/80 px-3 py-2 text-xs text-steel-100 transition-colors hover:border-signal/55 hover:text-signal"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="font-mono text-[10px] font-bold text-signal">{cat.code}</span>
-                      <span className="truncate font-display font-semibold uppercase tracking-wide">
-                        {cat.name}
-                      </span>
+              {selectedBrandCategory ? (
+                <div>
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedBrandCategoryId(null)}
+                      className="inline-flex items-center gap-2 rounded-md border border-ink-700 bg-ink-900 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-steel-100 transition-colors hover:border-signal/60 hover:text-signal"
+                    >
+                      <ArrowLeftIcon className="h-4 w-4 text-signal" aria-hidden />
+                      Back to {hoveredBrand.name} categories
+                    </button>
+                    <Link
+                      to={`/our-brands/${hoveredBrand.slug}`}
+                      state={{ scrollToCategory: selectedBrandCategory.id }}
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal hover:underline"
+                    >
+                      View {selectedBrandCategory.name} section
+                      <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+                    </Link>
+                  </div>
+                  <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    {selectedBrandCategory.subcategories.map((sub) => (
+                      <Link
+                        key={sub.id}
+                        to={`/our-brands/${hoveredBrand.slug}`}
+                        state={{
+                          scrollToCategory: selectedBrandCategory.id,
+                          scrollToSubcategory: sub.id
+                        }}
+                        onClick={onClose}
+                        className="group/sub flex items-center justify-between gap-2.5 rounded-lg border border-white/10 bg-ink-900/80 px-4 py-3 text-sm sm:text-[15px] text-steel-100 transition-colors hover:border-signal/55 hover:text-signal"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span className="text-base text-signal">&bull;</span>
+                          <span className="truncate font-display font-semibold uppercase tracking-wide">
+                            {sub.name}
+                          </span>
+                        </span>
+                        <ArrowRightIcon className="h-4 w-4 shrink-0 text-steel-500 group-hover/sub:text-signal" aria-hidden />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: hoveredBrand.accent }}>
+                      {hoveredBrand.name} Categories ({hoveredBrandCategories.length})
+                    </p>
+                    <span className="font-mono text-xs text-steel-400">
+                      Click any category to view subcategories
                     </span>
-                    <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-steel-500 group-hover/cat:text-signal" aria-hidden />
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                  <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    {hoveredBrandCategories.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setSelectedBrandCategoryId(cat.id)}
+                        className="group/cat flex items-center justify-between gap-2.5 rounded-lg border border-white/10 bg-ink-900/80 px-4 py-3 text-left text-sm sm:text-[15px] text-steel-100 transition-colors hover:border-signal/55 hover:text-signal"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span className="font-mono text-xs font-bold text-signal">{cat.code}</span>
+                          <span className="truncate font-display font-semibold uppercase tracking-wide">
+                            {cat.name}
+                          </span>
+                        </span>
+                        <ChevronRightIcon className="h-4 w-4 shrink-0 text-steel-500 group-hover/cat:text-signal" aria-hidden />
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
           )}
         </div>

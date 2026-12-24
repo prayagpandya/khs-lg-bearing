@@ -9,7 +9,8 @@ import {
   ArrowUpRightIcon,
   FactoryIcon,
   Building2Icon,
-  BuildingIcon
+  BuildingIcon,
+  WarehouseIcon
 } from 'lucide-react';
 import { PageHero } from '../components/layout/PageHero';
 import { MagneticButton } from '../components/ui/MagneticButton';
@@ -56,7 +57,8 @@ export function Contact() {
   const [form, setForm] = useState<FormState>(() => requestedRequirement ? { ...EMPTY, requirement: requestedRequirement, message: `I am interested in ${requestedRequirement}. Please share availability, specifications and quotation.` } : EMPTY);
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const mapDestination = company.factoryOffice.split('\n').slice(1).map((line) => line.replace(/,$/, '')).join(', ');
+  const mapDestination = company.headOfficeMapQuery;
+  const headOfficeMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapDestination)}`;
 
   useSeo({
     title: 'Contact',
@@ -212,14 +214,17 @@ export function Contact() {
 
                 <div className="flex flex-col justify-between gap-3 bg-ink-950 p-6 sm:flex-row sm:items-center">
                   <div>
-                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Direct Phone Line</p>
-                    <a
-                      className="mt-1 flex items-center gap-2.5 font-display text-lg font-semibold uppercase text-white text-readable-shadow transition-colors hover:text-signal"
-                      href={company.phoneHref}
-                    >
+                    <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Direct Phone Lines</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-semibold uppercase text-white text-readable-shadow">
                       <PhoneIcon className="h-4 w-4 shrink-0 text-signal" aria-hidden />
-                      {company.phone}
-                    </a>
+                      <a href={company.phoneHref} className="transition-colors hover:text-signal">
+                        {company.phone}
+                      </a>
+                      <span className="text-steel-400">/</span>
+                      <a href={company.secondaryPhoneHref} className="transition-colors hover:text-signal">
+                        {company.secondaryPhone}
+                      </a>
+                    </div>
                   </div>
                   <a
                     href={company.phoneHref}
@@ -407,94 +412,175 @@ export function Contact() {
         </div>
       </section>
 
-      {/* Tier 2: Facilities & Offices Section */}
+      {/* Tier 2: Offices, Branches & Facilities Section */}
       <section className="border-t border-ink-800 bg-ink-950 py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
           <div className="max-w-3xl">
             <TechnicalLabel code="Facilities">Our Presence</TechnicalLabel>
             <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-steel-50 sm:text-4xl">
-              Manufacturing & Administrative Offices
+              Offices, Branches &amp; Works
             </h2>
-            <p className="mt-3 text-sm text-steel-400">
-              Operating across three primary facilities in Maharashtra with an extensive zonal distribution network across major industrial corridors.
+            <p className="mt-3 text-sm text-steel-200 text-readable-shadow">
+              Headquartered at Marathon Futurex in Lower Parel, Mumbai, with dedicated branches, registered works factory, and warehousing facilities across India.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {/* Factory Office */}
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* 1. Head Office (Primary) */}
+            <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl border border-signal/45 p-7 transition-all">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
+                    01 / Primary Address
+                  </span>
+                  <Building2Icon className="h-4 w-4 text-signal" aria-hidden />
+                </div>
+                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
+                  Head Office
+                </h3>
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                  {company.headOffice}
+                </p>
+                <div className="mt-4 space-y-1 text-xs text-steel-200 text-readable-shadow">
+                  <p>
+                    <strong className="text-signal">Phone:</strong>{' '}
+                    <a href={company.phoneHref} className="hover:text-signal">{company.phone}</a>
+                    {' / '}
+                    <a href={company.secondaryPhoneHref} className="hover:text-signal">{company.secondaryPhone}</a>
+                  </p>
+                  <p>
+                    <strong className="text-signal">Email:</strong>{' '}
+                    <a href={company.salesEmailHref} className="hover:text-signal">{company.salesEmail}</a>
+                    {' | '}
+                    <a href={company.emailHref} className="hover:text-signal">{company.email}</a>
+                  </p>
+                </div>
+              </div>
+              <div className="mt-6 border-t border-ink-800 pt-4">
+                <a
+                  href={headOfficeMapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-tech text-signal hover:underline"
+                >
+                  <MapPinIcon className="h-3.5 w-3.5" aria-hidden />
+                  Open Head Office in Google Maps
+                  <ArrowUpRightIcon className="h-3 w-3" aria-hidden />
+                </a>
+              </div>
+            </div>
+
+            {/* 2. Mumbai Branch */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    Primary Facility
+                    02 / Commercial Branch
                   </span>
-                  <FactoryIcon className="h-4 w-4 text-steel-400" aria-hidden />
+                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Factory Office & Works
+                  Mumbai Branch
                 </h3>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-steel-400">
-                  Correspondence Address
-                </p>
-                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-300">
-                  {company.factoryOffice}
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                  {company.mumbaiBranch}
                 </p>
               </div>
               <div className="mt-6 border-t border-ink-800 pt-4">
-                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-400">
-                  Hub: Manufacturing • Warehousing • Dispatch
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
+                  Masjid Bandar • Kalbadevi, Mumbai
                 </span>
               </div>
             </div>
 
-            {/* Corporate Office */}
+            {/* 3. Delhi Branch */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    Executive HQ
+                    03 / North India Hub
                   </span>
-                  <Building2Icon className="h-4 w-4 text-steel-400" aria-hidden />
+                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Corporate Office
+                  Delhi Branch
                 </h3>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-steel-400">
-                  Business & Strategic Consulting
-                </p>
-                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-300">
-                  {company.corporateOffice}
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                  {company.delhiBranch}
                 </p>
               </div>
               <div className="mt-6 border-t border-ink-800 pt-4">
-                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-400">
-                  Hub: Executive • Partnerships • Engineering
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
+                  G. B. Road • Ajmeri Gate, Old Delhi
                 </span>
               </div>
             </div>
 
-            {/* Registered Office */}
+            {/* 4. Registered Office */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    Legal & Compliance
+                    04 / Legal &amp; Compliance
                   </span>
-                  <BuildingIcon className="h-4 w-4 text-steel-400" aria-hidden />
+                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
                   Registered Office
                 </h3>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-steel-400">
-                  Corporate Registry
-                </p>
-                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-300">
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.registeredOffice}
                 </p>
               </div>
               <div className="mt-6 border-t border-ink-800 pt-4">
-                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-400">
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
                   Certification: {company.certification}
+                </span>
+              </div>
+            </div>
+
+            {/* 5. Registered Works Factory */}
+            <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
+                    05 / Manufacturing Facility
+                  </span>
+                  <FactoryIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                </div>
+                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
+                  Registered Works Factory
+                </h3>
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                  {company.factoryOffice}
+                </p>
+              </div>
+              <div className="mt-6 border-t border-ink-800 pt-4">
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
+                  Sonale, Bhiwandi • Thane
+                </span>
+              </div>
+            </div>
+
+            {/* 6. Warehouse */}
+            <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
+                    06 / Logistics &amp; Storage
+                  </span>
+                  <WarehouseIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                </div>
+                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
+                  Warehouse
+                </h3>
+                <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                  {company.warehouseOffice}
+                </p>
+              </div>
+              <div className="mt-6 border-t border-ink-800 pt-4">
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
+                  Parasnath Complex • Bhiwandi, Thane
                 </span>
               </div>
             </div>
@@ -504,51 +590,51 @@ export function Contact() {
           <div className="matte-glass-bar mt-6 flex flex-col justify-between gap-4 rounded-2xl px-6 py-5 md:flex-row md:items-center">
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex h-2 w-2 rounded-full bg-signal" aria-hidden />
-              <span className="font-mono text-[10px] uppercase tracking-tech text-steel-400">
+              <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
                 Pan-India Zonal Support:
               </span>
               <div className="flex flex-wrap gap-2">
                 {company.zonalOffices.map((city) => (
                   <span
                     key={city}
-                    className="border border-ink-700 bg-ink-950 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-steel-200"
+                    className="border border-ink-700 bg-ink-950 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-steel-100"
                   >
                     {city}
                   </span>
                 ))}
               </div>
             </div>
-            <p className="text-xs text-steel-400 md:text-right">
-              On-site field engineers & rapid dispatch available throughout these zones.
+            <p className="text-xs text-steel-200 text-readable-shadow md:text-right">
+              On-site field engineers &amp; rapid dispatch available throughout these zones.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Tier 3: Map & Logistics Section */}
+      {/* Tier 3: Head Office Map & Directions Section */}
       <section className="border-t border-ink-800 bg-ink-900 py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
-              <TechnicalLabel code="Logistics">Facility Location</TechnicalLabel>
+              <TechnicalLabel code="Head Office">Primary Location</TechnicalLabel>
               <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-steel-50 sm:text-4xl">
-                Bhiwandi Works & Dispatch Center
+                Lower Parel Head Office, Mumbai
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-steel-300">
-                Our main factory and central warehouse are strategically located near the Mumbai-Nashik highway, allowing seamless heavy freight logistics, bulk dispatches, and quick transit to Nhava Sheva (JNPT) port for international exports.
+              <p className="mt-4 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+                Visit our primary corporate headquarters at Marathon Futurex in Lower Parel (East), Mumbai for executive consultations, OEM partnerships, and technical bearing inquiries.
               </p>
 
               <div className="mt-6 space-y-3">
                 <div className="flex items-start gap-3">
                   <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden />
-                  <p className="text-xs text-steel-300">
-                    <strong className="text-steel-100">Address:</strong> 196, Raj Rajeshwari Compound, Opp. Bombay Rayon Fashion Ltd., Near Sonale Police Station, Sonale, Bhiwandi – 421302.
+                  <p className="text-xs text-steel-200 text-readable-shadow">
+                    <strong className="text-steel-50">Head Office:</strong> A-2403, Marathon Futurex, Mafatlal Mills Compound, N. M. Joshi Marg, Lower Parel (East), Mumbai – 400013, Maharashtra, India.
                   </p>
                 </div>
                 <div className="flex items-start gap-3">
-                  <CheckCircle2Icon className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden />
-                  <p className="text-xs text-steel-300">
-                    <strong className="text-steel-100">Logistics Access:</strong> Heavy vehicle bays available for container trucks, trailers and expedited courier dispatches.
+                  <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden />
+                  <p className="text-xs text-steel-200 text-readable-shadow">
+                    <strong className="text-steel-50">Phone:</strong> +91 22 6978 6106 / +91 22 6978 6110
                   </p>
                 </div>
               </div>
@@ -561,7 +647,7 @@ export function Contact() {
                   className="inline-flex items-center gap-2 border border-signal bg-signal px-6 py-3 font-mono text-xs font-bold uppercase tracking-tech text-ink-950 transition-colors hover:bg-signal-400"
                 >
                   <MapPinIcon className="h-4 w-4" aria-hidden />
-                  Get Directions in Google Maps
+                  Get Directions to Head Office
                   <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
                 </a>
               </div>
@@ -570,7 +656,7 @@ export function Contact() {
             {/* Map Frame */}
             <div className="matte-glass-card overflow-hidden rounded-2xl p-2">
               <iframe
-                title="Map to KHS Innovation & Engineering LLP factory office in Sonale, Bhiwandi"
+                title="Map to KHS Innovation & Engineering LLP Head Office in Lower Parel, Mumbai"
                 src={`https://www.google.com/maps?q=${encodeURIComponent(mapDestination)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

@@ -21,30 +21,45 @@ export const company = {
   emailHref: 'mailto:info@khsbearings.com',
   salesEmail: 'sales@khsbearings.com',
   salesEmailHref: 'mailto:sales@khsbearings.com',
-  phone: '+91 022 6978 6106',
+  phone: '+91 22 6978 6106',
   phoneHref: 'tel:+912269786106',
-  factoryOffice: [
+  secondaryPhone: '+91 22 6978 6110',
+  secondaryPhoneHref: 'tel:+912269786110',
+  headOffice: [
     'KHS Innovation & Engineering LLP',
-    '196, Raj Rajeshwari Compound,',
-    '(Opp. Bombay Rayon Fashion Ltd.),',
-    'Near Sonale Police Station,',
-    'Sonale, Bhiwandi – 421302.'
+    'A-2403, Marathon Futurex, Mafatlal Mills Compound,',
+    'N. M. Joshi Marg, Lower Parel (East),',
+    'Mumbai – 400013, Maharashtra, India'
+  ].join('\n'),
+  headOfficeMapQuery:
+    'KHS Innovation & Engineering LLP, A-2403, Marathon Futurex, Mafatlal Mills Compound, N. M. Joshi Marg, Lower Parel (East), Mumbai 400013, Maharashtra, India',
+  mumbaiBranch: [
+    'Shop No. 7, Ground Floor, 70, Mohammed Ali Road,',
+    'Nakhuda Mohalla, Masjid Bandar, Kalbadevi,',
+    'Mumbai – 400003, Maharashtra, India'
+  ].join('\n'),
+  delhiBranch: [
+    '5216, First Floor, Garstin Bastion Road (G. B. Road),',
+    'Ajmeri Gate, Old Delhi – 110006, India'
   ].join('\n'),
   registeredOffice: [
-    '4A Karim Building,',
-    '1st Floor,',
-    '142/144, B. P. Lane,',
-    'Mumbai (M. Corp),',
-    'Mumbai – 400 003.'
+    '4A, Karim Building, 1st Floor, 142/144 B. P. Lane,',
+    'Mumbai – 400003, Maharashtra, India'
+  ].join('\n'),
+  factoryOffice: [
+    'Plot No. 196, Raj Rajeshwari Compound,',
+    'Opp. Bombay Rayon Fashion Ltd., Near Sonale Police Station,',
+    'Sonale, Bhiwandi, Thane – 421302, Maharashtra, India'
+  ].join('\n'),
+  warehouseOffice: [
+    'Building E-8, Parasnath Complex,',
+    'Valpada, Dapode, Bhiwandi, Thane – 421302, Maharashtra, India'
   ].join('\n'),
   corporateOffice: [
     'KHS Innovation & Engineering LLP',
-    'A-2403, Marathon Futurex,',
-    'Mafatlal Mills Compound,',
-    'N M Joshi Marg,',
-    'Lower Parel East,',
-    'Mumbai,',
-    'Maharashtra 400013.'
+    'A-2403, Marathon Futurex, Mafatlal Mills Compound,',
+    'N. M. Joshi Marg, Lower Parel (East),',
+    'Mumbai – 400013, Maharashtra, India'
   ].join('\n'),
   zonalOffices: ['Ahmedabad', 'Bangalore', 'Delhi', 'Pune'],
   website: 'https://khslg.com/',

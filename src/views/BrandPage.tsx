@@ -6,6 +6,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ChevronRightIcon,
+  FileTextIcon,
   LayersIcon,
   SearchIcon,
   SlidersHorizontalIcon,
@@ -376,6 +377,20 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     };
   }, [isShowingAll, brand.slug]);
 
+  // Keep active category & subcategory expanded in sidebar as user scrolls
+  useEffect(() => {
+    if (!scrolledCategoryId) return;
+    setExpandedCategories({ [scrolledCategoryId]: true });
+  }, [scrolledCategoryId]);
+
+  useEffect(() => {
+    if (!scrolledSubcategoryId) {
+      setExpandedSubcategories({});
+      return;
+    }
+    setExpandedSubcategories({ [scrolledSubcategoryId]: true });
+  }, [scrolledSubcategoryId]);
+
   // Keep active category button visible inside sticky sidebar WITHOUT calling scrollIntoView (which fights window scrolling!)
   useEffect(() => {
     const activeId = scrolledCategoryId;
@@ -460,6 +475,11 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
   };
 
   const handleSubcategoryClick = (categoryId: string, subcategoryId: string) => {
+    const isExpanded = expandedSubcategories[subcategoryId] ?? false;
+    setExpandedSubcategories((prev) => ({
+      ...prev,
+      [subcategoryId]: !isExpanded || scrolledSubcategoryId !== subcategoryId
+    }));
     selectSubcategory(categoryId, subcategoryId);
   };
 
@@ -472,6 +492,11 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     setScrolledSubcategoryId('');
     setMobileTreeOpen(false);
     scrollToBrandProductsTop();
+  };
+
+  const selectProduct = (product: TreeProduct) => {
+    setMobileTreeOpen(false);
+    navigate(`/products/${product.id}`);
   };
 
   // Only narrows cards locally if the user actively types a text search query
@@ -584,7 +609,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
               className="absolute right-6 top-5 font-display text-xs font-bold uppercase tracking-widest"
               style={{ color: brand.accent }}
             >
-              KHS-LG / {brand.name}
+              {brand.name}
             </span>
           </div>
         </div>
@@ -801,6 +826,8 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                             {category.subcategories.map((subcategory) => {
                               const isScrollSub =
                                 isScrollCat && scrolledSubcategoryId === subcategory.id;
+                              const isSubExpanded =
+                                expandedSubcategories[subcategory.id] ?? false;
                               const isSubActive = isScrollSub;
 
                               return (
@@ -813,6 +840,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                     onClick={() =>
                                       handleSubcategoryClick(category.id, subcategory.id)
                                     }
+                                    aria-expanded={isSubExpanded}
                                     className={`group flex w-full items-center justify-between py-2 pr-2 text-left transition-colors ${
                                       isSubActive
                                         ? 'text-signal font-semibold'
@@ -830,10 +858,51 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                                       <span className="truncate">{subcategory.name}</span>
                                     </div>
 
-                                    <span className="shrink-0 font-sans text-[11px] tabular-nums text-steel-400">
-                                      ({subcategory.products.length})
-                                    </span>
+                                    <div className="flex items-center gap-1.5 shrink-0">
+                                      <span className="font-sans text-[11px] tabular-nums text-steel-400">
+                                        ({subcategory.products.length})
+                                      </span>
+                                      <span className="p-0.5 text-steel-400 group-hover:text-signal transition-colors">
+                                        {isSubExpanded ? (
+                                          <ChevronDownIcon className="h-3.5 w-3.5 text-signal" />
+                                        ) : (
+                                          <ChevronRightIcon className="h-3.5 w-3.5" />
+                                        )}
+                                      </span>
+                                    </div>
                                   </button>
+
+                                  {/* 3. Products List */}
+                                  {isSubExpanded && (
+                                    <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1.5 pl-2.5">
+                                      {subcategory.products.map((prod) => {
+                                        const isProdActive = selectedProductId === prod.id;
+
+                                        return (
+                                          <button
+                                            key={prod.id}
+                                            type="button"
+                                            onClick={() => selectProduct(prod)}
+                                            className={`group flex w-full items-center justify-between py-1 text-left font-sans text-xs transition-colors ${
+                                              isProdActive
+                                                ? 'font-semibold text-signal'
+                                                : 'text-steel-300 hover:text-white'
+                                            }`}
+                                          >
+                                            <span className="truncate pr-2">- {prod.name}</span>
+                                            {prod.pdfUrl && (
+                                              <span
+                                                className="shrink-0 text-signal/80 group-hover:text-signal"
+                                                title="Brochure available"
+                                              >
+                                                <FileTextIcon className="h-3 w-3" />
+                                              </span>
+                                            )}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
                                 </div>
                               );
                             })}

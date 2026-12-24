@@ -13,6 +13,7 @@ export interface PageHeroProps {
   ctaHref?: string;
   ctaLabel?: string;
   showCatalogueBearing?: boolean;
+  rightContent?: React.ReactNode;
 }
 
 export function PageHero({
@@ -23,7 +24,8 @@ export function PageHero({
   videoSrc,
   ctaHref,
   ctaLabel,
-  showCatalogueBearing
+  showCatalogueBearing,
+  rightContent
 }: PageHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
@@ -188,6 +190,8 @@ export function PageHero({
               </Reveal>
             )}
           </div>
+
+          {rightContent}
 
           {displayCatalogueBearing && (
             <div className="relative flex shrink-0 items-center justify-center lg:justify-end">

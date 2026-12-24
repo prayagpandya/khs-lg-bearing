@@ -33,7 +33,31 @@ export function About() {
         code="About"
         eyebrow={`${company.legalName} · ${company.experience}`}
         lines={['The name behind', 'Unstoppable motion']}
-        body={company.intro} />
+        body={company.intro}
+        rightContent={
+          <div className="w-full max-w-3xl shrink-0 lg:w-[54%]">
+            <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/35 p-3 shadow-2xl">
+              <div className="overflow-hidden rounded-xl">
+                <img
+                  src="/assets/khs-lg-team.jpg"
+                  alt="KHS-LG Team — KHS Innovation & Engineering LLP"
+                  className="aspect-[3/2] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                />
+              </div>
+              <div className="flex flex-col gap-1 px-2 pt-3 pb-1 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                    Our People · KHS-LG Team
+                  </p>
+                  <p className="mt-0.5 text-xs text-steel-100 text-readable-shadow">
+                    Engineers, application specialists &amp; operations professionals driving reliable motion.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      />
       
 
       <section aria-label="Company story" className="relative bg-ink-900 py-10 lg:py-14">

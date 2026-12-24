@@ -196,19 +196,30 @@ export function Footer() {
             </ul>
 
             <div className="mt-5 border-t border-ink-800 pt-4">
-              <p className="font-mono text-[9px] uppercase tracking-tech text-steel-500">
+              <p className="font-mono text-[9px] uppercase tracking-tech text-signal">
                 Head Office
               </p>
-              <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-steel-400">
-                {company.factoryOffice}
+              <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-steel-300">
+                {company.headOffice}
               </p>
-              <Link
-                to="/contact"
-                className="group mt-3 inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-signal hover:underline"
-              >
-                Our Locations
-                <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              <div className="mt-3 flex flex-wrap items-center gap-4">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.headOfficeMapQuery)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-signal hover:underline"
+                >
+                  Google Maps
+                  <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-steel-200 hover:text-signal hover:underline"
+                >
+                  All Locations
+                  <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

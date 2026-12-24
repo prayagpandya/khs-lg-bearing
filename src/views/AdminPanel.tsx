@@ -1,4 +1,4 @@
-import { FormEvent, Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { FormEvent, Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BriefcaseIcon,
   Building2Icon,
@@ -37,6 +37,37 @@ import {
 import type { DbCategory } from '../hooks/useCatalogData';
 
 const TOKEN_STORAGE_KEY = 'khs_lg_admin_token';
+
+interface DepartmentRecord {
+  _id?: string;
+  id: string;
+  name: string;
+}
+
+interface JobOpeningRecord {
+  _id?: string;
+  id: string;
+  title: string;
+  location: string;
+  department: string;
+  type: string;
+  overview: string;
+  responsibilities: string[];
+  requirements: string[];
+  isActive: boolean;
+  createdAt?: string;
+}
+
+const EMPTY_JOB_FORM: Omit<JobOpeningRecord, '_id' | 'id'> = {
+  title: '',
+  location: 'Mumbai HO',
+  department: 'Sales',
+  type: 'Full Time',
+  overview: '',
+  responsibilities: [''],
+  requirements: [''],
+  isActive: true
+};
 
 const BRAND_OPTIONS = ['KHS-LG', 'IKO', 'WON ST', 'STIEBER', 'TPI', 'HIWIN'] as const;
 
@@ -236,9 +267,21 @@ export function AdminPanel() {
   const [categories, setCategories] = useState<DbCategory[]>([]);
   const [leads, setLeads] = useState<BrochureLeadRecord[]>([]);
   const [candidates, setCandidates] = useState<CandidateRecord[]>([]);
+  const [jobOpenings, setJobOpenings] = useState<JobOpeningRecord[]>([]);
+  const [departments, setDepartments] = useState<DepartmentRecord[]>([]);
+  const [deptModalOpen, setDeptModalOpen] = useState(false);
+  const [newDeptName, setNewDeptName] = useState('');
+  const [savingDept, setSavingDept] = useState(false);
+  const jobFormRef = useRef<HTMLFormElement>(null);
   const [activeTab, setActiveTab] = useState<
-    'products' | 'product-form' | 'categories' | 'leads' | 'candidates'
+    'products' | 'product-form' | 'categories' | 'leads' | 'candidates' | 'careers'
   >('products');
+  const [jobFormOpen, setJobFormOpen] = useState(false);
+  const [editingJobId, setEditingJobId] = useState<string | null>(null);
+  const [jobForm, setJobForm] = useState<Omit<JobOpeningRecord, '_id' | 'id'>>(EMPTY_JOB_FORM);
+  const [savingJob, setSavingJob] = useState(false);
+  const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null);
+  const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
   const [leadSearch, setLeadSearch] = useState('');
   const [leadStatusFilter, setLeadStatusFilter] = useState<'all' | LeadStatus>('all');
   const [leadNotesDraft, setLeadNotesDraft] = useState<Record<string, string>>({});
@@ -286,7 +329,7 @@ export function AdminPanel() {
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     try {
-      const [prodRes, catRes, leadsRes, candRes] = await Promise.all([
+      const [prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes] = await Promise.all([
         fetch('/api/products'),
         fetch('/api/categories'),
         token
@@ -298,7 +341,9 @@ export function AdminPanel() {
           ? fetch('/api/candidates', {
               headers: { Authorization: `Bearer ${token}` }
             })
-          : Promise.resolve(null)
+          : Promise.resolve(null),
+        fetch('/api/jobs'),
+        fetch('/api/departments')
       ]);
       const prodData = await prodRes.json();
       const catData = await catRes.json();
@@ -328,6 +373,14 @@ export function AdminPanel() {
             return acc;
           }, {})
         );
+      }
+      if (jobsRes && jobsRes.ok) {
+        const jobsData = await jobsRes.json();
+        setJobOpenings(jobsData.jobs || []);
+      }
+      if (deptsRes && deptsRes.ok) {
+        const deptsData = await deptsRes.json();
+        setDepartments(deptsData.departments || []);
       }
     } catch (err) {
       setStatusMessage({
@@ -722,6 +775,180 @@ export function AdminPanel() {
     }
   };
 
+  const handleAddDepartment = async (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = newDeptName.trim();
+    if (!trimmed) return;
+    setSavingDept(true);
+    setStatusMessage(null);
+    try {
+      const res = await fetch('/api/departments', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ name: trimmed })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to add department');
+      setNewDeptName('');
+      setStatusMessage({ type: 'ok', text: `Added department "${data.department?.name || trimmed}".` });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to add department'
+      });
+    } finally {
+      setSavingDept(false);
+    }
+  };
+
+  const handleDeleteDepartment = async (dept: DepartmentRecord) => {
+    if (!window.confirm(`Delete department "${dept.name}"?`)) return;
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`/api/departments/${encodeURIComponent(dept.id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete department');
+      setStatusMessage({ type: 'ok', text: `Deleted department "${dept.name}".` });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to delete department'
+      });
+    }
+  };
+
+  const scrollToJobForm = () => {
+    window.setTimeout(() => {
+      jobFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const openCreateJobForm = () => {
+    setEditingJobId(null);
+    setJobForm({
+      ...EMPTY_JOB_FORM,
+      department: departments[0]?.name || EMPTY_JOB_FORM.department,
+      responsibilities: [''],
+      requirements: ['']
+    });
+    setJobFormOpen(true);
+    scrollToJobForm();
+  };
+
+  const openEditJobForm = (job: JobOpeningRecord) => {
+    setEditingJobId(job.id);
+    setJobForm({
+      title: job.title,
+      location: job.location || 'Mumbai HO',
+      department: job.department || 'Sales',
+      type: job.type || 'Full Time',
+      overview: job.overview || '',
+      responsibilities: job.responsibilities.length ? [...job.responsibilities] : [''],
+      requirements: job.requirements.length ? [...job.requirements] : [''],
+      isActive: job.isActive !== false
+    });
+    setJobFormOpen(true);
+    scrollToJobForm();
+  };
+
+  const handleSaveJob = async (e: FormEvent) => {
+    e.preventDefault();
+    setSavingJob(true);
+    setStatusMessage(null);
+    try {
+      const payload = {
+        ...jobForm,
+        responsibilities: jobForm.responsibilities.map((r) => r.trim()).filter(Boolean),
+        requirements: jobForm.requirements.map((r) => r.trim()).filter(Boolean)
+      };
+      const url = editingJobId
+        ? `/api/jobs/${encodeURIComponent(editingJobId)}`
+        : '/api/jobs';
+      const res = await fetch(url, {
+        method: editingJobId ? 'PUT' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to save job opening');
+      setJobFormOpen(false);
+      setEditingJobId(null);
+      setStatusMessage({
+        type: 'ok',
+        text: editingJobId
+          ? `Updated job opening "${payload.title}".`
+          : `Added new job opening "${payload.title}".`
+      });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Save job opening failed'
+      });
+    } finally {
+      setSavingJob(false);
+    }
+  };
+
+  const handleToggleJobActive = async (job: JobOpeningRecord) => {
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ isActive: !job.isActive })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update job status');
+      setJobOpenings((prev) =>
+        prev.map((item) => (item.id === job.id ? { ...item, isActive: !job.isActive } : item))
+      );
+      setStatusMessage({
+        type: 'ok',
+        text: `"${job.title}" is now ${!job.isActive ? 'Active' : 'Paused'}.`
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to update job status'
+      });
+    }
+  };
+
+  const handleDeleteJob = async (job: JobOpeningRecord) => {
+    if (!window.confirm(`Delete job opening "${job.title}"?`)) return;
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete job opening');
+      setStatusMessage({ type: 'ok', text: `Deleted job opening "${job.title}".` });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Delete job opening failed'
+      });
+    }
+  };
+
   const handleDeleteCategory = async (cat: DbCategory) => {
     if (!window.confirm(`Delete category "${cat.name}"?`)) return;
     setStatusMessage(null);
@@ -1095,7 +1322,82 @@ export function AdminPanel() {
             </button>
           </form>
         </div>
-      </main>
+        {/* Manage Departments Modal */}
+      {deptModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="my-auto w-full max-w-lg rounded-2xl border border-white/15 bg-[#0B0F18] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <h2 className="font-display text-xl font-bold uppercase text-white">
+                  Manage Departments ({departments.length})
+                </h2>
+                <p className="mt-0.5 text-xs text-steel-400">
+                  Add or remove departments available in the Careers opening form.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDeptModalOpen(false)}
+                className="rounded-lg p-1.5 text-steel-400 hover:text-signal"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddDepartment} className="mt-5 flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="New department name..."
+                value={newDeptName}
+                onChange={(e) => setNewDeptName(e.target.value)}
+                className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={savingDept || !newDeptName.trim()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright disabled:opacity-50"
+              >
+                <PlusIcon className="h-4 w-4" />
+                {savingDept ? 'Adding...' : 'Add'}
+              </button>
+            </form>
+
+            <div className="mt-5 max-h-64 overflow-y-auto flex flex-wrap gap-2">
+              {departments.map((dept) => (
+                <span
+                  key={dept.id}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-[#05070B] px-3 py-1.5 text-xs text-steel-200"
+                >
+                  <span>{dept.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteDepartment(dept)}
+                    aria-label={`Delete ${dept.name}`}
+                    className="text-steel-400 hover:text-red-400"
+                  >
+                    <XIcon className="h-3.5 w-3.5" />
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 flex justify-end border-t border-white/10 pt-4">
+              <button
+                type="button"
+                onClick={() => setDeptModalOpen(false)}
+                className="rounded-xl border border-white/15 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-200 hover:border-signal hover:text-signal"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
     );
   }
 
@@ -1173,7 +1475,7 @@ export function AdminPanel() {
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
               }`}
             >
-              <BriefcaseIcon className="h-3.5 w-3.5" />
+              <UsersIcon className="h-3.5 w-3.5" />
               Candidates ({candidates.length})
               {newCandidatesCount > 0 && (
                 <span
@@ -1186,6 +1488,18 @@ export function AdminPanel() {
                   {newCandidatesCount} new
                 </span>
               )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('careers')}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === 'careers'
+                  ? 'border-signal bg-signal text-ink-950'
+                  : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
+              }`}
+            >
+              <BriefcaseIcon className="h-3.5 w-3.5" />
+              Careers ({jobOpenings.length})
             </button>
           </nav>
 
@@ -1807,69 +2121,123 @@ export function AdminPanel() {
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-            {filteredCategories.map((cat) => (
-              <div
-                key={cat.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/12 bg-[#0B0F18] p-5"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-signal">{cat.code}</span>
-                        <span className="rounded-md border border-white/15 bg-[#05070B] px-2 py-0.5 font-mono text-[10px] font-semibold text-steel-200">
-                          {cat.brand || 'KHS-LG'}
-                        </span>
-                      </div>
-                      <h3 className="mt-1 font-display text-xl font-bold uppercase text-white">
-                        {cat.name}
-                      </h3>
-                      <p className="font-mono text-[11px] text-steel-400">{cat.id}</p>
-                      {cat.description && (
-                        <p className="mt-1.5 text-xs text-steel-300 line-clamp-2">
-                          {cat.description}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openEditCategoryModal(cat)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-200 hover:border-signal hover:text-signal"
-                      >
-                        <Edit3Icon className="h-3.5 w-3.5" />
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCategory(cat)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-300 hover:border-red-400/60 hover:text-red-400"
-                      >
-                        <Trash2Icon className="h-3.5 w-3.5" />
-                        Delete
-                      </button>
-                    </div>
-                  </div>
+            <div className="overflow-x-auto rounded-2xl border border-white/12 bg-[#0B0F18]">
+              <table className="w-full min-w-[760px] text-left text-sm">
+                <thead className="border-b border-white/10 bg-[#05070B]/80 font-mono text-[11px] uppercase tracking-wider text-steel-400">
+                  <tr>
+                    <th className="w-10 px-4 py-3.5" aria-label="Expand" />
+                    <th className="px-4 py-3.5">Code</th>
+                    <th className="px-4 py-3.5">Category</th>
+                    <th className="px-4 py-3.5">Brand</th>
+                    <th className="px-4 py-3.5">Subcategories</th>
+                    <th className="px-4 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/8">
+                  {filteredCategories.map((cat) => {
+                    const isExpanded = expandedCategoryId === cat.id;
+                    const subs = cat.subcategories || [];
 
-                  <div className="mt-4 border-t border-white/10 pt-3">
-                    <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-steel-400">
-                      Subcategories ({cat.subcategories?.length || 0})
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(cat.subcategories || []).map((sub) => (
-                        <span
-                          key={sub.id}
-                          className="rounded-lg border border-white/10 bg-[#05070B] px-2.5 py-1 text-xs text-steel-200"
+                    return (
+                      <Fragment key={cat.id}>
+                        <tr
+                          onClick={() =>
+                            setExpandedCategoryId((prev) => (prev === cat.id ? null : cat.id))
+                          }
+                          className={`cursor-pointer transition-colors ${
+                            isExpanded ? 'bg-white/[0.04]' : 'hover:bg-white/[0.025]'
+                          }`}
                         >
-                          {sub.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+                          <td className="px-4 py-3.5 text-steel-400">
+                            {isExpanded ? (
+                              <ChevronDownIcon className="h-4 w-4 text-signal" />
+                            ) : (
+                              <ChevronRightIcon className="h-4 w-4" />
+                            )}
+                          </td>
+                          <td className="px-4 py-3.5 font-mono text-xs font-bold text-signal">
+                            {cat.code}
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <p className="font-display text-sm font-bold uppercase text-white">
+                              {cat.name}
+                            </p>
+                            <p className="font-mono text-[11px] text-steel-400">{cat.id}</p>
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <span className="inline-flex rounded-md border border-white/15 bg-[#05070B] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-steel-200">
+                              {cat.brand || 'KHS-LG'}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3.5">
+                            <span className="inline-flex rounded-full border border-signal/35 bg-signal/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-signal">
+                              {subs.length} {subs.length === 1 ? 'Subcategory' : 'Subcategories'}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3.5 text-right" onClick={(e) => e.stopPropagation()}>
+                            <div className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => openEditCategoryModal(cat)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-200 hover:border-signal hover:text-signal"
+                              >
+                                <Edit3Icon className="h-3.5 w-3.5" />
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteCategory(cat)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-300 hover:border-red-400/60 hover:text-red-400"
+                              >
+                                <Trash2Icon className="h-3.5 w-3.5" />
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        {isExpanded && (
+                          <tr className="bg-[#080B12]">
+                            <td colSpan={6} className="px-6 py-4">
+                              <div className="space-y-3">
+                                {cat.description && (
+                                  <p className="text-xs leading-relaxed text-steel-300">
+                                    <span className="mr-2 font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                      Description:
+                                    </span>
+                                    {cat.description}
+                                  </p>
+                                )}
+                                <div>
+                                  <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                                    Subcategories ({subs.length})
+                                  </p>
+                                  {subs.length === 0 ? (
+                                    <p className="text-xs text-steel-500">
+                                      No subcategories added yet.
+                                    </p>
+                                  ) : (
+                                    <div className="flex flex-wrap gap-2">
+                                      {subs.map((sub) => (
+                                        <span
+                                          key={sub.id}
+                                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#05070B] px-3 py-1 text-xs text-steel-200"
+                                        >
+                                          <span className="text-signal">&bull;</span>
+                                          {sub.name}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
         ) : activeTab === 'leads' ? (
@@ -2540,6 +2908,513 @@ export function AdminPanel() {
               </div>
             )}
           </div>
+        ) : activeTab === 'careers' ? (
+          <div className="space-y-6">
+            <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="font-display text-xl font-bold uppercase text-white">
+                  Careers &amp; Job Openings Management
+                </h2>
+                <p className="mt-1 text-xs text-steel-400">
+                  Publish new openings, pause/resume listings, and track candidate applications per role.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('candidates')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-steel-200 hover:border-signal/60 hover:text-signal"
+                >
+                  <UsersIcon className="h-3.5 w-3.5 text-signal" />
+                  View Applications ({candidates.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={openCreateJobForm}
+                  className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                  Add New Opening
+                </button>
+              </div>
+            </div>
+
+            {/* Careers Summary Cards */}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                  Total Openings
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-white">
+                  {jobOpenings.length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-emerald-400/25 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                  Active on Careers Page
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-emerald-300">
+                  {jobOpenings.filter((j) => j.isActive).length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                  Paused Openings
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-steel-200">
+                  {jobOpenings.filter((j) => !j.isActive).length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-signal/30 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-signal">
+                  Candidate Applications
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-signal">
+                  {candidates.length}
+                </p>
+              </div>
+            </div>
+
+            {/* Add / Edit Job Opening Inline Form */}
+            {jobFormOpen && (
+              <form
+                ref={jobFormRef}
+                onSubmit={handleSaveJob}
+                className="scroll-mt-24 rounded-2xl border border-signal/40 bg-[#0B0F18] p-6 space-y-5"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <h3 className="font-display text-lg font-bold uppercase text-white">
+                    {editingJobId ? 'Edit Job Opening' : 'Post New Job Opening'}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setJobFormOpen(false)}
+                    className="rounded-lg p-1.5 text-steel-400 hover:text-signal"
+                  >
+                    <XIcon className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Job Title *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Regional Sales Manager"
+                      value={jobForm.title}
+                      onChange={(e) => setJobForm((prev) => ({ ...prev, title: e.target.value }))}
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <label className="block text-xs font-medium text-steel-200">
+                        Department *
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setDeptModalOpen(true)}
+                        className="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal hover:underline"
+                      >
+                        + Manage Departments
+                      </button>
+                    </div>
+                    <select
+                      required
+                      value={jobForm.department}
+                      onChange={(e) =>
+                        setJobForm((prev) => ({ ...prev, department: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    >
+                      {jobForm.department &&
+                        !departments.some((d) => d.name === jobForm.department) && (
+                          <option value={jobForm.department}>{jobForm.department}</option>
+                        )}
+                      {departments.map((dept) => (
+                        <option key={dept.id} value={dept.name}>
+                          {dept.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Employment Type *
+                    </label>
+                    <select
+                      value={jobForm.type}
+                      onChange={(e) => setJobForm((prev) => ({ ...prev, type: e.target.value }))}
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    >
+                      <option value="Full Time">Full Time</option>
+                      <option value="Internship">Internship</option>
+                      <option value="Part Time">Part Time</option>
+                      <option value="Contract">Contract</option>
+                    </select>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Location
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Mumbai HO"
+                      value={jobForm.location}
+                      onChange={(e) =>
+                        setJobForm((prev) => ({ ...prev, location: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex items-end pb-2 sm:col-span-2">
+                    <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-steel-200">
+                      <input
+                        type="checkbox"
+                        checked={jobForm.isActive}
+                        onChange={(e) =>
+                          setJobForm((prev) => ({ ...prev, isActive: e.target.checked }))
+                        }
+                        className="h-4 w-4 accent-[#F5C400]"
+                      />
+                      Active (Visible on Careers Page)
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-steel-200">
+                    Job Overview *
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    placeholder="Brief description of the role and key objectives..."
+                    value={jobForm.overview}
+                    onChange={(e) => setJobForm((prev) => ({ ...prev, overview: e.target.value }))}
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid gap-5 md:grid-cols-2">
+                  {/* Responsibilities */}
+                  <div className="rounded-xl border border-white/10 bg-[#05070B]/70 p-4">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-steel-200">
+                        Responsibilities
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setJobForm((prev) => ({
+                            ...prev,
+                            responsibilities: [...prev.responsibilities, '']
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg border border-signal/50 bg-signal/15 px-2.5 py-1 text-[11px] font-bold uppercase text-signal hover:bg-signal hover:text-ink-950"
+                      >
+                        <PlusIcon className="h-3 w-3" /> Add
+                      </button>
+                    </div>
+                    <div className="space-y-2">
+                      {jobForm.responsibilities.map((item, idx) => (
+                        <div key={idx} className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Responsibility item..."
+                            value={item}
+                            onChange={(e) =>
+                              setJobForm((prev) => ({
+                                ...prev,
+                                responsibilities: prev.responsibilities.map((r, i) =>
+                                  i === idx ? e.target.value : r
+                                )
+                              }))
+                            }
+                            className="flex-1 rounded-lg border border-white/15 bg-[#0B0F18] px-3 py-1.5 text-xs text-white focus:border-signal focus:outline-none"
+                          />
+                          {jobForm.responsibilities.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setJobForm((prev) => ({
+                                  ...prev,
+                                  responsibilities: prev.responsibilities.filter((_, i) => i !== idx)
+                                }))
+                              }
+                              className="rounded-lg border border-white/10 px-2 text-steel-400 hover:text-red-400"
+                            >
+                              <Trash2Icon className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Requirements */}
+                  <div className="rounded-xl border border-white/10 bg-[#05070B]/70 p-4">
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-steel-200">
+                        Requirements
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setJobForm((prev) => ({
+                            ...prev,
+                            requirements: [...prev.requirements, '']
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 rounded-lg border border-signal/50 bg-signal/15 px-2.5 py-1 text-[11px] font-bold uppercase text-signal hover:bg-signal hover:text-ink-950"
+                      >
+                        <PlusIcon className="h-3 w-3" /> Add
+                      </button>
+                    </div>
+                    <div className="space-y-2">
+                      {jobForm.requirements.map((item, idx) => (
+                        <div key={idx} className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Requirement item..."
+                            value={item}
+                            onChange={(e) =>
+                              setJobForm((prev) => ({
+                                ...prev,
+                                requirements: prev.requirements.map((r, i) =>
+                                  i === idx ? e.target.value : r
+                                )
+                              }))
+                            }
+                            className="flex-1 rounded-lg border border-white/15 bg-[#0B0F18] px-3 py-1.5 text-xs text-white focus:border-signal focus:outline-none"
+                          />
+                          {jobForm.requirements.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setJobForm((prev) => ({
+                                  ...prev,
+                                  requirements: prev.requirements.filter((_, i) => i !== idx)
+                                }))
+                              }
+                              className="rounded-lg border border-white/10 px-2 text-steel-400 hover:text-red-400"
+                            >
+                              <Trash2Icon className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setJobFormOpen(false)}
+                    className="rounded-xl border border-white/15 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-300 hover:border-white/30"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingJob}
+                    className="rounded-xl bg-signal px-6 py-2 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright disabled:opacity-60"
+                  >
+                    {savingJob
+                      ? 'Saving...'
+                      : editingJobId
+                      ? 'Save Opening'
+                      : 'Publish Opening'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Openings Table */}
+            {jobOpenings.length === 0 ? (
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-12 text-center text-sm text-steel-400">
+                No job openings published yet. Click &ldquo;Add New Opening&rdquo; to create one.
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-white/12 bg-[#0B0F18]">
+                <table className="w-full min-w-[900px] text-left text-sm">
+                  <thead className="border-b border-white/10 bg-[#05070B]/80 font-mono text-[11px] uppercase tracking-wider text-steel-400">
+                    <tr>
+                      <th className="w-10 px-4 py-3.5" aria-label="Expand" />
+                      <th className="px-4 py-3.5">Role Title</th>
+                      <th className="px-4 py-3.5">Department</th>
+                      <th className="px-4 py-3.5">Location</th>
+                      <th className="px-4 py-3.5">Type</th>
+                      <th className="px-4 py-3.5">Status</th>
+                      <th className="px-4 py-3.5">Applications</th>
+                      <th className="px-4 py-3.5 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/8">
+                    {jobOpenings.map((job) => {
+                      const isExpanded = expandedJobId === job.id;
+                      const applicantCount = candidates.filter(
+                        (c) =>
+                          c.jobId === job.id ||
+                          c.jobTitle.toLowerCase() === job.title.toLowerCase()
+                      ).length;
+
+                      const typeBadgeClass =
+                        job.type === 'Internship'
+                          ? 'border-purple-400/50 bg-purple-500/15 text-purple-300'
+                          : job.type === 'Contract'
+                          ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
+                          : job.type === 'Part Time'
+                          ? 'border-indigo-400/50 bg-indigo-500/15 text-indigo-300'
+                          : 'border-sky-400/50 bg-sky-500/15 text-sky-300';
+
+                      return (
+                        <Fragment key={job.id}>
+                          <tr
+                            onClick={() =>
+                              setExpandedJobId((prev) => (prev === job.id ? null : job.id))
+                            }
+                            className={`cursor-pointer transition-colors ${
+                              isExpanded ? 'bg-white/[0.04]' : 'hover:bg-white/[0.025]'
+                            }`}
+                          >
+                            <td className="px-4 py-3.5 text-steel-400">
+                              {isExpanded ? (
+                                <ChevronDownIcon className="h-4 w-4 text-signal" />
+                              ) : (
+                                <ChevronRightIcon className="h-4 w-4" />
+                              )}
+                            </td>
+                            <td className="px-4 py-3.5 font-display text-sm font-bold uppercase text-white">
+                              {job.title}
+                            </td>
+                            <td className="px-4 py-3.5 text-xs text-steel-200">{job.department}</td>
+                            <td className="px-4 py-3.5 text-xs text-steel-300">{job.location}</td>
+                            <td className="px-4 py-3.5">
+                              <span
+                                className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${typeBadgeClass}`}
+                              >
+                                {job.type}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <span
+                                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                                  job.isActive
+                                    ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
+                                    : 'border-amber-400/60 bg-amber-500/20 text-amber-300'
+                                }`}
+                              >
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full ${
+                                    job.isActive ? 'bg-emerald-400' : 'bg-amber-400'
+                                  }`}
+                                />
+                                {job.isActive ? 'Active' : 'Paused'}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3.5" onClick={(e) => e.stopPropagation()}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCandidateSearch(job.title);
+                                  setActiveTab('candidates');
+                                }}
+                                className="rounded-lg border border-signal/40 bg-signal/15 px-2.5 py-1 font-mono text-[10px] font-bold uppercase text-signal hover:bg-signal hover:text-ink-950"
+                              >
+                                {applicantCount}{' '}
+                                {applicantCount === 1 ? 'Applicant' : 'Applicants'}
+                              </button>
+                            </td>
+                            <td
+                              className="px-4 py-3.5 text-right"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="inline-flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleJobActive(job)}
+                                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                                    job.isActive
+                                      ? 'border-amber-400/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                                      : 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                                  }`}
+                                >
+                                  {job.isActive ? 'Pause' : 'Activate'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openEditJobForm(job)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-200 hover:border-signal hover:text-signal"
+                                >
+                                  <Edit3Icon className="h-3.5 w-3.5" />
+                                  Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteJob(job)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-300 hover:border-red-400/60 hover:text-red-400"
+                                >
+                                  <Trash2Icon className="h-3.5 w-3.5" />
+                                  Delete
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                          {isExpanded && (
+                            <tr className="bg-[#080B12]">
+                              <td colSpan={8} className="px-6 py-4">
+                                <div className="grid gap-6 md:grid-cols-3 text-xs">
+                                  <div>
+                                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-signal">
+                                      Job Overview
+                                    </p>
+                                    <p className="leading-relaxed text-steel-200">
+                                      {job.overview}
+                                    </p>
+                                  </div>
+                                  <div>
+                                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-signal">
+                                      Responsibilities
+                                    </p>
+                                    <ul className="space-y-1 text-steel-300">
+                                      {(job.responsibilities || []).map((item, i) => (
+                                        <li key={i} className="flex items-start gap-2">
+                                          <span className="text-signal">&bull;</span>
+                                          <span>{item}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                  <div>
+                                    <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-signal">
+                                      Requirements
+                                    </p>
+                                    <ul className="space-y-1 text-steel-300">
+                                      {(job.requirements || []).map((item, i) => (
+                                        <li key={i} className="flex items-start gap-2">
+                                          <span className="text-signal">&bull;</span>
+                                          <span>{item}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                        </Fragment>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         ) : (
           <>
         {/* Filter & Search Bar */}
@@ -2882,6 +3757,81 @@ export function AdminPanel() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Manage Departments Modal */}
+      {deptModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="my-auto w-full max-w-lg rounded-2xl border border-white/15 bg-[#0B0F18] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <h2 className="font-display text-xl font-bold uppercase text-white">
+                  Manage Departments ({departments.length})
+                </h2>
+                <p className="mt-0.5 text-xs text-steel-400">
+                  Add or remove departments available in the Careers opening form.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDeptModalOpen(false)}
+                className="rounded-lg p-1.5 text-steel-400 hover:text-signal"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddDepartment} className="mt-5 flex items-center gap-2">
+              <input
+                type="text"
+                placeholder="New department name..."
+                value={newDeptName}
+                onChange={(e) => setNewDeptName(e.target.value)}
+                className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={savingDept || !newDeptName.trim()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright disabled:opacity-50"
+              >
+                <PlusIcon className="h-4 w-4" />
+                {savingDept ? 'Adding...' : 'Add'}
+              </button>
+            </form>
+
+            <div className="mt-5 max-h-64 overflow-y-auto flex flex-wrap gap-2">
+              {departments.map((dept) => (
+                <span
+                  key={dept.id}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-[#05070B] px-3 py-1.5 text-xs text-steel-200"
+                >
+                  <span>{dept.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteDepartment(dept)}
+                    aria-label={`Delete ${dept.name}`}
+                    className="text-steel-400 hover:text-red-400"
+                  >
+                    <XIcon className="h-3.5 w-3.5" />
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-6 flex justify-end border-t border-white/10 pt-4">
+              <button
+                type="button"
+                onClick={() => setDeptModalOpen(false)}
+                className="rounded-xl border border-white/15 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-200 hover:border-signal hover:text-signal"
+              >
+                Done
+              </button>
+            </div>
           </div>
         </div>
       )}
