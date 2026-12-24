@@ -1441,7 +1441,7 @@ export function AdminPanel() {
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
               }`}
             >
-              Categories &amp; Subcategories ({categories.length})
+              Categories ({categories.length})
             </button>
             <button
               type="button"
@@ -1738,25 +1738,6 @@ export function AdminPanel() {
                     {availableCategories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-steel-200">
-                    Sub-Group / Subcategory *
-                  </label>
-                  <select
-                    value={form.subcategoryId}
-                    onChange={(e) => handleSubcategoryChange(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
-                  >
-                    {(
-                      availableCategories.find((c) => c.id === form.categoryId)?.subcategories || []
-                    ).map((sub) => (
-                      <option key={sub.id} value={sub.id}>
-                        {sub.name}
                       </option>
                     ))}
                   </select>
@@ -2090,7 +2071,7 @@ export function AdminPanel() {
                   Catalog Hierarchy
                 </p>
                 <h2 className="mt-0.5 font-display text-xl font-bold uppercase text-white">
-                  Categories &amp; Subcategories ({categories.length})
+                  Categories ({categories.length})
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -2129,14 +2110,18 @@ export function AdminPanel() {
                     <th className="px-4 py-3.5">Code</th>
                     <th className="px-4 py-3.5">Category</th>
                     <th className="px-4 py-3.5">Brand</th>
-                    <th className="px-4 py-3.5">Subcategories</th>
+                    <th className="px-4 py-3.5">Products</th>
                     <th className="px-4 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/8">
                   {filteredCategories.map((cat) => {
                     const isExpanded = expandedCategoryId === cat.id;
-                    const subs = cat.subcategories || [];
+                    const catProducts = products.filter(
+                      (p) =>
+                        p.categoryId === cat.id &&
+                        (p.brand || 'KHS-LG') === (cat.brand || 'KHS-LG')
+                    );
 
                     return (
                       <Fragment key={cat.id}>
@@ -2171,7 +2156,8 @@ export function AdminPanel() {
                           </td>
                           <td className="px-4 py-3.5">
                             <span className="inline-flex rounded-full border border-signal/35 bg-signal/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-signal">
-                              {subs.length} {subs.length === 1 ? 'Subcategory' : 'Subcategories'}
+                              {catProducts.length}{' '}
+                              {catProducts.length === 1 ? 'Product' : 'Products'}
                             </span>
                           </td>
                           <td className="px-4 py-3.5 text-right" onClick={(e) => e.stopPropagation()}>
@@ -2209,21 +2195,21 @@ export function AdminPanel() {
                                 )}
                                 <div>
                                   <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-steel-400">
-                                    Subcategories ({subs.length})
+                                    Products ({catProducts.length})
                                   </p>
-                                  {subs.length === 0 ? (
+                                  {catProducts.length === 0 ? (
                                     <p className="text-xs text-steel-500">
-                                      No subcategories added yet.
+                                      No products assigned to this category yet.
                                     </p>
                                   ) : (
                                     <div className="flex flex-wrap gap-2">
-                                      {subs.map((sub) => (
+                                      {catProducts.map((prod) => (
                                         <span
-                                          key={sub.id}
+                                          key={prod.id}
                                           className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#05070B] px-3 py-1 text-xs text-steel-200"
                                         >
                                           <span className="text-signal">&bull;</span>
-                                          {sub.name}
+                                          {prod.name}
                                         </span>
                                       ))}
                                     </div>
@@ -3510,7 +3496,6 @@ export function AdminPanel() {
                   <th className="px-4 py-3.5">Brand</th>
                   <th className="px-4 py-3.5">Code</th>
                   <th className="px-4 py-3.5">Category</th>
-                  <th className="px-4 py-3.5">Subcategory</th>
                   <th className="px-4 py-3.5">Brochure</th>
                   <th className="px-4 py-3.5 text-right">Actions</th>
                 </tr>
@@ -3546,7 +3531,6 @@ export function AdminPanel() {
                       {product.code}
                     </td>
                     <td className="px-4 py-3 text-steel-200">{product.categoryName}</td>
-                    <td className="px-4 py-3 text-steel-400">{product.subcategoryName}</td>
                     <td className="px-4 py-3">
                       {product.pdfUrl ? (
                         <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
@@ -3698,46 +3682,6 @@ export function AdminPanel() {
                   placeholder="Short summary for Products dropdown (max 110 characters)..."
                   className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2 text-xs text-white placeholder:text-steel-500 focus:border-signal focus:outline-none resize-none"
                 />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-steel-200">
-                  Subcategories
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newSubName}
-                    onChange={(e) => setNewSubName(e.target.value)}
-                    placeholder="Add subcategory name..."
-                    className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2 text-sm text-white focus:border-signal focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleAddSubcategoryToForm}
-                    className="rounded-xl border border-signal/50 bg-signal/15 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-signal hover:bg-signal hover:text-ink-950"
-                  >
-                    Add
-                  </button>
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {catForm.subcategories.map((sub) => (
-                    <span
-                      key={sub.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#05070B] px-2.5 py-1 text-xs text-steel-200"
-                    >
-                      {sub.name}
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveSubcategoryFromForm(sub.id)}
-                        className="text-steel-400 hover:text-red-400"
-                      >
-                        <XIcon className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  ))}
-                </div>
               </div>
 
               <div className="flex justify-end gap-3 pt-2">

@@ -6,17 +6,16 @@ import { brands } from '../../data/brands';
 import { BRAND_NAME_BY_SLUG, BRAND_PRODUCT_TREES } from '../../data/brandTree';
 import { cn } from '../../utils/cn';
 
-interface BrandMenuSubcategory {
+interface BrandMenuProduct {
   id: string;
   name: string;
-  productCount: number;
 }
 
 interface BrandMenuCategory {
   id: string;
   name: string;
   code: string;
-  subcategories: BrandMenuSubcategory[];
+  products: BrandMenuProduct[];
 }
 
 export function BrandMegaMenu({
@@ -41,7 +40,14 @@ export function BrandMegaMenu({
       name: string;
       code: string;
       brand?: string;
-      subcategories?: Array<{ id: string; name: string }>;
+    }>
+  >([]);
+  const [dbBrandProducts, setDbBrandProducts] = useState<
+    Array<{
+      id: string;
+      name: string;
+      categoryId: string;
+      brand?: string;
     }>
   >([]);
 
@@ -51,14 +57,17 @@ export function BrandMegaMenu({
       setSelectedBrandCategoryId(null);
       return;
     }
-    fetch('/api/categories')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Array.isArray(data?.categories)) {
-          setDbBrandCats(data.categories);
-        }
-      })
-      .catch(() => {});
+    Promise.all([
+      fetch('/api/categories').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/products').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([catData, prodData]) => {
+      if (Array.isArray(catData?.categories)) {
+        setDbBrandCats(catData.categories);
+      }
+      if (Array.isArray(prodData?.products)) {
+        setDbBrandProducts(prodData.products);
+      }
+    });
   }, [open]);
 
   const hoveredBrand = useMemo(
@@ -72,34 +81,31 @@ export function BrandMegaMenu({
       id: c.id,
       name: c.name,
       code: c.code,
-      subcategories: c.subcategories.map((s) => ({
-        id: s.id,
-        name: s.name,
-        productCount: s.products.length
-      }))
+      products: c.subcategories.flatMap((s) => s.products.map((p) => ({ id: p.id, name: p.name })))
     }));
     const brandName = BRAND_NAME_BY_SLUG[hoveredBrand.slug] || hoveredBrand.name;
     const dbMatches = dbBrandCats.filter((c) => c.brand === brandName);
-    const merged = staticCats.map((c) => ({ ...c, subcategories: [...c.subcategories] }));
+    const dbProdMatches = dbBrandProducts.filter((p) => p.brand === brandName);
+
+    const merged = staticCats.map((c) => ({ ...c, products: [...c.products] }));
     for (const c of dbMatches) {
-      let existing = merged.find((m) => m.id === c.id);
-      if (!existing) {
-        existing = {
+      if (!merged.some((m) => m.id === c.id)) {
+        merged.push({
           id: c.id,
           name: c.name,
           code: c.code,
-          subcategories: []
-        };
-        merged.push(existing);
+          products: []
+        });
       }
-      for (const s of c.subcategories || []) {
-        if (!existing.subcategories.some((es) => es.id === s.id)) {
-          existing.subcategories.push({ id: s.id, name: s.name, productCount: 0 });
-        }
+    }
+    for (const p of dbProdMatches) {
+      const targetCat = merged.find((m) => m.id === p.categoryId);
+      if (targetCat && !targetCat.products.some((ep) => ep.id === p.id)) {
+        targetCat.products.push({ id: p.id, name: p.name });
       }
     }
     return merged;
-  }, [hoveredBrand, dbBrandCats]);
+  }, [hoveredBrand, dbBrandCats, dbBrandProducts]);
 
   const selectedBrandCategory = useMemo(
     () => hoveredBrandCategories.find((c) => c.id === selectedBrandCategoryId) ?? null,
@@ -200,7 +206,7 @@ export function BrandMegaMenu({
           </div>
 
           {hoveredBrand && hoveredBrandCategories.length > 0 && (
-            <div className="mt-4 border-t border-ink-800 pt-4 animate-[fadeIn_150ms_ease-out]">
+            <div className="mt-4 min-h-[150px] border-t border-ink-800 pt-4 animate-[fadeIn_150ms_ease-out]">
               {selectedBrandCategory ? (
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -223,13 +229,13 @@ export function BrandMegaMenu({
                     </Link>
                   </div>
                   <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    {selectedBrandCategory.subcategories.map((sub) => (
+                    {selectedBrandCategory.products.map((prod) => (
                       <Link
-                        key={sub.id}
+                        key={prod.id}
                         to={`/our-brands/${hoveredBrand.slug}`}
                         state={{
                           scrollToCategory: selectedBrandCategory.id,
-                          scrollToSubcategory: sub.id
+                          scrollToProduct: prod.id
                         }}
                         onClick={onClose}
                         className="group/sub flex items-center justify-between gap-2.5 rounded-lg border border-white/10 bg-ink-900/80 px-4 py-3 text-sm sm:text-[15px] text-steel-100 transition-colors hover:border-signal/55 hover:text-signal"
@@ -237,7 +243,7 @@ export function BrandMegaMenu({
                         <span className="flex min-w-0 items-center gap-2.5">
                           <span className="text-base text-signal">&bull;</span>
                           <span className="truncate font-display font-semibold uppercase tracking-wide">
-                            {sub.name}
+                            {prod.name}
                           </span>
                         </span>
                         <ArrowRightIcon className="h-4 w-4 shrink-0 text-steel-500 group-hover/sub:text-signal" aria-hidden />
@@ -252,7 +258,7 @@ export function BrandMegaMenu({
                       {hoveredBrand.name} Categories ({hoveredBrandCategories.length})
                     </p>
                     <span className="font-mono text-xs text-steel-400">
-                      Click any category to view subcategories
+                      Click any category to view products
                     </span>
                   </div>
                   <div className="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

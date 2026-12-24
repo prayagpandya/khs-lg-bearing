@@ -1213,6 +1213,12 @@ video {
 .min-h-screen{
   min-height: 100vh;
 }
+.min-h-\[150px\]{
+  min-height: 150px;
+}
+.min-h-\[380px\]{
+  min-height: 380px;
+}
 .w-0{
   width: 0px;
 }

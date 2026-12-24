@@ -621,93 +621,39 @@ export function Products() {
                           </div>
                         </button>
 
-                        {/* 2. Subcategories List (Shown if Category is expanded or currently scrolled into view) */}
+                        {/* 2. Products List (directly under Category — no subcategories) */}
                         {isCategoryExpanded && (
                           <div className="border-t border-white/10 py-2">
-                            {category.subcategories.map((subcategory) => {
-                              const isScrollSub =
-                                isScrollCat && scrolledSubcategoryId === subcategory.id;
-                              const isSubExpanded =
-                                expandedSubcategories[subcategory.id] ?? false;
-                              const isSubActive = isScrollSub;
+                            <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1 pl-2.5 pr-2">
+                              {category.subcategories
+                                .flatMap((sub) => sub.products)
+                                .map((prod) => {
+                                  const isProdActive = selectedProductId === prod.id;
 
-                              return (
-                                <div
-                                  key={subcategory.id}
-                                  className="ml-3.5 border-l border-white/10 pl-2.5"
-                                >
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleSubcategoryClick(category.id, subcategory.id)
-                                    }
-                                    aria-expanded={isSubExpanded}
-                                    data-active={isSubActive}
-                                    className={`product-tree-subcat-btn group flex w-full items-center justify-between py-2 pr-2 text-left transition-colors ${
-                                      isSubActive
-                                        ? 'text-signal font-semibold'
-                                        : 'text-steel-200 hover:text-white'
-                                    }`}
-                                  >
-                                    <div className="flex items-center gap-2 truncate min-w-0 font-display text-[13px] font-semibold uppercase tracking-wide">
-                                      <span
-                                        className={
-                                          isSubActive ? 'text-signal' : 'text-steel-500'
-                                        }
-                                      >
-                                        &bull;
-                                      </span>
-                                      <span className="truncate">{subcategory.name}</span>
-                                    </div>
-
-                                    <div className="flex items-center gap-1.5 shrink-0">
-                                      <span className="font-sans text-[11px] tabular-nums text-steel-400">
-                                        ({subcategory.products.length})
-                                      </span>
-                                      <span className="p-0.5 text-steel-400 group-hover:text-signal transition-colors">
-                                        {isSubExpanded ? (
-                                          <ChevronDownIcon className="h-3.5 w-3.5 text-signal" />
-                                        ) : (
-                                          <ChevronRightIcon className="h-3.5 w-3.5" />
-                                        )}
-                                      </span>
-                                    </div>
-                                  </button>
-
-                                  {/* 3. Products List */}
-                                  {isSubExpanded && (
-                                    <div className="ml-3.5 space-y-1.5 border-l border-white/10 py-1.5 pl-2.5">
-                                      {subcategory.products.map((prod) => {
-                                        const isProdActive = selectedProductId === prod.id;
-
-                                        return (
-                                          <button
-                                            key={prod.id}
-                                            type="button"
-                                            onClick={() => selectProduct(prod)}
-                                            className={`group flex w-full items-center justify-between py-1 text-left font-sans text-xs transition-colors ${
-                                              isProdActive
-                                                ? 'font-semibold text-signal'
-                                                : 'text-steel-300 hover:text-white'
-                                            }`}
-                                          >
-                                            <span className="truncate pr-2">- {prod.name}</span>
-                                            {prod.pdfUrl && (
-                                              <span
-                                                className="shrink-0 text-signal/80 group-hover:text-signal"
-                                                title="Brochure available"
-                                              >
-                                                <FileTextIcon className="h-3 w-3" />
-                                              </span>
-                                            )}
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-                                  )}
-                                </div>
-                              );
-                            })}
+                                  return (
+                                    <button
+                                      key={prod.id}
+                                      type="button"
+                                      onClick={() => selectProduct(prod)}
+                                      className={`group flex w-full items-center justify-between py-1 text-left font-sans text-xs transition-colors ${
+                                        isProdActive
+                                          ? 'font-semibold text-signal'
+                                          : 'text-steel-200 hover:text-white'
+                                      }`}
+                                    >
+                                      <span className="truncate pr-2">- {prod.name}</span>
+                                      {prod.pdfUrl && (
+                                        <span
+                                          className="shrink-0 text-signal/80 group-hover:text-signal"
+                                          title="Brochure available"
+                                        >
+                                          <FileTextIcon className="h-3 w-3" />
+                                        </span>
+                                      )}
+                                    </button>
+                                  );
+                                })}
+                            </div>
                           </div>
                         )}
                       </div>
@@ -739,27 +685,10 @@ export function Products() {
                         type="button"
                         onClick={() => selectCategory(currentCategory.id)}
                         className={`transition-colors hover:text-signal ${
-                          !currentSubcategory ? 'text-signal' : 'text-steel-200'
-                        }`}
-                      >
-                        {currentCategory.name}
-                      </button>
-                    </>
-                  )}
-
-                  {currentSubcategory && (
-                    <>
-                      <span className="text-steel-500">/</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          selectSubcategory(currentCategory!.id, currentSubcategory.id)
-                        }
-                        className={`transition-colors hover:text-signal ${
                           !currentProduct ? 'text-signal' : 'text-steel-200'
                         }`}
                       >
-                        {currentSubcategory.name}
+                        {currentCategory.name}
                       </button>
                     </>
                   )}
@@ -824,38 +753,16 @@ export function Products() {
                           </span>
                         </div>
 
-                        <div className="space-y-10">
-                          {category.subcategories
-                            .filter((sub) => sub.products.length > 0)
-                            .map((sub) => (
-                              <div key={sub.id} data-scroll-sub={sub.id} className="scroll-mt-28">
-                                <div className="mb-4 flex items-center justify-between gap-3">
-                                  <div className="flex items-center gap-2.5">
-                                    <span className="h-2 w-2 rounded-full bg-signal" aria-hidden />
-                                    <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-wider text-signal">
-                                      {sub.name}
-                                    </h3>
-                                  </div>
-                                  <span className="font-mono text-[11px] uppercase tracking-wider text-steel-400">
-                                    {sub.products.length}{' '}
-                                    {sub.products.length === 1 ? 'product' : 'products'}
-                                  </span>
-                                </div>
-
-                                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
-                                  {sub.products.map((product) => (
-                                    <ProductCard
-                                      key={product.id}
-                                      product={product}
-                                      isSelected={selectedProductId === product.id}
-                                      scrollSubcategoryId={product.subcategoryId}
-                                      onViewBrochure={setViewingProduct}
-                                      onDownloadBrochure={setDownloadingProduct}
-                                    />
-                                  ))}
-                                </div>
-                              </div>
-                            ))}
+                        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
+                          {categoryProducts.map((product) => (
+                            <ProductCard
+                              key={product.id}
+                              product={product}
+                              isSelected={selectedProductId === product.id}
+                              onViewBrochure={setViewingProduct}
+                              onDownloadBrochure={setDownloadingProduct}
+                            />
+                          ))}
                         </div>
                       </div>
                     );
@@ -957,18 +864,19 @@ export function Products() {
                     </button>
 
                     {isCatExpanded && (
-                      <div className="mt-2 space-y-2 border-l border-white/10 pl-3">
-                        {category.subcategories.map((sub) => (
-                          <div key={sub.id}>
+                      <div className="mt-2 space-y-1.5 border-l border-white/10 pl-3">
+                        {category.subcategories
+                          .flatMap((sub) => sub.products)
+                          .map((prod) => (
                             <button
+                              key={prod.id}
                               type="button"
-                              onClick={() => selectSubcategory(category.id, sub.id)}
-                              className="w-full py-1.5 text-left font-display text-xs font-semibold uppercase tracking-wide text-steel-200 hover:text-signal"
+                              onClick={() => selectProduct(prod)}
+                              className="w-full py-1.5 text-left font-sans text-xs font-medium text-steel-200 hover:text-signal"
                             >
-                              &bull; {sub.name} ({sub.products.length})
+                              - {prod.name}
                             </button>
-                          </div>
-                        ))}
+                          ))}
                       </div>
                     )}
                   </div>

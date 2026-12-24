@@ -4,19 +4,16 @@ import { Link } from 'react-router-dom';
 import { useCatalogData } from '../../hooks/useCatalogData';
 import { cn } from '../../utils/cn';
 
-interface MenuSubcategory {
+interface MenuProduct {
   id: string;
   name: string;
-  products: Array<{ id: string; name: string }>;
 }
 
 interface MenuFamily {
   id: string;
   title: string;
   description: string;
-  productCount: number;
-  previewTitles: string[];
-  subcategories: MenuSubcategory[];
+  products: MenuProduct[];
 }
 
 function CategoryCard({
@@ -40,7 +37,7 @@ function CategoryCard({
             {family.title}
           </strong>
           <small className="font-mono text-[9px] uppercase tracking-tech text-signal">
-            {family.subcategories.length} {family.subcategories.length === 1 ? 'subcategory' : 'subcategories'} · {family.productCount} {family.productCount === 1 ? 'product' : 'products'}
+            {family.products.length} {family.products.length === 1 ? 'product' : 'products'}
           </small>
         </span>
         <ChevronRightIcon
@@ -53,7 +50,7 @@ function CategoryCard({
 
   const previewText =
     family.description.trim() ||
-    family.previewTitles.slice(0, 3).join(' · ');
+    family.products.slice(0, 3).map((p) => p.name).join(' · ');
 
   return (
     <button
@@ -78,7 +75,7 @@ function CategoryCard({
         </div>
 
         <p className="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-signal">
-          {family.productCount} {family.productCount === 1 ? 'Product' : 'Products'}
+          {family.products.length} {family.products.length === 1 ? 'Product' : 'Products'}
         </p>
 
         <p className="mt-2 text-[11px] leading-relaxed text-steel-300 line-clamp-2">
@@ -89,7 +86,7 @@ function CategoryCard({
   );
 }
 
-function SubcategoryList({
+function ProductList({
   family,
   mobile,
   onBack,
@@ -131,43 +128,33 @@ function SubcategoryList({
           <span className="mt-1.5 block h-0.5 w-10 bg-signal" aria-hidden />
         </div>
         <span className="rounded border border-signal/35 bg-signal/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-signal">
-          {family.subcategories.length} {family.subcategories.length === 1 ? 'subcategory' : 'subcategories'}
+          {family.products.length} {family.products.length === 1 ? 'product' : 'products'}
         </span>
       </div>
 
       <div className={cn('mt-4 grid gap-2.5', mobile ? 'grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3')}>
-        {family.subcategories.map((sub) => (
+        {family.products.map((product) => (
           <Link
-            key={sub.id}
+            key={product.id}
             to="/products"
             state={{
               scrollToCategory: family.id,
-              scrollToSubcategory: sub.id
+              scrollToProduct: product.id
             }}
             onClick={onNavigate}
-            className="group relative flex min-w-0 flex-col justify-between gap-1.5 overflow-hidden rounded-lg border border-ink-800 bg-ink-900/95 px-4 py-3 text-left transition-all duration-150 hover:border-signal/55 hover:bg-ink-850"
+            className="group relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-900/95 px-4 py-3 text-[13px] font-medium text-steel-50 transition-all duration-150 hover:border-signal/55 hover:bg-ink-850 hover:text-signal"
           >
             <span
               className="absolute inset-y-0 left-0 w-0.5 bg-signal/30 transition-colors group-hover:bg-signal"
               aria-hidden
             />
-            <div className="flex items-center justify-between gap-2 pl-1">
-              <span className="min-w-0 truncate font-display text-sm font-bold uppercase tracking-[0.03em] text-steel-50 transition-colors group-hover:text-signal">
-                {sub.name}
-              </span>
-              <ArrowRightIcon
-                className="h-3.5 w-3.5 shrink-0 text-steel-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-signal"
-                aria-hidden
-              />
-            </div>
-            <p className="pl-1 font-mono text-[9px] uppercase tracking-[0.12em] text-signal">
-              {sub.products.length} {sub.products.length === 1 ? 'Product' : 'Products'}
-            </p>
-            {sub.products.length > 0 && (
-              <p className="pl-1 text-[11px] text-steel-300 truncate">
-                {sub.products.slice(0, 3).map((p) => p.name).join(' · ')}
-              </p>
-            )}
+            <span className="min-w-0 truncate pl-1 font-display uppercase tracking-wide">
+              {product.name}
+            </span>
+            <ArrowRightIcon
+              className="h-3.5 w-3.5 shrink-0 text-steel-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-signal"
+              aria-hidden
+            />
           </Link>
         ))}
       </div>
@@ -179,21 +166,14 @@ function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNaviga
   const { categoriesTree } = useCatalogData();
   const menuFamilies = useMemo<MenuFamily[]>(
     () =>
-      categoriesTree.map((cat) => {
-        const products = cat.subcategories.flatMap((sub) => sub.products);
-        return {
-          id: cat.id,
-          title: cat.name,
-          description: cat.description || '',
-          productCount: products.length,
-          previewTitles: products.slice(0, 3).map((p) => p.name),
-          subcategories: cat.subcategories.map((sub) => ({
-            id: sub.id,
-            name: sub.name,
-            products: sub.products.map((p) => ({ id: p.id, name: p.name }))
-          }))
-        };
-      }),
+      categoriesTree.map((cat) => ({
+        id: cat.id,
+        title: cat.name,
+        description: cat.description || '',
+        products: cat.subcategories.flatMap((sub) =>
+          sub.products.map((p) => ({ id: p.id, name: p.name }))
+        )
+      })),
     [categoriesTree]
   );
 
@@ -204,9 +184,9 @@ function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNaviga
   }, [mobile]);
 
   return (
-    <div className={cn(mobile ? 'space-y-2' : 'min-h-[210px]')}>
+    <div className={cn(mobile ? 'space-y-2' : 'min-h-[380px]')}>
       {selectedFamily ? (
-        <SubcategoryList
+        <ProductList
           family={selectedFamily}
           mobile={mobile}
           onBack={() => setSelectedFamily(null)}
