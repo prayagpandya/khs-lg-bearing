@@ -14,11 +14,13 @@ import {
 } from 'lucide-react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { brands, getBrand } from '../data/brands';
+import { BRAND_NAME_BY_SLUG } from '../data/brandTree';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { company, COMPANY_WHATSAPP_URL } from '../data/company';
 import type { TreeCategory, TreeProduct } from '../data/productTree';
+import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { NoProductFoundNotice } from '../components/ui/NoProductFoundNotice';
 import { ProductCard } from '../components/ui/ProductCard';
@@ -104,41 +106,18 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
 
   const isShowingAll = !query.trim();
 
-  const [dbBrandProducts, setDbBrandProducts] = useState<TreeProduct[]>([]);
-  const [dbBrandCategories, setDbBrandCategories] = useState<
-    Array<{
-      id: string;
-      name: string;
-      code: string;
-      description?: string;
-      subcategories: Array<{ id: string; name: string }>;
-    }>
-  >([]);
+  const { allProducts, allCategories, loadedFromDb } = useCatalogData();
+  const targetBrandName = BRAND_NAME_BY_SLUG[brand.slug] || brand.name;
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([
-      fetch(`/api/products?brand=${encodeURIComponent(brand.name)}`).then((r) =>
-        r.ok ? r.json() : null
-      ),
-      fetch(`/api/categories?brand=${encodeURIComponent(brand.name)}`).then((r) =>
-        r.ok ? r.json() : null
-      )
-    ])
-      .then(([prodData, catData]) => {
-        if (!active) return;
-        if (Array.isArray(prodData?.products)) {
-          setDbBrandProducts(prodData.products);
-        }
-        if (Array.isArray(catData?.categories)) {
-          setDbBrandCategories(catData.categories);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [brand.name]);
+  const dbBrandProducts = useMemo(
+    () => allProducts.filter((p) => p.brand === targetBrandName),
+    [allProducts, targetBrandName]
+  );
+
+  const dbBrandCategories = useMemo(
+    () => allCategories.filter((c) => c.brand === targetBrandName),
+    [allCategories, targetBrandName]
+  );
 
   const brandTree = useMemo<TreeCategory[]>(() => {
     const baseCategories: TreeCategory[] = dbBrandCategories.map((c) => ({
@@ -212,11 +191,16 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
       return;
     }
 
+    if (!loadedFromDb && brandTree.length === 0) {
+      return;
+    }
+
     setQuery('');
 
     if (paramProd) {
       const match = brandProducts.find((p) => p.id === paramProd);
       if (match) {
+        lockProgrammaticScroll(800);
         setExpandedCategories({ [match.categoryId]: true });
         setExpandedSubcategories({ [match.subcategoryId]: true });
         setSelectedProductId(match.id);
@@ -233,6 +217,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
       for (const cat of brandTree) {
         const sub = cat.subcategories.find((s) => s.id === paramSub);
         if (sub) {
+          lockProgrammaticScroll(800);
           setExpandedCategories({ [cat.id]: true });
           setExpandedSubcategories({ [sub.id]: true });
           setScrolledCategoryId(cat.id);
@@ -250,6 +235,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     } else if (paramCat) {
       const validCat = brandTree.find((c) => c.id === paramCat);
       if (validCat) {
+        lockProgrammaticScroll(800);
         setExpandedCategories({ [validCat.id]: true });
         setScrolledCategoryId(validCat.id);
         setScrolledSubcategoryId('');
@@ -266,7 +252,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
       navigate(`/our-brands/${brand.slug}`, { replace: true, state: null });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.key, location.search, brand.slug, brandTree]);
+  }, [location.key, location.search, brand.slug, brandTree, loadedFromDb]);
 
   // Real-time Scroll-Spy: Highlights & expands active category + subcategory in sidebar as user scrolls
   useEffect(() => {
