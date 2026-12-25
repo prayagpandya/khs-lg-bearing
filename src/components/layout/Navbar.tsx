@@ -13,7 +13,8 @@ import { MobileMenu } from './MobileMenu';
 import { ProductMegaMenu } from './ProductMegaMenu';
 import { BrandMegaMenu } from './BrandMegaMenu';
 import { NAV_ITEMS } from '../../data/navigation';
-import { ALL_TREE_PRODUCTS, TreeProduct } from '../../data/productTree';
+import { TreeProduct } from '../../data/productTree';
+import { useCatalogData } from '../../hooks/useCatalogData';
 import { BearingGlyph } from '../ui/BearingGlyph';
 import { NoProductFoundNotice } from '../ui/NoProductFoundNotice';
 
@@ -55,19 +56,20 @@ export function Navbar() {
     normalizedPath === '/' || normalizedPath === '/products';
   const isTransparentTop = isHeroVideoRoute && !scrolled;
 
-  // Search product matching logic
+  const { allProducts } = useCatalogData();
+
+  // Search product matching logic (backed by live MongoDB catalog)
   const matchingProducts = useMemo(() => {
     if (!searchQuery.trim()) {
       // Default to prominent motion solutions
-      return ALL_TREE_PRODUCTS.slice(0, 6);
+      return allProducts.slice(0, 6);
     }
     const q = searchQuery.trim().toLowerCase();
-    return ALL_TREE_PRODUCTS.filter((prod) => {
+    return allProducts.filter((prod) => {
       const target = [
         prod.name,
         prod.code,
         prod.categoryName,
-        prod.subcategoryName,
         prod.short,
         prod.description,
         prod.motion,
@@ -77,7 +79,7 @@ export function Navbar() {
         .toLowerCase();
       return target.includes(q);
     }).slice(0, 8);
-  }, [searchQuery]);
+  }, [searchQuery, allProducts]);
 
   useEffect(() => {
     setProductsOpen(false);

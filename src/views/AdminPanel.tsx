@@ -24,19 +24,96 @@ import {
   UsersIcon,
   XIcon
 } from 'lucide-react';
-import {
-  ALL_TREE_PRODUCTS,
-  PRODUCT_CATEGORIES_TREE,
-  type TreeProduct
-} from '../data/productTree';
-import {
-  ALL_BRAND_TREE_PRODUCTS,
-  BRAND_NAME_BY_SLUG,
-  BRAND_PRODUCT_TREES
-} from '../data/brandTree';
-import type { DbCategory } from '../hooks/useCatalogData';
+import type { TreeProduct } from '../data/productTree';
+import type { ArticleBlock, BlogPost } from '../data/blog';
+import { invalidateCatalogCache, type DbCategory } from '../hooks/useCatalogData';
 
 const TOKEN_STORAGE_KEY = 'khs_lg_admin_token';
+
+interface BlogSectionDraft {
+  heading: string;
+  blocks: ArticleBlock[];
+}
+
+function blocksToSections(content: ArticleBlock[]): BlogSectionDraft[] {
+  const sections: BlogSectionDraft[] = [];
+  let current: BlogSectionDraft = { heading: '', blocks: [] };
+
+  for (const block of content) {
+    if (block.type === 'heading' && block.level !== 3) {
+      if (current.heading || current.blocks.length > 0) {
+        sections.push(current);
+      }
+      current = { heading: block.text, blocks: [] };
+    } else {
+      current.blocks.push({ ...block });
+    }
+  }
+
+  if (current.heading || current.blocks.length > 0) {
+    sections.push(current);
+  }
+
+  return sections.length > 0
+    ? sections
+    : [{ heading: '', blocks: [{ type: 'paragraph', text: '' }] }];
+}
+
+function sectionsToBlocks(sections: BlogSectionDraft[]): ArticleBlock[] {
+  const result: ArticleBlock[] = [];
+  for (const sec of sections) {
+    const title = sec.heading.trim();
+    if (title) {
+      result.push({ type: 'heading', text: title, level: 2 });
+    }
+    for (const block of sec.blocks) {
+      if (block.type === 'list') {
+        const items = block.items.map((i) => i.trim()).filter(Boolean);
+        if (items.length > 0) {
+          result.push({ type: 'list', ordered: Boolean(block.ordered), items });
+        }
+      } else if (block.type === 'table') {
+        const headers = block.headers.map((h, idx) => h.trim() || `Column ${idx + 1}`);
+        const rows = block.rows
+          .map((row) => headers.map((_, idx) => (row[idx] ?? '').trim()))
+          .filter((row) => row.some((cell) => cell.length > 0));
+        if (headers.length > 0) {
+          result.push({
+            type: 'table',
+            headers,
+            rows: rows.length > 0 ? rows : [headers.map(() => '-')]
+          });
+        }
+      } else if (block.text.trim()) {
+        result.push({ ...block, text: block.text.trim() });
+      }
+    }
+  }
+  return result;
+}
+
+interface BlogPostRecord extends BlogPost {
+  _id?: string;
+  isPublished?: boolean;
+}
+
+interface BlogFormState extends Omit<BlogPostRecord, '_id' | 'content'> {
+  sections: BlogSectionDraft[];
+}
+
+const EMPTY_BLOG_FORM: BlogFormState = {
+  slug: '',
+  title: '',
+  category: 'Industrial Applications',
+  date: new Date().toISOString().slice(0, 10),
+  author: 'KHS-LG',
+  readTime: '5 min read',
+  excerpt: '',
+  tags: [],
+  image: '',
+  sections: [{ heading: '', blocks: [{ type: 'paragraph', text: '' }] }],
+  isPublished: true
+};
 
 interface DepartmentRecord {
   _id?: string;
@@ -211,18 +288,15 @@ interface ProductFormState {
   availability: string;
 }
 
-const DEFAULT_CAT = PRODUCT_CATEGORIES_TREE[0];
-const DEFAULT_SUB = DEFAULT_CAT.subcategories[0];
-
 const EMPTY_FORM: ProductFormState = {
   id: '',
   name: '',
   code: '',
   brand: 'KHS-LG',
-  categoryId: DEFAULT_CAT.id,
-  categoryName: DEFAULT_CAT.name,
-  subcategoryId: DEFAULT_SUB.id,
-  subcategoryName: DEFAULT_SUB.name,
+  categoryId: '',
+  categoryName: '',
+  subcategoryId: '',
+  subcategoryName: '',
   short: '',
   description: '',
   motion: '',
@@ -268,20 +342,28 @@ export function AdminPanel() {
   const [leads, setLeads] = useState<BrochureLeadRecord[]>([]);
   const [candidates, setCandidates] = useState<CandidateRecord[]>([]);
   const [jobOpenings, setJobOpenings] = useState<JobOpeningRecord[]>([]);
+  const [blogs, setBlogs] = useState<BlogPostRecord[]>([]);
   const [departments, setDepartments] = useState<DepartmentRecord[]>([]);
   const [deptModalOpen, setDeptModalOpen] = useState(false);
   const [newDeptName, setNewDeptName] = useState('');
   const [savingDept, setSavingDept] = useState(false);
   const jobFormRef = useRef<HTMLFormElement>(null);
+  const blogFormRef = useRef<HTMLFormElement>(null);
   const [activeTab, setActiveTab] = useState<
-    'products' | 'product-form' | 'categories' | 'leads' | 'candidates' | 'careers'
+    'products' | 'product-form' | 'categories' | 'leads' | 'candidates' | 'careers' | 'blogs'
   >('products');
   const [jobFormOpen, setJobFormOpen] = useState(false);
   const [editingJobId, setEditingJobId] = useState<string | null>(null);
   const [jobForm, setJobForm] = useState<Omit<JobOpeningRecord, '_id' | 'id'>>(EMPTY_JOB_FORM);
   const [savingJob, setSavingJob] = useState(false);
+  const [blogFormOpen, setBlogFormOpen] = useState(false);
+  const [editingBlogSlug, setEditingBlogSlug] = useState<string | null>(null);
+  const [blogForm, setBlogForm] = useState<BlogFormState>(EMPTY_BLOG_FORM);
+  const [newBlogTag, setNewBlogTag] = useState('');
+  const [savingBlog, setSavingBlog] = useState(false);
   const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null);
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
+  const [expandedBlogSlug, setExpandedBlogSlug] = useState<string | null>(null);
   const [leadSearch, setLeadSearch] = useState('');
   const [leadStatusFilter, setLeadStatusFilter] = useState<'all' | LeadStatus>('all');
   const [leadNotesDraft, setLeadNotesDraft] = useState<Record<string, string>>({});
@@ -327,9 +409,10 @@ export function AdminPanel() {
   const [savingCat, setSavingCat] = useState(false);
 
   const fetchProducts = useCallback(async () => {
+    invalidateCatalogCache();
     setLoading(true);
     try {
-      const [prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes] = await Promise.all([
+      const [prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
         fetch('/api/products'),
         fetch('/api/categories'),
         token
@@ -343,7 +426,8 @@ export function AdminPanel() {
             })
           : Promise.resolve(null),
         fetch('/api/jobs'),
-        fetch('/api/departments')
+        fetch('/api/departments'),
+        fetch('/api/blogs')
       ]);
       const prodData = await prodRes.json();
       const catData = await catRes.json();
@@ -381,6 +465,10 @@ export function AdminPanel() {
       if (deptsRes && deptsRes.ok) {
         const deptsData = await deptsRes.json();
         setDepartments(deptsData.departments || []);
+      }
+      if (blogsRes && blogsRes.ok) {
+        const blogsData = await blogsRes.json();
+        setBlogs(blogsData.blogs || []);
       }
     } catch (err) {
       setStatusMessage({
@@ -432,47 +520,19 @@ export function AdminPanel() {
     setSeeding(true);
     setStatusMessage(null);
     try {
-      const khsCategories = PRODUCT_CATEGORIES_TREE.map((cat) => ({
-        id: cat.id,
-        name: cat.name,
-        code: cat.code,
-        brand: 'KHS-LG',
-        description: (cat.description || '').slice(0, 110),
-        subcategories: cat.subcategories.map((sub) => ({ id: sub.id, name: sub.name }))
-      }));
-
-      const brandCategories = Object.entries(BRAND_PRODUCT_TREES).flatMap(([slug, tree]) => {
-        const brandName = BRAND_NAME_BY_SLUG[slug] || slug.toUpperCase();
-        return tree.map((cat) => ({
-          id: cat.id,
-          name: cat.name,
-          code: cat.code,
-          brand: brandName,
-          description: (cat.description || '').slice(0, 110),
-          subcategories: cat.subcategories.map((sub) => ({ id: sub.id, name: sub.name }))
-        }));
-      });
-
-      const categories = [...khsCategories, ...brandCategories];
-
-      const allDefaultProducts = [
-        ...ALL_TREE_PRODUCTS.map((p) => ({ ...p, brand: p.brand || 'KHS-LG' })),
-        ...ALL_BRAND_TREE_PRODUCTS
-      ];
-
       const res = await fetch('/api/admin/seed', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify({ products: allDefaultProducts, categories })
+        body: JSON.stringify({})
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to sync products');
+      if (!res.ok) throw new Error(data.error || 'Failed to sync snapshot');
       setStatusMessage({
         type: 'ok',
-        text: `Synced ${data.productsSynced} products & ${data.categoriesSynced} categories to MongoDB.`
+        text: `Synced ${data.productsSynced} products, ${data.categoriesSynced} categories, ${data.jobsSynced ?? 0} openings & ${data.departmentsSynced ?? 0} departments from latest snapshot.`
       });
       await fetchProducts();
     } catch (err) {
@@ -486,8 +546,13 @@ export function AdminPanel() {
   };
 
   const openAddModal = () => {
+    const firstCat = categories.find((c) => (c.brand || 'KHS-LG') === 'KHS-LG') || categories[0];
     setEditingId(null);
-    setForm(EMPTY_FORM);
+    setForm({
+      ...EMPTY_FORM,
+      categoryId: firstCat?.id || '',
+      categoryName: firstCat?.name || ''
+    });
     setNewSeriesInput('');
     setNewFeatureInput('');
     setNewApplicationInput('');
@@ -562,19 +627,9 @@ export function AdminPanel() {
   };
 
   const availableCategories = useMemo(() => {
-    const allCats =
-      categories.length > 0
-        ? categories
-        : PRODUCT_CATEGORIES_TREE.map((c) => ({
-            id: c.id,
-            name: c.name,
-            code: c.code,
-            brand: 'KHS-LG',
-            subcategories: c.subcategories.map((s) => ({ id: s.id, name: s.name }))
-          }));
     const targetBrand = form.brand || 'KHS-LG';
-    const brandMatches = allCats.filter((c) => (c.brand || 'KHS-LG') === targetBrand);
-    return brandMatches.length > 0 ? brandMatches : allCats;
+    const brandMatches = categories.filter((c) => (c.brand || 'KHS-LG') === targetBrand);
+    return brandMatches.length > 0 ? brandMatches : categories;
   }, [categories, form.brand]);
 
   const handleCategoryChange = (catId: string) => {
@@ -847,6 +902,235 @@ export function AdminPanel() {
     });
     setJobFormOpen(true);
     scrollToJobForm();
+  };
+
+  const scrollToBlogForm = () => {
+    window.setTimeout(() => {
+      blogFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const openCreateBlogForm = () => {
+    setEditingBlogSlug(null);
+    setBlogForm({
+      ...EMPTY_BLOG_FORM,
+      date: new Date().toISOString().slice(0, 10),
+      tags: [],
+      sections: [{ heading: '', blocks: [{ type: 'paragraph', text: '' }] }]
+    });
+    setNewBlogTag('');
+    setBlogFormOpen(true);
+    scrollToBlogForm();
+  };
+
+  const openEditBlogForm = (post: BlogPostRecord) => {
+    setEditingBlogSlug(post.slug);
+    setBlogForm({
+      slug: post.slug,
+      title: post.title,
+      category: post.category || 'Industrial Applications',
+      date: post.date || new Date().toISOString().slice(0, 10),
+      author: post.author || 'KHS-LG',
+      readTime: post.readTime || '5 min read',
+      excerpt: post.excerpt || '',
+      tags: [...(post.tags || [])],
+      image: post.image || '',
+      sections: blocksToSections(Array.isArray(post.content) ? post.content : []),
+      isPublished: post.isPublished !== false
+    });
+    setNewBlogTag('');
+    setBlogFormOpen(true);
+    scrollToBlogForm();
+  };
+
+  const handleBlogImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const isWebp =
+      file.type === 'image/webp' || file.name.toLowerCase().endsWith('.webp');
+    if (!isWebp) {
+      e.target.value = '';
+      setStatusMessage({
+        type: 'err',
+        text: 'Only .webp image files are allowed.'
+      });
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      e.target.value = '';
+      setStatusMessage({ type: 'err', text: 'Blog cover image must be under 4 MB.' });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setBlogForm((prev) => ({ ...prev, image: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const addBlogSection = () => {
+    setBlogForm((prev) => ({
+      ...prev,
+      sections: [
+        ...prev.sections,
+        { heading: '', blocks: [{ type: 'paragraph', text: '' }] }
+      ]
+    }));
+  };
+
+  const updateBlogSectionHeading = (secIdx: number, heading: string) => {
+    setBlogForm((prev) => ({
+      ...prev,
+      sections: prev.sections.map((sec, i) => (i === secIdx ? { ...sec, heading } : sec))
+    }));
+  };
+
+  const removeBlogSection = (secIdx: number) => {
+    setBlogForm((prev) => ({
+      ...prev,
+      sections: prev.sections.filter((_, i) => i !== secIdx)
+    }));
+  };
+
+  const addBlockToSection = (secIdx: number, type: ArticleBlock['type'], headingLevel: 2 | 3 = 3) => {
+    setBlogForm((prev) => {
+      let block: ArticleBlock;
+      if (type === 'heading') block = { type: 'heading', text: '', level: headingLevel };
+      else if (type === 'list') block = { type: 'list', ordered: false, items: [''] };
+      else if (type === 'quote') block = { type: 'quote', text: '' };
+      else if (type === 'table')
+        block = { type: 'table', headers: ['Column 1', 'Column 2'], rows: [['', '']] };
+      else block = { type: 'paragraph', text: '' };
+
+      return {
+        ...prev,
+        sections: prev.sections.map((sec, i) =>
+          i === secIdx ? { ...sec, blocks: [...sec.blocks, block] } : sec
+        )
+      };
+    });
+  };
+
+  const updateSectionBlock = (secIdx: number, blockIdx: number, nextBlock: ArticleBlock) => {
+    setBlogForm((prev) => ({
+      ...prev,
+      sections: prev.sections.map((sec, i) =>
+        i === secIdx
+          ? { ...sec, blocks: sec.blocks.map((b, j) => (j === blockIdx ? nextBlock : b)) }
+          : sec
+      )
+    }));
+  };
+
+  const removeSectionBlock = (secIdx: number, blockIdx: number) => {
+    setBlogForm((prev) => ({
+      ...prev,
+      sections: prev.sections.map((sec, i) =>
+        i === secIdx ? { ...sec, blocks: sec.blocks.filter((_, j) => j !== blockIdx) } : sec
+      )
+    }));
+  };
+
+  const handleSaveBlog = async (e: FormEvent) => {
+    e.preventDefault();
+    setSavingBlog(true);
+    setStatusMessage(null);
+    try {
+      const content = sectionsToBlocks(blogForm.sections);
+      const payload = {
+        slug: blogForm.slug.trim() || slugify(blogForm.title),
+        title: blogForm.title,
+        category: blogForm.category,
+        date: blogForm.date,
+        author: blogForm.author,
+        readTime: blogForm.readTime,
+        excerpt: blogForm.excerpt,
+        tags: blogForm.tags.map((t) => t.trim()).filter(Boolean),
+        image: blogForm.image,
+        isPublished: blogForm.isPublished,
+        content
+      };
+      const url = editingBlogSlug
+        ? `/api/blogs/${encodeURIComponent(editingBlogSlug)}`
+        : '/api/blogs';
+      const res = await fetch(url, {
+        method: editingBlogSlug ? 'PUT' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to save blog post');
+      setBlogFormOpen(false);
+      setEditingBlogSlug(null);
+      setStatusMessage({
+        type: 'ok',
+        text: editingBlogSlug
+          ? `Updated blog "${payload.title}".`
+          : `Published new blog "${payload.title}".`
+      });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Save blog failed'
+      });
+    } finally {
+      setSavingBlog(false);
+    }
+  };
+
+  const handleToggleBlogPublished = async (post: BlogPostRecord) => {
+    setStatusMessage(null);
+    try {
+      const nextPub = post.isPublished === false;
+      const res = await fetch(`/api/blogs/${encodeURIComponent(post.slug)}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ isPublished: nextPub })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to update blog status');
+      setBlogs((prev) =>
+        prev.map((item) => (item.slug === post.slug ? { ...item, isPublished: nextPub } : item))
+      );
+      setStatusMessage({
+        type: 'ok',
+        text: `"${post.title}" is now ${nextPub ? 'Published' : 'Draft'}.`
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to update blog status'
+      });
+    }
+  };
+
+  const handleDeleteBlog = async (post: BlogPostRecord) => {
+    if (!window.confirm(`Delete blog "${post.title}"?`)) return;
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`/api/blogs/${encodeURIComponent(post.slug)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete blog');
+      setStatusMessage({ type: 'ok', text: `Deleted blog "${post.title}".` });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Delete blog failed'
+      });
+    }
   };
 
   const openEditJobForm = (job: JobOpeningRecord) => {
@@ -1507,6 +1791,18 @@ export function AdminPanel() {
               <BriefcaseIcon className="h-3.5 w-3.5" />
               Careers ({jobOpenings.length})
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('blogs')}
+              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === 'blogs'
+                  ? 'border-signal bg-signal text-ink-950'
+                  : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
+              }`}
+            >
+              <FileTextIcon className="h-3.5 w-3.5" />
+              Blogs ({blogs.length})
+            </button>
           </nav>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -1570,7 +1866,7 @@ export function AdminPanel() {
               Total Categories
             </p>
             <p className="mt-2 font-display text-3xl font-bold text-white">
-              {new Set(products.map((p) => p.categoryId)).size || PRODUCT_CATEGORIES_TREE.length}
+              {new Set(products.map((p) => p.categoryId)).size || categories.length}
             </p>
           </div>
           <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-5">
@@ -3407,6 +3703,808 @@ export function AdminPanel() {
               </div>
             )}
           </div>
+        ) : activeTab === 'blogs' ? (
+          <div className="space-y-6">
+            <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="font-display text-xl font-bold uppercase text-white">
+                  Blog &amp; Engineering Insights Management
+                </h2>
+                <p className="mt-1 text-xs text-steel-400">
+                  Write, publish, edit, and manage engineering articles displayed on the Blog page.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={openCreateBlogForm}
+                className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright"
+              >
+                <PlusIcon className="h-4 w-4" />
+                Post New Blog
+              </button>
+            </div>
+
+            {/* Blogs Summary Cards */}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                  Total Articles
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-white">{blogs.length}</p>
+              </div>
+              <div className="rounded-2xl border border-emerald-400/25 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-300">
+                  Published
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-emerald-300">
+                  {blogs.filter((b) => b.isPublished !== false).length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-amber-400/25 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-amber-300">
+                  Drafts
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-amber-300">
+                  {blogs.filter((b) => b.isPublished === false).length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-signal/30 bg-[#0B0F18] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-signal">
+                  Categories
+                </p>
+                <p className="mt-1 font-display text-2xl font-bold text-signal">
+                  {new Set(blogs.map((b) => b.category)).size}
+                </p>
+              </div>
+            </div>
+
+            {/* Post / Edit Blog Form */}
+            {blogFormOpen && (
+              <form
+                ref={blogFormRef}
+                onSubmit={handleSaveBlog}
+                className="scroll-mt-24 space-y-5 rounded-2xl border border-signal/40 bg-[#0B0F18] p-6"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <h3 className="font-display text-lg font-bold uppercase text-white">
+                    {editingBlogSlug ? 'Edit Blog Post' : 'Post New Blog Article'}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setBlogFormOpen(false)}
+                    className="rounded-lg p-1.5 text-steel-400 hover:text-signal"
+                  >
+                    <XIcon className="h-5 w-5" />
+                  </button>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Article Title *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Selecting High-Speed Spindle Bearings for CNC"
+                      value={blogForm.title}
+                      onChange={(e) => {
+                        const title = e.target.value;
+                        setBlogForm((prev) => ({
+                          ...prev,
+                          title,
+                          slug: editingBlogSlug ? prev.slug : slugify(title)
+                        }));
+                      }}
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      URL Slug *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      disabled={Boolean(editingBlogSlug)}
+                      placeholder="auto-generated-slug"
+                      value={blogForm.slug}
+                      onChange={(e) =>
+                        setBlogForm((prev) => ({ ...prev, slug: slugify(e.target.value) }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 font-mono text-xs text-white focus:border-signal focus:outline-none disabled:opacity-60"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Category *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Industrial Applications, Buying Guides, Engineering"
+                      value={blogForm.category}
+                      onChange={(e) =>
+                        setBlogForm((prev) => ({ ...prev, category: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Author
+                    </label>
+                    <input
+                      type="text"
+                      value={blogForm.author}
+                      onChange={(e) =>
+                        setBlogForm((prev) => ({ ...prev, author: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-steel-200">
+                        Publish Date *
+                      </label>
+                      <input
+                        type="date"
+                        required
+                        value={blogForm.date}
+                        onChange={(e) =>
+                          setBlogForm((prev) => ({ ...prev, date: e.target.value }))
+                        }
+                        className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3 py-2.5 text-xs text-white focus:border-signal focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-medium text-steel-200">
+                        Read Time
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="5 min read"
+                        value={blogForm.readTime}
+                        onChange={(e) =>
+                          setBlogForm((prev) => ({ ...prev, readTime: e.target.value }))
+                        }
+                        className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3 py-2.5 text-xs text-white focus:border-signal focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Cover Image & Published Toggle */}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-steel-200">
+                      Cover Image (URL or .webp Upload)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="/blog/blog-1.webp or https://..."
+                        value={blogForm.image || ''}
+                        onChange={(e) =>
+                          setBlogForm((prev) => ({ ...prev, image: e.target.value }))
+                        }
+                        className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2 text-xs text-white focus:border-signal focus:outline-none"
+                      />
+                      <label className="cursor-pointer rounded-xl border border-signal/50 bg-signal/15 px-3.5 py-2 font-display text-xs font-bold uppercase text-signal hover:bg-signal hover:text-ink-950">
+                        Upload .webp
+                        <input
+                          type="file"
+                          accept=".webp,image/webp"
+                          onChange={handleBlogImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div className="flex items-end pb-2">
+                    <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-steel-200">
+                      <input
+                        type="checkbox"
+                        checked={blogForm.isPublished !== false}
+                        onChange={(e) =>
+                          setBlogForm((prev) => ({ ...prev, isPublished: e.target.checked }))
+                        }
+                        className="h-4 w-4 accent-[#F5C400]"
+                      />
+                      Published (Visible on Blog Page)
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-steel-200">
+                    Excerpt / Short Summary *
+                  </label>
+                  <textarea
+                    rows={2}
+                    required
+                    placeholder="Concise summary shown on the blog listing card..."
+                    value={blogForm.excerpt}
+                    onChange={(e) =>
+                      setBlogForm((prev) => ({ ...prev, excerpt: e.target.value }))
+                    }
+                    className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                  />
+                </div>
+
+                {/* Tags */}
+                <div>
+                  <label className="mb-1 block text-xs font-medium text-steel-200">Tags</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      placeholder="Add tag (e.g. bearing selection)..."
+                      value={newBlogTag}
+                      onChange={(e) => setNewBlogTag(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const tag = newBlogTag.trim();
+                          if (tag && !blogForm.tags.includes(tag)) {
+                            setBlogForm((prev) => ({ ...prev, tags: [...prev.tags, tag] }));
+                            setNewBlogTag('');
+                          }
+                        }
+                      }}
+                      className="flex-1 rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2 text-xs text-white focus:border-signal focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const tag = newBlogTag.trim();
+                        if (tag && !blogForm.tags.includes(tag)) {
+                          setBlogForm((prev) => ({ ...prev, tags: [...prev.tags, tag] }));
+                          setNewBlogTag('');
+                        }
+                      }}
+                      className="rounded-xl border border-signal/50 bg-signal/15 px-3.5 py-2 font-display text-xs font-bold uppercase text-signal hover:bg-signal hover:text-ink-950"
+                    >
+                      + Tag
+                    </button>
+                  </div>
+                  {blogForm.tags.length > 0 && (
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {blogForm.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#05070B] px-2.5 py-1 text-xs text-steel-200"
+                        >
+                          {tag}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setBlogForm((prev) => ({
+                                ...prev,
+                                tags: prev.tags.filter((t) => t !== tag)
+                              }))
+                            }
+                            className="text-steel-400 hover:text-red-400"
+                          >
+                            <XIcon className="h-3 w-3" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Section-Based Article Builder */}
+                <div className="rounded-xl border border-white/12 bg-[#05070B]/70 p-4 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                      <span className="font-display text-sm font-bold uppercase tracking-wider text-signal">
+                        Article Sections ({blogForm.sections.length})
+                      </span>
+                      <p className="mt-0.5 text-[11px] text-steel-400">
+                        Organize the article into clear sections. Named sections automatically appear in the Table of Contents.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={addBlogSection}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-signal/50 bg-signal/15 px-3 py-1.5 font-display text-xs font-bold uppercase text-signal hover:bg-signal hover:text-ink-950"
+                    >
+                      <PlusIcon className="h-3.5 w-3.5" />
+                      Add Section
+                    </button>
+                  </div>
+
+                  <div className="space-y-4">
+                    {blogForm.sections.map((section, secIdx) => (
+                      <div
+                        key={secIdx}
+                        className="rounded-xl border border-white/12 bg-[#0B0F18] p-4 space-y-3"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal">
+                            {secIdx === 0 && !section.heading
+                              ? 'Intro / Opening Section'
+                              : `Section #${secIdx + 1}`}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'heading', 2)}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + Heading
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'heading', 3)}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + Subheading
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'paragraph')}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + Text / Paragraph
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'list')}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + List
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'quote')}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + Quote
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => addBlockToSection(secIdx, 'table')}
+                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                            >
+                              + Table
+                            </button>
+                            {blogForm.sections.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => removeBlogSection(secIdx)}
+                                className="ml-1 rounded-lg border border-white/10 p-1 text-steel-400 hover:border-red-400/60 hover:text-red-400"
+                                title="Remove section"
+                              >
+                                <Trash2Icon className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        <input
+                          type="text"
+                          placeholder="Section heading (appears in Table of Contents)..."
+                          value={section.heading}
+                          onChange={(e) => updateBlogSectionHeading(secIdx, e.target.value)}
+                          className="w-full rounded-lg border border-white/15 bg-[#05070B] px-3 py-2 text-sm font-semibold text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
+                        />
+
+                        <div className="space-y-2.5 pl-2 border-l border-white/10">
+                          {section.blocks.map((block, bIdx) => (
+                            <div
+                              key={bIdx}
+                              className="rounded-lg border border-white/10 bg-[#05070B]/80 p-3 space-y-2"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-mono text-[10px] uppercase tracking-wider text-steel-300">
+                                  {block.type === 'heading'
+                                    ? block.level === 3
+                                      ? 'Subheading'
+                                      : 'Heading'
+                                    : block.type === 'paragraph'
+                                      ? 'Text / Paragraph'
+                                      : block.type === 'list'
+                                        ? 'List'
+                                        : block.type === 'quote'
+                                          ? 'Quote'
+                                          : 'Table'}
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  {block.type === 'list' && (
+                                    <label className="inline-flex items-center gap-1.5 text-[11px] text-steel-300">
+                                      <input
+                                        type="checkbox"
+                                        checked={Boolean(block.ordered)}
+                                        onChange={(e) =>
+                                          updateSectionBlock(secIdx, bIdx, {
+                                            ...block,
+                                            ordered: e.target.checked
+                                          })
+                                        }
+                                      />
+                                      Numbered
+                                    </label>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => removeSectionBlock(secIdx, bIdx)}
+                                    className="text-steel-400 hover:text-red-400"
+                                    title="Remove item"
+                                  >
+                                    <XIcon className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+
+                              {block.type === 'heading' && (
+                                <input
+                                  type="text"
+                                  placeholder={block.level === 3 ? 'Subheading text...' : 'Heading text...'}
+                                  value={block.text}
+                                  onChange={(e) =>
+                                    updateSectionBlock(secIdx, bIdx, {
+                                      ...block,
+                                      level: block.level ?? 2,
+                                      text: e.target.value
+                                    })
+                                  }
+                                  className="w-full rounded-lg border border-white/15 bg-[#0B0F18] px-3 py-1.5 text-xs font-semibold text-white focus:border-signal focus:outline-none"
+                                />
+                              )}
+                              {(block.type === 'paragraph' || block.type === 'quote') && (
+                                <textarea
+                                  rows={block.type === 'quote' ? 2 : 3}
+                                  placeholder={
+                                    block.type === 'quote'
+                                      ? 'Highlighted quote...'
+                                      : 'Paragraph text...'
+                                  }
+                                  value={block.text}
+                                  onChange={(e) =>
+                                    updateSectionBlock(secIdx, bIdx, {
+                                      ...block,
+                                      text: e.target.value
+                                    })
+                                  }
+                                  className="w-full rounded-lg border border-white/15 bg-[#0B0F18] px-3 py-2 text-xs text-white focus:border-signal focus:outline-none"
+                                />
+                              )}
+                              {block.type === 'list' && (
+                                <textarea
+                                  rows={3}
+                                  placeholder="One list item per line..."
+                                  value={block.items.join('\n')}
+                                  onChange={(e) =>
+                                    updateSectionBlock(secIdx, bIdx, {
+                                      ...block,
+                                      items: e.target.value.split('\n')
+                                    })
+                                  }
+                                  className="w-full rounded-lg border border-white/15 bg-[#0B0F18] px-3 py-2 text-xs text-white focus:border-signal focus:outline-none"
+                                />
+                              )}
+                              {block.type === 'table' && (
+                                <div className="space-y-2.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-[11px] text-steel-400">
+                                      {block.headers.length} {block.headers.length === 1 ? 'column' : 'columns'} &middot; {block.rows.length} {block.rows.length === 1 ? 'row' : 'rows'}
+                                    </span>
+                                    <div className="flex items-center gap-2">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          updateSectionBlock(secIdx, bIdx, {
+                                            ...block,
+                                            headers: [
+                                              ...block.headers,
+                                              `Column ${block.headers.length + 1}`
+                                            ],
+                                            rows: block.rows.map((r) => [...r, ''])
+                                          })
+                                        }
+                                        className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                                      >
+                                        + Add Column
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          updateSectionBlock(secIdx, bIdx, {
+                                            ...block,
+                                            rows: [
+                                              ...block.rows,
+                                              block.headers.map(() => '')
+                                            ]
+                                          })
+                                        }
+                                        className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
+                                      >
+                                        + Add Row
+                                      </button>
+                                    </div>
+                                  </div>
+
+                                  <div className="overflow-x-auto rounded-lg border border-white/12 bg-[#0B0F18]">
+                                    <table className="w-full min-w-[420px] border-collapse text-left">
+                                      <thead>
+                                        <tr className="border-b border-white/12 bg-white/[0.04]">
+                                          {block.headers.map((header, colIdx) => (
+                                            <th key={colIdx} className="p-2">
+                                              <div className="flex items-center gap-1">
+                                                <input
+                                                  type="text"
+                                                  placeholder={`Header ${colIdx + 1}`}
+                                                  value={header}
+                                                  onChange={(e) => {
+                                                    const nextHeaders = [...block.headers];
+                                                    nextHeaders[colIdx] = e.target.value;
+                                                    updateSectionBlock(secIdx, bIdx, {
+                                                      ...block,
+                                                      headers: nextHeaders
+                                                    });
+                                                  }}
+                                                  className="w-full rounded border border-white/15 bg-[#05070B] px-2 py-1 text-xs font-semibold text-signal focus:border-signal focus:outline-none"
+                                                />
+                                                {block.headers.length > 1 && (
+                                                  <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                      updateSectionBlock(secIdx, bIdx, {
+                                                        ...block,
+                                                        headers: block.headers.filter(
+                                                          (_, i) => i !== colIdx
+                                                        ),
+                                                        rows: block.rows.map((r) =>
+                                                          r.filter((_, i) => i !== colIdx)
+                                                        )
+                                                      })
+                                                    }
+                                                    className="shrink-0 rounded p-1 text-steel-400 hover:text-red-400"
+                                                    title="Remove column"
+                                                  >
+                                                    <XIcon className="h-3 w-3" />
+                                                  </button>
+                                                )}
+                                              </div>
+                                            </th>
+                                          ))}
+                                          <th className="w-8 p-2" />
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        {block.rows.map((row, rowIdx) => (
+                                          <tr
+                                            key={rowIdx}
+                                            className="border-b border-white/10 last:border-b-0"
+                                          >
+                                            {block.headers.map((_, colIdx) => (
+                                              <td key={colIdx} className="p-2">
+                                                <input
+                                                  type="text"
+                                                  placeholder="Cell value..."
+                                                  value={row[colIdx] ?? ''}
+                                                  onChange={(e) => {
+                                                    const nextRows = block.rows.map((r, rI) =>
+                                                      rI === rowIdx
+                                                        ? block.headers.map((_, cI) =>
+                                                            cI === colIdx
+                                                              ? e.target.value
+                                                              : r[cI] ?? ''
+                                                          )
+                                                        : r
+                                                    );
+                                                    updateSectionBlock(secIdx, bIdx, {
+                                                      ...block,
+                                                      rows: nextRows
+                                                    });
+                                                  }}
+                                                  className="w-full rounded border border-white/12 bg-[#05070B] px-2 py-1 text-xs text-white focus:border-signal focus:outline-none"
+                                                />
+                                              </td>
+                                            ))}
+                                            <td className="p-2 text-center">
+                                              {block.rows.length > 1 && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() =>
+                                                    updateSectionBlock(secIdx, bIdx, {
+                                                      ...block,
+                                                      rows: block.rows.filter(
+                                                        (_, rI) => rI !== rowIdx
+                                                      )
+                                                    })
+                                                  }
+                                                  className="rounded p-1 text-steel-400 hover:text-red-400"
+                                                  title="Remove row"
+                                                >
+                                                  <Trash2Icon className="h-3.5 w-3.5" />
+                                                </button>
+                                              )}
+                                            </td>
+                                          </tr>
+                                        ))}
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setBlogFormOpen(false)}
+                    className="rounded-xl border border-white/15 px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-300 hover:border-white/30"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingBlog}
+                    className="rounded-xl bg-signal px-6 py-2 font-display text-xs font-bold uppercase tracking-wider text-ink-950 hover:bg-signal-bright disabled:opacity-60"
+                  >
+                    {savingBlog
+                      ? 'Saving...'
+                      : editingBlogSlug
+                      ? 'Save Changes'
+                      : 'Publish Blog'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Blogs Table */}
+            {blogs.length === 0 ? (
+              <div className="rounded-2xl border border-white/12 bg-[#0B0F18] p-12 text-center text-sm text-steel-400">
+                No blog articles yet. Click &ldquo;Post New Blog&rdquo; to publish one.
+              </div>
+            ) : (
+              <div className="overflow-x-auto rounded-2xl border border-white/12 bg-[#0B0F18]">
+                <table className="w-full min-w-[860px] text-left text-sm">
+                  <thead className="border-b border-white/10 bg-[#05070B]/80 font-mono text-[11px] uppercase tracking-wider text-steel-400">
+                    <tr>
+                      <th className="w-10 px-4 py-3.5" aria-label="Expand" />
+                      <th className="px-4 py-3.5">Title</th>
+                      <th className="px-4 py-3.5">Category</th>
+                      <th className="px-4 py-3.5">Date</th>
+                      <th className="px-4 py-3.5">Status</th>
+                      <th className="px-4 py-3.5 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/8">
+                    {blogs.map((post) => {
+                      const isExpanded = expandedBlogSlug === post.slug;
+                      const published = post.isPublished !== false;
+                      return (
+                        <Fragment key={post.slug}>
+                          <tr
+                            onClick={() =>
+                              setExpandedBlogSlug((prev) =>
+                                prev === post.slug ? null : post.slug
+                              )
+                            }
+                            className={`cursor-pointer transition-colors ${
+                              isExpanded ? 'bg-white/[0.04]' : 'hover:bg-white/[0.025]'
+                            }`}
+                          >
+                            <td className="px-4 py-3.5 text-steel-400">
+                              {isExpanded ? (
+                                <ChevronDownIcon className="h-4 w-4 text-signal" />
+                              ) : (
+                                <ChevronRightIcon className="h-4 w-4" />
+                              )}
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <p className="font-display text-sm font-bold uppercase text-white line-clamp-1">
+                                {post.title}
+                              </p>
+                              <p className="font-mono text-[11px] text-steel-400">
+                                /blog/{post.slug}
+                              </p>
+                            </td>
+                            <td className="px-4 py-3.5 text-xs text-steel-200">{post.category}</td>
+                            <td className="px-4 py-3.5 font-mono text-xs text-steel-300">
+                              {post.date} · {post.readTime}
+                            </td>
+                            <td className="px-4 py-3.5">
+                              <span
+                                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                                  published
+                                    ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-300'
+                                    : 'border-amber-400/60 bg-amber-500/20 text-amber-300'
+                                }`}
+                              >
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full ${
+                                    published ? 'bg-emerald-400' : 'bg-amber-400'
+                                  }`}
+                                />
+                                {published ? 'Published' : 'Draft'}
+                              </span>
+                            </td>
+                            <td
+                              className="px-4 py-3.5 text-right"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <div className="inline-flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleBlogPublished(post)}
+                                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                                    published
+                                      ? 'border-amber-400/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+                                      : 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                                  }`}
+                                >
+                                  {published ? 'Unpublish' : 'Publish'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => openEditBlogForm(post)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-200 hover:border-signal hover:text-signal"
+                                >
+                                  <Edit3Icon className="h-3.5 w-3.5" />
+                                  Edit
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteBlog(post)}
+                                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-steel-300 hover:border-red-400/60 hover:text-red-400"
+                                >
+                                  <Trash2Icon className="h-3.5 w-3.5" />
+                                  Delete
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                          {isExpanded && (
+                            <tr className="bg-[#080B12]">
+                              <td colSpan={6} className="px-6 py-4 text-xs">
+                                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                                  {post.image && (
+                                    <img
+                                      src={post.image}
+                                      alt={post.title}
+                                      className="h-24 w-36 shrink-0 rounded-lg border border-white/10 object-cover"
+                                    />
+                                  )}
+                                  <div className="space-y-2">
+                                    <p className="text-steel-200 leading-relaxed">{post.excerpt}</p>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="font-mono text-[10px] text-steel-400">
+                                        {post.content?.length || 0} content blocks · Author:{' '}
+                                        {post.author}
+                                      </span>
+                                      {(post.tags || []).map((t) => (
+                                        <span
+                                          key={t}
+                                          className="rounded border border-white/12 bg-[#05070B] px-2 py-0.5 text-[11px] text-steel-300"
+                                        >
+                                          #{t}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+                        </Fragment>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         ) : (
           <>
         {/* Filter & Search Bar */}
@@ -3490,7 +4588,7 @@ export function AdminPanel() {
               No Products in MongoDB Yet
             </p>
             <p className="mt-2 text-sm text-steel-400">
-              Click <strong>Sync Default Products</strong> above to import all {ALL_TREE_PRODUCTS.length} KHS-LG products into MongoDB, or add a new product manually.
+              Click <strong>Sync Default Products</strong> above to import the latest saved catalog snapshot into MongoDB, or add a new product manually.
             </p>
           </div>
         ) : (

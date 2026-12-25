@@ -18,11 +18,7 @@ import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { WhatsAppIcon } from '../components/ui/SocialIcons';
 import { company, COMPANY_WHATSAPP_URL } from '../data/company';
-import {
-  getBrandProductTree,
-  getAllBrandProducts
-} from '../data/brandTree';
-import type { TreeProduct } from '../data/productTree';
+import type { TreeCategory, TreeProduct } from '../data/productTree';
 import { useSeo } from '../hooks/useSeo';
 import { NoProductFoundNotice } from '../components/ui/NoProductFoundNotice';
 import { ProductCard } from '../components/ui/ProductCard';
@@ -108,7 +104,6 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
 
   const isShowingAll = !query.trim();
 
-  const staticBrandTree = useMemo(() => getBrandProductTree(brand.slug), [brand.slug]);
   const [dbBrandProducts, setDbBrandProducts] = useState<TreeProduct[]>([]);
   const [dbBrandCategories, setDbBrandCategories] = useState<
     Array<{
@@ -145,75 +140,46 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
     };
   }, [brand.name]);
 
-  const brandTree = useMemo(() => {
-    if (dbBrandProducts.length === 0 && dbBrandCategories.length === 0) return staticBrandTree;
-    const dbById = new Map(dbBrandProducts.map((p) => [p.id, p]));
-    const mergedTree = staticBrandTree.map((cat) => ({
-      ...cat,
-      subcategories: cat.subcategories.map((sub) => ({
-        ...sub,
-        products: sub.products.map((p) => dbById.get(p.id) ?? p)
-      }))
-    }));
-
-    // Merge DB categories & subcategories for this brand
-    for (const dbCat of dbBrandCategories) {
-      let targetCat = mergedTree.find((c) => c.id === dbCat.id);
-      if (!targetCat) {
-        targetCat = {
-          id: dbCat.id,
-          name: dbCat.name,
-          code: dbCat.code,
-          description: dbCat.description || '',
-          subcategories: []
-        };
-        mergedTree.push(targetCat);
-      } else {
-        targetCat.name = dbCat.name;
-        targetCat.code = dbCat.code;
-        if (dbCat.description) targetCat.description = dbCat.description;
-      }
-      for (const dbSub of dbCat.subcategories || []) {
-        if (!targetCat.subcategories.some((s) => s.id === dbSub.id)) {
-          targetCat.subcategories.push({
-            id: dbSub.id,
-            name: dbSub.name,
-            description: '',
-            products: []
-          });
-        }
-      }
-    }
-    const existingIds = new Set(
-      mergedTree.flatMap((c) => c.subcategories.flatMap((s) => s.products.map((p) => p.id)))
-    );
-    for (const dbProd of dbBrandProducts) {
-      if (existingIds.has(dbProd.id)) continue;
-      let targetCat = mergedTree.find((c) => c.id === dbProd.categoryId);
-      if (!targetCat) {
-        targetCat = {
-          id: dbProd.categoryId,
-          name: dbProd.categoryName || dbProd.categoryId,
-          code: String(mergedTree.length + 1).padStart(2, '0'),
-          description: '',
-          subcategories: []
-        };
-        mergedTree.push(targetCat);
-      }
-      let targetSub = targetCat.subcategories.find((s) => s.id === dbProd.subcategoryId);
-      if (!targetSub) {
-        targetSub = {
-          id: dbProd.subcategoryId || `${dbProd.categoryId}-sub`,
-          name: dbProd.subcategoryName || targetCat.name,
+  const brandTree = useMemo<TreeCategory[]>(() => {
+    const baseCategories: TreeCategory[] = dbBrandCategories.map((c) => ({
+      id: c.id,
+      name: c.name,
+      code: c.code,
+      description: c.description || '',
+      subcategories: [
+        {
+          id: c.id,
+          name: c.name,
           description: '',
           products: []
+        }
+      ]
+    }));
+
+    for (const prod of dbBrandProducts) {
+      let targetCat = baseCategories.find((c) => c.id === prod.categoryId);
+      if (!targetCat) {
+        targetCat = {
+          id: prod.categoryId,
+          name: prod.categoryName || prod.categoryId,
+          code: String(baseCategories.length + 1).padStart(2, '0'),
+          description: '',
+          subcategories: [
+            {
+              id: prod.categoryId,
+              name: prod.categoryName || prod.categoryId,
+              description: '',
+              products: []
+            }
+          ]
         };
-        targetCat.subcategories.push(targetSub);
+        baseCategories.push(targetCat);
       }
-      targetSub.products.push(dbProd);
+      targetCat.subcategories[0].products.push(prod);
     }
-    return mergedTree;
-  }, [staticBrandTree, dbBrandProducts]);
+
+    return baseCategories;
+  }, [dbBrandProducts, dbBrandCategories]);
 
   const brandProducts = useMemo(
     () => brandTree.flatMap((c) => c.subcategories.flatMap((s) => s.products)),

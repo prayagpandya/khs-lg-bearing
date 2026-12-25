@@ -1,0 +1,4778 @@
+{
+  "updatedAt": "2026-12-25T10:40:40.111Z",
+  "categories": [
+    {
+      "id": "ball-bearings",
+      "name": "Ball Bearings",
+      "code": "01",
+      "subcategories": [
+        {
+          "id": "ball-bearings-sub",
+          "name": "Ball Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Deep groove, miniature, angular contact, self-aligning, and thrust ball bearings for smooth, low-friction indu"
+    },
+    {
+      "id": "hiwin-linear-guideways",
+      "brand": "HIWIN",
+      "code": "01",
+      "description": "Precision linear motion guideways featuring four-row circular-arc groove geometry for heavy industrial loads.",
+      "name": "Linear Guideways & Blocks",
+      "subcategories": [
+        {
+          "id": "hiwin-hg-series-sub",
+          "name": "HG Heavy Load Guideway Series"
+        },
+        {
+          "id": "hiwin-eg-mg-series-sub",
+          "name": "EG Low Profile & MG Miniature Guides"
+        }
+      ]
+    },
+    {
+      "id": "tpi-deep-groove-ball-bearings",
+      "brand": "TPI",
+      "code": "01",
+      "description": "High-speed, low-vibration precision deep groove ball bearings engineered in Taiwan.",
+      "name": "Deep Groove Ball Bearings",
+      "subcategories": [
+        {
+          "id": "tpi-single-row-deep-groove",
+          "name": "Single Row Deep Groove Series"
+        }
+      ]
+    },
+    {
+      "id": "stieber-overrunning-clutches",
+      "brand": "STIEBER",
+      "code": "01",
+      "description": "Precision German engineered freewheels for one-way drive engagement, overrunning disengagement and backstoppin",
+      "name": "Overrunning Clutches",
+      "subcategories": [
+        {
+          "id": "stieber-overrunning-sub",
+          "name": "Standard & Keyway Freewheels"
+        }
+      ]
+    },
+    {
+      "id": "won-linear-ball-bushings",
+      "brand": "WON ST",
+      "code": "01",
+      "description": "Self-aligning super ball bushes, standard linear bushings and housed bearing blocks.",
+      "name": "Linear Ball Bushings & Units",
+      "subcategories": [
+        {
+          "id": "won-ball-bushings-sub",
+          "name": "Recirculating Bushing Units"
+        }
+      ]
+    },
+    {
+      "id": "iko-needle-roller-bearings",
+      "brand": "IKO",
+      "code": "01",
+      "description": "Compact rolling bearing solutions for applications with limited radial envelope and high dynamic loads.",
+      "name": "Needle Roller Bearings",
+      "subcategories": [
+        {
+          "id": "iko-machined-needle-bearings",
+          "name": "Machined Needle Bearings & Cages"
+        },
+        {
+          "id": "iko-drawn-cup-thrust",
+          "name": "Drawn Cup & Thrust Bearings"
+        }
+      ]
+    },
+    {
+      "id": "roller-bearings",
+      "name": "Roller Bearings",
+      "code": "02",
+      "subcategories": [
+        {
+          "id": "roller-bearings-sub",
+          "name": "Roller Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Taper, spherical, cylindrical, and roller thrust bearings engineered for heavy radial, shock, and axial forces"
+    },
+    {
+      "id": "hiwin-ballscrews",
+      "brand": "HIWIN",
+      "code": "02",
+      "description": "Precision ground and high-efficiency rolled ballscrew assemblies for accurate positioning and power transfer.",
+      "name": "Precision Ballscrews",
+      "subcategories": [
+        {
+          "id": "hiwin-ballscrew-sub",
+          "name": "Ground & Rolled Ballscrew Assemblies"
+        }
+      ]
+    },
+    {
+      "id": "tpi-miniature-specialty-bearings",
+      "brand": "TPI",
+      "code": "02",
+      "description": "Miniature precision bearings and EMQ low-vibration assemblies for electric motors and precision tools.",
+      "name": "Miniature & Electric Motor Bearings",
+      "subcategories": [
+        {
+          "id": "tpi-miniature-series",
+          "name": "Miniature Precision Bearings"
+        }
+      ]
+    },
+    {
+      "id": "stieber-integrated-clutches",
+      "brand": "STIEBER",
+      "code": "02",
+      "description": "Ball bearing supported freewheels with dimensions matching the standard 6200 deep groove ball bearing series.",
+      "name": "Integrated & Compact Clutches",
+      "subcategories": [
+        {
+          "id": "stieber-csk-sub",
+          "name": "CSK Ball Bearing Freewheels"
+        }
+      ]
+    },
+    {
+      "id": "won-shafts-slide-units",
+      "brand": "WON ST",
+      "code": "02",
+      "description": "WON compact and linear ball splines that carry torque while moving along the shaft.",
+      "name": "Ball Splines",
+      "subcategories": [
+        {
+          "id": "won-shafts-splines-sub",
+          "name": "Precision Shafts & Slide Units"
+        }
+      ]
+    },
+    {
+      "id": "iko-cam-roller-followers",
+      "brand": "IKO",
+      "code": "02",
+      "description": "Track-running components with thick-walled outer rings designed for cam mechanisms, conveyors and guide system",
+      "name": "Cam & Roller Followers",
+      "subcategories": [
+        {
+          "id": "iko-stud-type-followers",
+          "name": "Cam Followers (Stud Type)"
+        },
+        {
+          "id": "iko-yoke-type-followers",
+          "name": "Roller Followers (Yoke Type)"
+        }
+      ]
+    },
+    {
+      "id": "iko-spherical-plain-bearings",
+      "brand": "IKO",
+      "code": "03",
+      "description": "Self-aligning sliding contact bearings accommodating multi-directional tilting, oscillation and heavy shock lo",
+      "name": "Spherical Plain Bearings",
+      "subcategories": [
+        {
+          "id": "iko-spherical-bushings-sub",
+          "name": "Spherical Bushings & Articulation"
+        }
+      ]
+    },
+    {
+      "id": "won-linear-motion-guides",
+      "brand": "WON ST",
+      "code": "03",
+      "description": "WON WRG crossed roller guides for high-rigidity, high-precision short-stroke motion.",
+      "name": "Crossed Roller Guides",
+      "subcategories": [
+        {
+          "id": "won-lm-guides-sub",
+          "name": "Profile Rail Guideways"
+        }
+      ]
+    },
+    {
+      "id": "stieber-industrial-backstops",
+      "brand": "STIEBER",
+      "code": "03",
+      "description": "High-torque sprag cage elements and heavy duty backstops preventing reverse rotation in critical industrial eq",
+      "name": "Industrial Freewheels & Backstops",
+      "subcategories": [
+        {
+          "id": "stieber-backstops-sub",
+          "name": "Heavy Duty Backstops & Sprag Elements"
+        }
+      ]
+    },
+    {
+      "id": "needle-bearings",
+      "name": "Needle Bearings",
+      "code": "03",
+      "subcategories": [
+        {
+          "id": "needle-bearings-sub",
+          "name": "Needle Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Ultra-compact high-capacity needle rollers, machined rings, thrust cages and flat needle roller assemblies."
+    },
+    {
+      "id": "iko-linear-motion-bearings",
+      "brand": "IKO",
+      "code": "04",
+      "description": "Precision linear ball bushings, supported shaft assemblies and flat roller guidance systems.",
+      "name": "Linear Motion Bearings",
+      "subcategories": [
+        {
+          "id": "iko-linear-bushings-sub",
+          "name": "Linear Ball Bushings & Rails"
+        }
+      ]
+    },
+    {
+      "id": "track-rollers-cam-followers",
+      "name": "Track Rollers & Cam Followers",
+      "code": "04",
+      "subcategories": [
+        {
+          "id": "track-rollers-cam-followers-sub",
+          "name": "Track Rollers & Cam Followers"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Stud type cam followers and yoke type track rollers engineered for heavy track, cam lobe, and conveyor guide m"
+    },
+    {
+      "id": "iko-rod-end-bearings",
+      "brand": "IKO",
+      "code": "05",
+      "description": "Compact articulating linkage joints and L-ball couplings engineered for mechanical linkages and steering syste",
+      "name": "Rod End Bearings",
+      "subcategories": [
+        {
+          "id": "iko-rod-ends-sub",
+          "name": "Articulating Linkage Rod Ends"
+        }
+      ]
+    },
+    {
+      "id": "pillow-blocks-housings",
+      "name": "Pillow Blocks & Housings",
+      "code": "05",
+      "subcategories": [
+        {
+          "id": "pillow-blocks-housings-sub",
+          "name": "Pillow Blocks & Housings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Cast iron, heavy-duty XLF, and thermoplastic mounted bearing units, insert bearings, and split/flanged housing"
+    },
+    {
+      "id": "iko-cylindrical-roller-bearings",
+      "brand": "IKO",
+      "code": "06",
+      "description": "High capacity line-contact cylindrical rollers engineered for heavy radial loads and high rotational speeds.",
+      "name": "Cylindrical Roller Bearings",
+      "subcategories": [
+        {
+          "id": "iko-cylindrical-sub",
+          "name": "Radial & Thrust Cylindrical Bearings"
+        }
+      ]
+    },
+    {
+      "id": "linear-bushings-guides",
+      "name": "Linear Bushings & Guides",
+      "code": "06",
+      "subcategories": [
+        {
+          "id": "linear-bushings-guides-sub",
+          "name": "Linear Bushings & Guides"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Linear motion bearings, super ball bushings, housing units, oilless/plastic bushings, dual guides, and ball sc"
+    },
+    {
+      "id": "linear-shafts-supports",
+      "name": "Linear Shafts & Supports",
+      "code": "07",
+      "subcategories": [
+        {
+          "id": "linear-shafts-supports-sub",
+          "name": "Linear Shafts & Supports"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Hard-chrome solid & hollow shafts, soft chrome shafts, supported aluminium shaft rails, shaft support units, a"
+    },
+    {
+      "id": "rod-ends-spherical-bearings",
+      "name": "Rod Ends & Spherical Bearings",
+      "code": "08",
+      "subcategories": [
+        {
+          "id": "rod-ends-spherical-bearings-sub",
+          "name": "Rod Ends & Spherical Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Articulating rod ends and radial spherical plain bearings for oscillating linkages, steering, and hydraulic pi"
+    },
+    {
+      "id": "dry-bronze-bushes",
+      "name": "Dry & Bronze Bushes",
+      "code": "09",
+      "subcategories": [
+        {
+          "id": "dry-bronze-bushes-sub",
+          "name": "Dry & Bronze Bushes"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Maintenance-free self-lubricating dry bushes and precision machined plain & flanged bronze bushes."
+    },
+    {
+      "id": "one-way-clutches",
+      "name": "One Way Clutches",
+      "code": "10",
+      "subcategories": [
+        {
+          "id": "one-way-clutches-sub",
+          "name": "One Way Clutches"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Industrial one-way overrunning clutch bearings and drawn cup needle roller clutches for indexing and backstopp"
+    },
+    {
+      "id": "v-belts-timing-belts",
+      "name": "V-Belts & Timing Belts",
+      "code": "11",
+      "subcategories": [
+        {
+          "id": "v-belts-timing-belts-sub",
+          "name": "V-Belts & Timing Belts"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "High-efficiency industrial V-belts, cogged wedge belts, poly-ribbed belts, and precision synchronous PU & rubb"
+    }
+  ],
+  "products": [
+    {
+      "id": "precision-angular-contact-bearings",
+      "applications": [
+        "CNC machine tool spindles",
+        "Centrifugal pumps",
+        "High-speed gear drives"
+      ],
+      "categoryId": "ball-bearings",
+      "categoryName": "Ball Bearings",
+      "code": "ACBB",
+      "description": "Angular contact ball bearings carry combined radial and heavy unidirectional axial loads with contact angles optimized for high-speed machine tool spindles and ball screw support drives.",
+      "features": [
+        "15°, 25°, and 40° contact angles",
+        "Universal matching in DB, DF, DT arrangements",
+        "Phenolic resin or machined brass cages"
+      ],
+      "image": "/assets/products/precision-angular-contact-bearing.webp",
+      "isActive": true,
+      "motion": "High-Speed Combined",
+      "name": "Angular Contact Ball Bearings",
+      "pdfFileName": "Angular Contact Ball Bearing_V7.pdf",
+      "pdfTitle": "KHS-LG Angular Contact Ball Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1S9LSF3mcw-hVhakGM-nm2PF6twv6evJ7/view?usp=sharing",
+      "series": [
+        "70, 72, 73, 78 series (single row)",
+        "32, 33, 52, 53, DAC (double row)",
+        "TAC (ball screw support bearings)"
+      ],
+      "short": "High-speed precision support for combined loads.",
+      "subcategoryId": "ball-bearings-sub",
+      "subcategoryName": "Ball Bearings",
+      "variants": [
+        {
+          "partNumber": "7204 B",
+          "series": "7200 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 47,
+          "width": 14,
+          "dynamicLoadRating": 13.8,
+          "staticLoadRating": 8.3,
+          "_id": "6b2b7ce3324f26e15e0e7852"
+        },
+        {
+          "partNumber": "7205 B",
+          "series": "7200 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 16.5,
+          "staticLoadRating": 10.8,
+          "_id": "6b2b7ce3324f26e15e0e7853"
+        },
+        {
+          "partNumber": "7206 B",
+          "series": "7200 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 16,
+          "dynamicLoadRating": 22,
+          "staticLoadRating": 15,
+          "_id": "6b2b7ce3324f26e15e0e7854"
+        },
+        {
+          "partNumber": "7305 B",
+          "series": "7300 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 62,
+          "width": 17,
+          "dynamicLoadRating": 26,
+          "staticLoadRating": 16.6,
+          "_id": "6b2b7ce3324f26e15e0e7855"
+        },
+        {
+          "partNumber": "7306 B",
+          "series": "7300 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 72,
+          "width": 19,
+          "dynamicLoadRating": 35,
+          "staticLoadRating": 22.8,
+          "_id": "6b2b7ce3324f26e15e0e7856"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "deep-groove-ball-bearings",
+      "applications": [
+        "Electric motors",
+        "Automobile alternators & gearboxes",
+        "Pumps & compressors"
+      ],
+      "categoryId": "ball-bearings",
+      "categoryName": "Ball Bearings",
+      "code": "DGBB",
+      "description": "Deep groove ball bearings are the most widely used bearing type, running quietly at speed while handling radial and moderate axial loads. Supplied in open and sealed executions.",
+      "features": [
+        "Radial and moderate axial load capacity",
+        "Low friction torque and quiet running",
+        "Available with ZZ/2RS rubber seals"
+      ],
+      "image": "/assets/products/deep-groove-ball-bearing.webp",
+      "isActive": true,
+      "motion": "High Speed Rotation",
+      "name": "Deep Groove Ball Bearings",
+      "pdfFileName": "10. Deep Groove Ball Bearing_V7_1.pdf",
+      "pdfTitle": "KHS-LG Deep Groove Ball Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1hoytD11IgAScSTfV8NqDpn2gr14SJDXG/view?usp=sharing",
+      "series": [
+        "62 series",
+        "60 series",
+        "63 series",
+        "68 series (thin section)",
+        "69 series (thin section)",
+        "619 series",
+        "160 series",
+        "618 series",
+        "64 series",
+        "622 series (wide)",
+        "42 (double row)",
+        "67 / 618 / 619 thin section & 63800",
+        "69100",
+        "623 series (wide)",
+        "60/.. & 62/.. (special bore)",
+        "Special sizes",
+        "43 (double row)",
+        "630 series (wide)",
+        "161 series",
+        "RLS (inch)",
+        "620 series (wide)"
+      ],
+      "short": "The most widely used bearing type in motion systems.",
+      "subcategoryId": "ball-bearings-sub",
+      "subcategoryName": "Ball Bearings",
+      "variants": [
+        {
+          "partNumber": "6000-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 10,
+          "outerDiameter": 26,
+          "width": 8,
+          "dynamicLoadRating": 4.58,
+          "staticLoadRating": 1.97,
+          "_id": "6b2b7ce3324f26e15e0e783a"
+        },
+        {
+          "partNumber": "6001-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 12,
+          "outerDiameter": 28,
+          "width": 8,
+          "dynamicLoadRating": 5.1,
+          "staticLoadRating": 2.37,
+          "_id": "6b2b7ce3324f26e15e0e783b"
+        },
+        {
+          "partNumber": "6002-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 15,
+          "outerDiameter": 32,
+          "width": 9,
+          "dynamicLoadRating": 5.6,
+          "staticLoadRating": 2.84,
+          "_id": "6b2b7ce3324f26e15e0e783c"
+        },
+        {
+          "partNumber": "6003-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 17,
+          "outerDiameter": 35,
+          "width": 10,
+          "dynamicLoadRating": 6,
+          "staticLoadRating": 3.25,
+          "_id": "6b2b7ce3324f26e15e0e783d"
+        },
+        {
+          "partNumber": "6004-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 42,
+          "width": 12,
+          "dynamicLoadRating": 9.38,
+          "staticLoadRating": 5,
+          "_id": "6b2b7ce3324f26e15e0e783e"
+        },
+        {
+          "partNumber": "6005-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 47,
+          "width": 12,
+          "dynamicLoadRating": 10.1,
+          "staticLoadRating": 5.85,
+          "_id": "6b2b7ce3324f26e15e0e783f"
+        },
+        {
+          "partNumber": "6006-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 55,
+          "width": 13,
+          "dynamicLoadRating": 13.2,
+          "staticLoadRating": 8.3,
+          "_id": "6b2b7ce3324f26e15e0e7840"
+        },
+        {
+          "partNumber": "6008-2RS",
+          "series": "6000 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 68,
+          "width": 15,
+          "dynamicLoadRating": 16.8,
+          "staticLoadRating": 11.5,
+          "_id": "6b2b7ce3324f26e15e0e7841"
+        },
+        {
+          "partNumber": "6200-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 10,
+          "outerDiameter": 30,
+          "width": 9,
+          "dynamicLoadRating": 5.1,
+          "staticLoadRating": 2.39,
+          "_id": "6b2b7ce3324f26e15e0e7842"
+        },
+        {
+          "partNumber": "6201-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 12,
+          "outerDiameter": 32,
+          "width": 10,
+          "dynamicLoadRating": 6.8,
+          "staticLoadRating": 3.05,
+          "_id": "6b2b7ce3324f26e15e0e7843"
+        },
+        {
+          "partNumber": "6202-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 15,
+          "outerDiameter": 35,
+          "width": 11,
+          "dynamicLoadRating": 7.8,
+          "staticLoadRating": 3.75,
+          "_id": "6b2b7ce3324f26e15e0e7844"
+        },
+        {
+          "partNumber": "6203-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 17,
+          "outerDiameter": 40,
+          "width": 12,
+          "dynamicLoadRating": 9.58,
+          "staticLoadRating": 4.78,
+          "_id": "6b2b7ce3324f26e15e0e7845"
+        },
+        {
+          "partNumber": "6204-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 47,
+          "width": 14,
+          "dynamicLoadRating": 12.8,
+          "staticLoadRating": 6.65,
+          "_id": "6b2b7ce3324f26e15e0e7846"
+        },
+        {
+          "partNumber": "6205-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 14,
+          "staticLoadRating": 7.88,
+          "_id": "6b2b7ce3324f26e15e0e7847"
+        },
+        {
+          "partNumber": "6206-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 16,
+          "dynamicLoadRating": 19.5,
+          "staticLoadRating": 11.3,
+          "_id": "6b2b7ce3324f26e15e0e7848"
+        },
+        {
+          "partNumber": "6207-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 35,
+          "outerDiameter": 72,
+          "width": 17,
+          "dynamicLoadRating": 25.7,
+          "staticLoadRating": 15.3,
+          "_id": "6b2b7ce3324f26e15e0e7849"
+        },
+        {
+          "partNumber": "6208-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 80,
+          "width": 18,
+          "dynamicLoadRating": 29.1,
+          "staticLoadRating": 17.8,
+          "_id": "6b2b7ce3324f26e15e0e784a"
+        },
+        {
+          "partNumber": "6210-2RS",
+          "series": "6200 Series",
+          "innerDiameter": 50,
+          "outerDiameter": 90,
+          "width": 20,
+          "dynamicLoadRating": 35.1,
+          "staticLoadRating": 23.2,
+          "_id": "6b2b7ce3324f26e15e0e784b"
+        },
+        {
+          "partNumber": "6302-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 15,
+          "outerDiameter": 42,
+          "width": 13,
+          "dynamicLoadRating": 11.4,
+          "staticLoadRating": 5.4,
+          "_id": "6b2b7ce3324f26e15e0e784c"
+        },
+        {
+          "partNumber": "6303-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 17,
+          "outerDiameter": 47,
+          "width": 14,
+          "dynamicLoadRating": 13.5,
+          "staticLoadRating": 6.55,
+          "_id": "6b2b7ce3324f26e15e0e784d"
+        },
+        {
+          "partNumber": "6304-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 15.9,
+          "staticLoadRating": 7.8,
+          "_id": "6b2b7ce3324f26e15e0e784e"
+        },
+        {
+          "partNumber": "6305-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 62,
+          "width": 17,
+          "dynamicLoadRating": 22.5,
+          "staticLoadRating": 11.6,
+          "_id": "6b2b7ce3324f26e15e0e784f"
+        },
+        {
+          "partNumber": "6306-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 72,
+          "width": 19,
+          "dynamicLoadRating": 28.1,
+          "staticLoadRating": 16,
+          "_id": "6b2b7ce3324f26e15e0e7850"
+        },
+        {
+          "partNumber": "6308-2RS",
+          "series": "6300 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 90,
+          "width": 23,
+          "dynamicLoadRating": 40.7,
+          "staticLoadRating": 24,
+          "_id": "6b2b7ce3324f26e15e0e7851"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "miniature-ball-bearings",
+      "applications": [
+        "Instrumentation & encoders",
+        "Miniature electric motors",
+        "Robotics & automation"
+      ],
+      "categoryId": "ball-bearings",
+      "categoryName": "Ball Bearings",
+      "code": "MBB",
+      "description": "Miniature ball bearings deliver precise motion inside compact assemblies where space is limited, supporting instrumentation, miniature motors, optical drives and dental tools.",
+      "features": [
+        "Compact envelope with bore down to 1mm",
+        "High rotational precision (ABEC 5/7)",
+        "Stainless steel and chrome steel options"
+      ],
+      "image": "/assets/products/miniature-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Micro Precision",
+      "name": "Miniature Ball Bearings",
+      "pdfFileName": "10. Deep Groove Ball Bearing_V7_1.pdf",
+      "pdfTitle": "KHS-LG Miniature & Deep Groove Ball Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1hoytD11IgAScSTfV8NqDpn2gr14SJDXG/view?usp=sharing",
+      "series": [
+        "60 (miniature)",
+        "62 (miniature)",
+        "63 (miniature)",
+        "68 (miniature)",
+        "R",
+        "61 (miniature)",
+        "69 (miniature)",
+        "MR",
+        "F68",
+        "F69",
+        "67 (miniature)",
+        "F60",
+        "F67",
+        "12x / EL inch miniature",
+        "F62",
+        "FL flanged",
+        "FR",
+        "F63"
+      ],
+      "short": "Small envelope, ultra-precision motion.",
+      "subcategoryId": "ball-bearings-sub",
+      "subcategoryName": "Ball Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "self-aligning-ball-bearings",
+      "applications": [
+        "Agricultural machinery",
+        "Long drive shafts",
+        "Textile spinning frames"
+      ],
+      "categoryId": "ball-bearings",
+      "categoryName": "Ball Bearings",
+      "code": "SABB",
+      "description": "Two rows of balls running in a common spherical outer raceway allow self-alignment, accommodating shaft deflection and misalignment without increasing stress.",
+      "features": [
+        "Automatic alignment compensation up to 3°",
+        "Lowest friction of all rolling bearings",
+        "Available with cylindrical or tapered bores"
+      ],
+      "image": "/assets/products/self-aligning-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Self-Aligning",
+      "name": "Self-Aligning Ball Bearings",
+      "pdfFileName": "Self-aligning Ball Bearing_V3.pdf",
+      "pdfTitle": "KHS-LG Self-Aligning Ball Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1fn4cNetmIGzMhX2O-VAdrp5Zau_dZa49/view?usp=sharing",
+      "series": [
+        "12 series",
+        "22 series",
+        "13 series",
+        "23 series",
+        "112 (extended inner ring)"
+      ],
+      "short": "Compensate for shaft deflection and mounting error.",
+      "subcategoryId": "ball-bearings-sub",
+      "subcategoryName": "Ball Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "thrust-ball-bearings",
+      "applications": [
+        "Crane hooks & jacks",
+        "Vertical centrifuge drives",
+        "Automotive steering pivots"
+      ],
+      "categoryId": "ball-bearings",
+      "categoryName": "Ball Bearings",
+      "code": "TBB",
+      "description": "Designed exclusively to accommodate axial loads at moderate speeds. Available in single-direction and double-direction configurations with flat or spherical seating washers.",
+      "features": [
+        "Separable shaft and housing washers",
+        "Heavy axial load rating",
+        "Single and double direction executions"
+      ],
+      "image": "/assets/products/thrust-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Axial Thrust",
+      "name": "Thrust Ball Bearings",
+      "pdfFileName": "11 Thurst Ball Bearing.pdf",
+      "pdfTitle": "KHS-LG Thrust Ball Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1WAQKT69sj6tDY12vXLj4rn1dfzDXorDw/view?usp=sharing",
+      "series": [
+        "511",
+        "512",
+        "513",
+        "514",
+        "522",
+        "521",
+        "534"
+      ],
+      "short": "Dedicated unidirectional axial load support.",
+      "subcategoryId": "ball-bearings-sub",
+      "subcategoryName": "Ball Bearings",
+      "variants": [
+        {
+          "partNumber": "51104",
+          "series": "51100 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 35,
+          "width": 10,
+          "dynamicLoadRating": 14.3,
+          "staticLoadRating": 24.5,
+          "_id": "6b2b7ce3324f26e15e0e7857"
+        },
+        {
+          "partNumber": "51105",
+          "series": "51100 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 42,
+          "width": 11,
+          "dynamicLoadRating": 18.2,
+          "staticLoadRating": 35.5,
+          "_id": "6b2b7ce3324f26e15e0e7858"
+        },
+        {
+          "partNumber": "51106",
+          "series": "51100 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 47,
+          "width": 11,
+          "dynamicLoadRating": 19.5,
+          "staticLoadRating": 42,
+          "_id": "6b2b7ce3324f26e15e0e7859"
+        },
+        {
+          "partNumber": "51108",
+          "series": "51100 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 60,
+          "width": 13,
+          "dynamicLoadRating": 26.5,
+          "staticLoadRating": 63,
+          "_id": "6b2b7ce3324f26e15e0e785a"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "bronze-bushes",
+      "applications": [
+        "Heavy industrial pivots & hinges",
+        "Hydraulic & earthmoving equipment",
+        "Die sets & general machinery"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "dry-bronze-bushes",
+      "categoryName": "Dry & Bronze Bushes",
+      "code": "BRB",
+      "description": "High-wear phosphor bronze and sintered bronze plain and flanged bushes, supplied in standard MPFZ sizes or custom-machined to OEM dimensional requirements.",
+      "features": [
+        "High load carrying and shock resistance",
+        "Available in plain cylindrical and flanged styles",
+        "Custom-made sizes on request"
+      ],
+      "image": "/assets/products/permaglide-dry-bush.webp",
+      "isActive": true,
+      "motion": "High-Load Sliding",
+      "name": "Bronze Bushes",
+      "pdfFileName": "DRAWN CUP ROLLER CLUTCHES_V2.pdf",
+      "pdfTitle": "KHS-LG Bronze Bushes Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "Plain Bushes (made to size)",
+        "Flanged Bronze Bushes (MPFZ)"
+      ],
+      "short": "Precision plain and flanged bronze sleeve bushes.",
+      "subcategoryId": "dry-bronze-bushes-sub",
+      "subcategoryName": "Dry & Bronze Bushes",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "self-lubricating-dry-bushes",
+      "applications": [
+        "Hydraulic valve linkages",
+        "Textile machinery pivots",
+        "Automotive pedal boxes & hinges"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "dry-bronze-bushes",
+      "categoryName": "Dry & Bronze Bushes",
+      "code": "SLDB",
+      "description": "Multi-layer composite plain bushes featuring a steel backing, porous bronze intermediate layer, and PTFE sliding surface. Operates smoothly without external lubrication.",
+      "features": [
+        "100% maintenance-free dry operation",
+        "Extremely low stick-slip and friction",
+        "Wide temperature range from -200°C to +280°C"
+      ],
+      "image": "/assets/products/permaglide-dry-bush.webp",
+      "isActive": true,
+      "motion": "Lubricant-Free Sliding",
+      "name": "Self-Lubricating Dry Bushes",
+      "pdfFileName": "DRAWN CUP ROLLER CLUTCHES_V2.pdf",
+      "pdfTitle": "KHS-LG Self-Lubricating Dry Bushes Technical Specifications",
+      "pdfUrl": "https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "PAP",
+        "PSP",
+        "PAF (flanged)",
+        "PAW (thrust washer)",
+        "PCMW",
+        "P10"
+      ],
+      "short": "Maintenance-free dry-running composite sliding bearings.",
+      "subcategoryId": "dry-bronze-bushes-sub",
+      "subcategoryName": "Dry & Bronze Bushes",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "hiwin-precision-ballscrews",
+      "applications": [
+        "CNC Mill Feed Drives",
+        "Injection Molding Clamping",
+        "Linear Actuators",
+        "Pick & Place Robots"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "HIWIN",
+      "categoryId": "hiwin-ballscrews",
+      "categoryName": "Precision Ballscrews",
+      "code": "FSI / FSC / R Series",
+      "description": "HIWIN precision ballscrews convert rotary to linear motion with over 90% mechanical efficiency. Available with ground threads for C1-C5 precision or precision-rolled for economic automation.",
+      "features": [
+        "High mechanical efficiency over 90%",
+        "Zero backlash with controlled preloading",
+        "High axial rigidity and smooth travel"
+      ],
+      "image": "/assets/products/linear-motion-shaft.webp",
+      "isActive": true,
+      "motion": "Helical Linear Conversion",
+      "name": "Ground & Rolled Precision Ballscrews",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "FSI Series",
+        "FSC Series",
+        "R16-05",
+        "R20-05",
+        "R25-05",
+        "R32-10"
+      ],
+      "short": "High-lead, low-friction ballscrew assemblies delivering positioning accuracy.",
+      "subcategoryId": "hiwin-ballscrew-sub",
+      "subcategoryName": "Ground & Rolled Ballscrew Assemblies",
+      "variants": []
+    },
+    {
+      "id": "hiwin-eg-compact-guides",
+      "applications": [
+        "Semiconductor Equipment",
+        "SMT Placement",
+        "PCB Drilling",
+        "Medical Devices"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "HIWIN",
+      "categoryId": "hiwin-linear-guideways",
+      "categoryName": "Linear Guideways & Blocks",
+      "code": "EGH / EGW",
+      "description": "HIWIN EG series features a low assembly height and short block length, making it ideal for high-speed automated equipment where space is at a premium.",
+      "features": [
+        "Lower center of gravity for dynamic stability",
+        "Low assembly height",
+        "High moment load capacity"
+      ],
+      "image": "/assets/products/dual-shaft-guide.webp",
+      "isActive": true,
+      "motion": "Compact High-Speed Linear",
+      "name": "EG Low Profile Linear Guideways",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "EGH 15",
+        "EGH 20",
+        "EGH 25",
+        "EGW 15",
+        "EGW 20",
+        "EGW 25"
+      ],
+      "short": "Compact assembly height for space-constrained automated machinery.",
+      "subcategoryId": "hiwin-eg-mg-series-sub",
+      "subcategoryName": "EG Low Profile & MG Miniature Guides",
+      "variants": []
+    },
+    {
+      "id": "hiwin-hgh-square-blocks",
+      "applications": [
+        "CNC Machining Centers",
+        "Lathes & Grinders",
+        "Heavy Duty Automation",
+        "Laser Cutting"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "HIWIN",
+      "categoryId": "hiwin-linear-guideways",
+      "categoryName": "Linear Guideways & Blocks",
+      "code": "HGH / HGR",
+      "description": "HIWIN HGH series linear guideways have four-row recirculating balls in circular arc contact, providing equal load capacity in radial, reverse-radial and lateral directions.",
+      "features": [
+        "Equal four-directional load ratings",
+        "Self-aligning capability absorbs mounting errors",
+        "Interchangeable block and rail system"
+      ],
+      "image": "/assets/products/dual-shaft-guide.webp",
+      "isActive": true,
+      "motion": "Precision Linear",
+      "name": "HGH High-Load Square Blocks & Rails",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "HGH 15",
+        "HGH 20",
+        "HGH 25",
+        "HGH 30",
+        "HGH 35",
+        "HGH 45"
+      ],
+      "short": "High-rigidity square-type linear guide blocks for high-load top mounting.",
+      "subcategoryId": "hiwin-hg-series-sub",
+      "subcategoryName": "HG Heavy Load Guideway Series",
+      "variants": []
+    },
+    {
+      "id": "hiwin-hgw-flange-blocks",
+      "applications": [
+        "Gantry Systems",
+        "Printing Machinery",
+        "Packaging Equipment",
+        "Injection Molding Robots"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "HIWIN",
+      "categoryId": "hiwin-linear-guideways",
+      "categoryName": "Linear Guideways & Blocks",
+      "code": "HGW / HGR",
+      "description": "HIWIN HGW series blocks feature a wide mounting flange with drilled through-holes and tapped threads, allowing secure installation from either top or bottom machine surfaces.",
+      "features": [
+        "Flange mounting flexibility",
+        "High rigidity under moment loads",
+        "Complete dust-proof end seal and scraper protection"
+      ],
+      "image": "/assets/products/dual-shaft-guide.webp",
+      "isActive": true,
+      "motion": "Precision Linear",
+      "name": "HGW Flange Type Linear Blocks",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "HGW 15",
+        "HGW 20",
+        "HGW 25",
+        "HGW 30",
+        "HGW 35",
+        "HGW 45"
+      ],
+      "short": "Wide flanged linear carriage blocks for top or bottom bolt mounting.",
+      "subcategoryId": "hiwin-hg-series-sub",
+      "subcategoryName": "HG Heavy Load Guideway Series",
+      "variants": []
+    },
+    {
+      "id": "hiwin-mgn-miniature-guides",
+      "applications": [
+        "3D Printers",
+        "Lab Automation",
+        "Optical Inspection",
+        "Semiconductor Handling"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "HIWIN",
+      "categoryId": "hiwin-linear-guideways",
+      "categoryName": "Linear Guideways & Blocks",
+      "code": "MGN / MGW",
+      "description": "HIWIN MG miniature series uses stainless steel or alloy steel with Gothic-arch contact design, providing high rigidity and accuracy in miniature medical, 3D printing and lab automation.",
+      "features": [
+        "Compact and lightweight design",
+        "Stainless steel anti-corrosion executions",
+        "Ball retainer design prevents ball drop"
+      ],
+      "image": "/assets/products/dual-shaft-guide.webp",
+      "isActive": true,
+      "motion": "Miniature Linear",
+      "name": "MGN / MGW Miniature Linear Guides",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "MGN 7",
+        "MGN 9",
+        "MGN 12",
+        "MGN 15",
+        "MGW 9",
+        "MGW 12",
+        "MGW 15"
+      ],
+      "short": "Ultra-compact linear motion rails with Gothic-arch ball contact.",
+      "subcategoryId": "hiwin-eg-mg-series-sub",
+      "subcategoryName": "EG Low Profile & MG Miniature Guides",
+      "variants": []
+    },
+    {
+      "id": "iko-double-hex-cam-followers",
+      "applications": [
+        "Compact Automation",
+        "Robotics End Effectors",
+        "Sheet Metal Feeders",
+        "Special Purpose Machines"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-cam-roller-followers",
+      "categoryName": "Cam & Roller Followers",
+      "code": "CFKR / CFKRE",
+      "description": "Double hex cam followers provide hexagonal socket access from either the stud head or the threaded end, allowing easier installation and maintenance in compact machinery.",
+      "features": [
+        "Hex socket on both ends",
+        "Easy tightening in tight spaces",
+        "Eccentric stud options available for alignment"
+      ],
+      "image": "/assets/products/iko/iko-stud-and-yoke-track-rollers.webp",
+      "isActive": true,
+      "motion": "Dual-Access Track",
+      "name": "Double Hex Cam Followers",
+      "pdfFileName": "iko cam followers.pdf",
+      "pdfTitle": "IKO Double Hex Cam Followers Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1TEuboeWHxW8rbtu409LhB6ygOsGiN750/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "CFKR Series",
+        "CFKRE Series (Eccentric)"
+      ],
+      "short": "Hexagonal socket on both stud ends for versatile mounting and adjustment.",
+      "subcategoryId": "iko-stud-type-followers",
+      "subcategoryName": "Cam Followers (Stud Type)",
+      "variants": []
+    },
+    {
+      "id": "iko-stud-cam-followers",
+      "applications": [
+        "Packaging Machinery",
+        "Indexing Drives",
+        "Automated Conveyors",
+        "Material Handling"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-cam-roller-followers",
+      "categoryName": "Cam & Roller Followers",
+      "code": "CF / CFES",
+      "description": "IKO cam followers feature high rigidity and accuracy with a thick outer ring running directly on mating tracks or cam surfaces. Available with cage or full-complement rollers.",
+      "features": [
+        "Integrated stud with hexagonal socket or screwdriver slot",
+        "Thick outer ring resists deformation",
+        "Rubber seal or metal shield options"
+      ],
+      "image": "/assets/products/iko/iko-cam-follower-stud.webp",
+      "isActive": true,
+      "motion": "Track Running",
+      "name": "Stud Type Cam Followers",
+      "pdfFileName": "iko cam followers.pdf",
+      "pdfTitle": "IKO Cam Followers Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1TEuboeWHxW8rbtu409LhB6ygOsGiN750/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "CF Series",
+        "CF-B Series",
+        "CFE Series (Eccentric)",
+        "CFES Series (Solid Eccentric)",
+        "CFS Series (Miniature)",
+        "NUCF Series (Cylindrical Roller)"
+      ],
+      "short": "Integrated threaded stud track rollers for cantilever cam and linear travel.",
+      "subcategoryId": "iko-stud-type-followers",
+      "subcategoryName": "Cam Followers (Stud Type)",
+      "variants": []
+    },
+    {
+      "id": "iko-yoke-roller-followers",
+      "applications": [
+        "Heavy Conveyors",
+        "Transfer Lines",
+        "Mining Equipment",
+        "Foundry Automation"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-cam-roller-followers",
+      "categoryName": "Cam & Roller Followers",
+      "code": "NAST / NART",
+      "description": "IKO roller followers are designed to be mounted on a pin, supporting heavier loads between clevis brackets or dual supports without stud deflection concerns.",
+      "features": [
+        "Thick outer ring for heavy contact pressure",
+        "Crowned or cylindrical outer ring profiles",
+        "Full complement roller options"
+      ],
+      "image": "/assets/products/iko/iko-roller-follower-yoke.webp",
+      "isActive": true,
+      "motion": "Yoke Track",
+      "name": "Yoke Type Roller Followers",
+      "pdfFileName": "iko cam followers.pdf",
+      "pdfTitle": "IKO Roller Followers Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "NAST Series",
+        "NART Series",
+        "NURT Series",
+        "RNAST Series"
+      ],
+      "short": "Pin-supported track rollers for clevis and dual-support arrangements.",
+      "subcategoryId": "iko-yoke-type-followers",
+      "subcategoryName": "Roller Followers (Yoke Type)",
+      "variants": []
+    },
+    {
+      "id": "iko-cylindrical-roller-thrust",
+      "applications": [
+        "Extruders",
+        "Crane Swivels",
+        "Oil Well Drilling Heads",
+        "Vertical Shaft Supports"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-cylindrical-roller-bearings",
+      "categoryName": "Cylindrical Roller Bearings",
+      "code": "AZ / AZK",
+      "description": "Designed for strictly axial load situations where ball thrust bearings lack sufficient capacity, these units feature cylindrical rollers in a high-strength cage between flat ground washers.",
+      "features": [
+        "Immense axial load capability",
+        "High axial rigidity",
+        "Compact height relative to load capacity"
+      ],
+      "image": "/assets/products/iko/iko-thrust-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Axial Thrust",
+      "name": "Cylindrical Roller Thrust Bearings",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Cylindrical Roller Thrust Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "AZ Series",
+        "AZK Series"
+      ],
+      "short": "Heavy axial load support with high rigidity and shock resistance.",
+      "subcategoryId": "iko-cylindrical-sub",
+      "subcategoryName": "Radial & Thrust Cylindrical Bearings",
+      "variants": []
+    },
+    {
+      "id": "iko-cylindrical-roller-precision",
+      "applications": [
+        "Industrial Gearboxes",
+        "Electric Motors",
+        "Pumps & Compressors",
+        "Heavy Vibratory Screens"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-cylindrical-roller-bearings",
+      "categoryName": "Cylindrical Roller Bearings",
+      "code": "NAG / NAU / TRU",
+      "description": "Cylindrical roller bearings have rollers in linear contact with the raceways, giving them exceptional radial load carrying capacity and stiffness at high speeds.",
+      "features": [
+        "High radial capacity",
+        "Modified line contact minimizes edge stress",
+        "Machined brass or pressed steel cages"
+      ],
+      "image": "/assets/products/iko/iko-stroke-rotary-bushing.webp",
+      "isActive": true,
+      "motion": "High-Load Rotary",
+      "name": "Precision Cylindrical Roller Bearings",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Cylindrical & Needle Roller Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "NAG Series",
+        "NAU Series",
+        "TRU Series",
+        "NAS Series (for Sheaves)"
+      ],
+      "short": "Maximum radial load capacity through precision logarithmic roller contact.",
+      "subcategoryId": "iko-cylindrical-sub",
+      "subcategoryName": "Radial & Thrust Cylindrical Bearings",
+      "variants": []
+    },
+    {
+      "id": "iko-flat-roller-cages",
+      "applications": [
+        "Surface Grinders",
+        "EDM Machines",
+        "Optical Slide Tables",
+        "Press Dies"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-linear-motion-bearings",
+      "categoryName": "Linear Motion Bearings",
+      "code": "FT / FTW-A",
+      "description": "IKO flat roller cages contain precision needle rollers in high-rigidity cages, offering the highest load capacity and rigidity for linear reciprocating table guidance.",
+      "features": [
+        "Exceptional dynamic rigidity",
+        "Accurate linear alignment",
+        "Minimal stick-slip behavior"
+      ],
+      "image": "/assets/products/iko/iko-flat-roller-cages.webp",
+      "isActive": true,
+      "motion": "Reciprocating High-Rigidity",
+      "name": "Flat Roller Cages",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Flat Roller Cages Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "FT Series (Single Row)",
+        "FTW-A Series (Double Row)"
+      ],
+      "short": "Ultra-rigid needle roller guidance for reciprocating machine ways.",
+      "subcategoryId": "iko-linear-bushings-sub",
+      "subcategoryName": "Linear Ball Bushings & Rails",
+      "variants": []
+    },
+    {
+      "id": "iko-linear-bushings-precision",
+      "applications": [
+        "3D Printers",
+        "Pick & Place Robots",
+        "Medical Diagnostics",
+        "Optical Inspection Systems"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-linear-motion-bearings",
+      "categoryName": "Linear Motion Bearings",
+      "code": "LM / LME",
+      "description": "IKO linear motion bearings provide infinite linear travel with low friction and smooth movement, supported by high precision steel balls recirculating inside a rigid retainer.",
+      "features": [
+        "Low friction coefficient (0.002 to 0.003)",
+        "Closed, adjustable and open executions",
+        "Built-in synthetic rubber lip seals"
+      ],
+      "image": "/assets/products/iko/iko-linear-bushing.webp",
+      "isActive": true,
+      "motion": "Linear Recirculating",
+      "name": "Linear Motion Bearings & Bushings",
+      "pdfFileName": "linear bushing.pdf",
+      "pdfTitle": "IKO Linear Bushing Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1VEeW-F3ycllJoSPYH47ctBIrM2FI9UNS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "LM Series",
+        "LME Series",
+        "LMB Series",
+        "LMG Series (Grooved Shaft)",
+        "LMS Series (Miniature)"
+      ],
+      "short": "Smooth recirculating ball guidance on precision induction hardened shafts.",
+      "subcategoryId": "iko-linear-bushings-sub",
+      "subcategoryName": "Linear Ball Bushings & Rails",
+      "variants": []
+    },
+    {
+      "id": "iko-drawn-cup-needle-bearings",
+      "applications": [
+        "Power Tools",
+        "Automotive Auxiliaries",
+        "Agricultural Machinery",
+        "Printing Presses"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-needle-roller-bearings",
+      "categoryName": "Needle Roller Bearings",
+      "code": "TA / TLA",
+      "description": "Drawn cup needle roller bearings have an extremely thin outer ring pressed from high-carbon steel, providing high load carrying ability with space-saving integration.",
+      "features": [
+        "Press-fit mounting without axial retaining rings",
+        "Open and closed end executions",
+        "Economical high-capacity solution"
+      ],
+      "image": "/assets/products/iko/iko-drawn-cup-needle-bearing.webp",
+      "isActive": true,
+      "motion": "Compact Rotary",
+      "name": "Drawn Cup Needle Roller Bearings",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Drawn Cup Needle Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "TA Series",
+        "TLA Series",
+        "TAM / TLAM (Closed End)",
+        "BA / BHA (Inch)"
+      ],
+      "short": "Thin-walled precision pressed steel outer rings for compact press-fit designs.",
+      "subcategoryId": "iko-drawn-cup-thrust",
+      "subcategoryName": "Drawn Cup & Thrust Bearings",
+      "variants": []
+    },
+    {
+      "id": "iko-machined-needle-roller-bearings",
+      "applications": [
+        "Machine Tools",
+        "Industrial Gearboxes",
+        "Automotive Transmissions",
+        "Textile Machinery"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-needle-roller-bearings",
+      "categoryName": "Needle Roller Bearings",
+      "code": "NA / RNA",
+      "description": "IKO machined type needle roller bearings have low sectional height and high load ratings. Available with or without inner ring (RNA / NA series) to suit hardened shaft arrangements.",
+      "features": [
+        "High load capacity in small radial space",
+        "Separable inner ring executions",
+        "Precision ground race geometry"
+      ],
+      "image": "/assets/products/iko/iko-machined-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Rotary Radial",
+      "name": "Machined Type Needle Roller Bearings",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Needle Roller & Cages Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "NA 49",
+        "RNA 49",
+        "NA 69",
+        "RNA 69",
+        "TAFI / TAF",
+        "TRI / TR",
+        "BRI / BR (Inch)"
+      ],
+      "short": "High radial capacity in compact precision machined rings.",
+      "subcategoryId": "iko-machined-needle-bearings",
+      "subcategoryName": "Machined Needle Bearings & Cages",
+      "variants": []
+    },
+    {
+      "id": "iko-needle-roller-cage-assemblies",
+      "applications": [
+        "Connecting Rods",
+        "High-Speed Spindles",
+        "Planetary Pinions",
+        "Compressors"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-needle-roller-bearings",
+      "categoryName": "Needle Roller Bearings",
+      "code": "KT / KTW",
+      "description": "IKO needle roller and cage assemblies are lightweight, highly accurate assemblies designed where the shaft and housing bore act directly as the rolling surfaces.",
+      "features": [
+        "Minimal cross-section",
+        "Exact roller guidance in pressed steel or polyamide cages",
+        "Super-finished rollers"
+      ],
+      "image": "/assets/products/iko/iko-combined-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "High-Speed Rotary",
+      "name": "Needle Roller & Cage Assemblies",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Needle Roller & Cages Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "KT Series",
+        "KTW Series",
+        "KT-EG Series (Connecting Rods)",
+        "KTV-EG Series (Connecting Rods)"
+      ],
+      "short": "Low-section rolling elements running directly on hardened raceways.",
+      "subcategoryId": "iko-machined-needle-bearings",
+      "subcategoryName": "Machined Needle Bearings & Cages",
+      "variants": []
+    },
+    {
+      "id": "iko-thrust-needle-roller-bearings",
+      "applications": [
+        "Injection Molding Machines",
+        "Hydraulic Pumps",
+        "Transmission Planetary Sets",
+        "Crane Hooks"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-needle-roller-bearings",
+      "categoryName": "Needle Roller Bearings",
+      "code": "NTB / AS",
+      "description": "IKO thrust needle roller bearings support heavy one-direction axial loads in the minimum axial thickness, paired with thin hardened thrust washers.",
+      "features": [
+        "Lowest axial section height",
+        "Uniform load distribution across needle elements",
+        "High dynamic thrust capacity"
+      ],
+      "image": "/assets/products/iko/iko-thrust-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Axial Thrust",
+      "name": "Thrust Needle Roller Bearings",
+      "pdfFileName": "NEEDLE ROLLER BEARINGD.pdf",
+      "pdfTitle": "IKO Thrust Needle Roller Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1q4kaAxvs7vzJguLUi84X7XYyTS7q0ArS/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "NTB Series",
+        "AS Series",
+        "GS Series",
+        "WS Series"
+      ],
+      "short": "Ultra-thin axial load bearings with high rigidity.",
+      "subcategoryId": "iko-drawn-cup-thrust",
+      "subcategoryName": "Drawn Cup & Thrust Bearings",
+      "variants": []
+    },
+    {
+      "id": "iko-rod-ends-standard",
+      "applications": [
+        "Control Rods",
+        "Pneumatic Actuator Mounts",
+        "Automotive Suspensions",
+        "Packaging Linkages"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-rod-end-bearings",
+      "categoryName": "Rod End Bearings",
+      "code": "PHS / POS",
+      "description": "IKO rod end bearings feature a spherical plain bearing housed within a precision shank. Supplied with right or left-hand threads, in both metric and inch standards.",
+      "features": [
+        "Male and female threaded shanks (PHS / POS)",
+        "Bronze or composite race liners",
+        "Grease nipple for easy relubrication"
+      ],
+      "image": "/assets/products/iko/iko-rod-end-bearings.webp",
+      "isActive": true,
+      "motion": "Articulating Linkage",
+      "name": "Rod End Bearings & L-Balls",
+      "pdfFileName": "IKO ROD END BEARINGS CATALOGUE.pdf",
+      "pdfTitle": "IKO Rod Ends & L-Balls Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1TADODyzDV_lBPiSkbC4mI-i9BN6Ddz4n/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "PHS Series",
+        "POS Series",
+        "PHSB / POSB (Inch)",
+        "PHSA Series (Die-cast)",
+        "PHS-EC / POS-EC (Maintenance-free)",
+        "LHS / LHSA (L-Balls)"
+      ],
+      "short": "Forged zinc or chrome-plated rod ends with female or male threads.",
+      "subcategoryId": "iko-rod-ends-sub",
+      "subcategoryName": "Articulating Linkage Rod Ends",
+      "variants": []
+    },
+    {
+      "id": "iko-spherical-bushings-heavy",
+      "applications": [
+        "Food Processing Machinery",
+        "Solar Trackers",
+        "Aerospace Actuators",
+        "Offshore Winches"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-spherical-plain-bearings",
+      "categoryName": "Spherical Plain Bearings",
+      "code": "GE-EC",
+      "description": "IKO maintenance-free spherical plain bushings incorporate a self-lubricating PTFE composite sliding layer, delivering smooth pivoting in inaccessible machine locations.",
+      "features": [
+        "Zero relubrication required",
+        "Low coefficient of friction",
+        "High resistance to atmospheric corrosion"
+      ],
+      "image": "/assets/products/iko/iko-black-silver-spherical-bearings.webp",
+      "isActive": true,
+      "motion": "Self-Lubricating Pivoting",
+      "name": "Maintenance-Free Spherical Bushings",
+      "pdfFileName": "IKO SPHRICAL BEARING.pdf",
+      "pdfTitle": "IKO Spherical Bushings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1_N2CPXLCciRDv0vGZHOrizj_VdV7ziVt/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "GE-EC Series",
+        "GE-EC-2RS Series (Sealed)"
+      ],
+      "short": "PTFE composite lined bushings requiring no relubrication.",
+      "subcategoryId": "iko-spherical-bushings-sub",
+      "subcategoryName": "Spherical Bushings & Articulation",
+      "variants": []
+    },
+    {
+      "id": "iko-radial-spherical-plain-bearings",
+      "applications": [
+        "Hydraulic Cylinders",
+        "Heavy Vehicle Steering",
+        "Mining Machinery",
+        "Construction Linkages"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "IKO",
+      "categoryId": "iko-spherical-plain-bearings",
+      "categoryName": "Spherical Plain Bearings",
+      "code": "GE / SB",
+      "description": "IKO spherical plain bearings have an inner ring with a sphered convex outside surface and outer ring with a concave inside surface, handling multi-axis alignment and shock loads.",
+      "features": [
+        "High shock and oscillating load tolerance",
+        "Phosphate treatment with MoS2 solid lubricant",
+        "Maintenance-free PTFE executions available"
+      ],
+      "image": "/assets/products/iko/iko-spherical-bushing.webp",
+      "isActive": true,
+      "motion": "Oscillating Angular",
+      "name": "Radial Spherical Plain Bearings",
+      "pdfFileName": "IKO SPHRICAL BEARING.pdf",
+      "pdfTitle": "IKO Spherical Bushings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1_N2CPXLCciRDv0vGZHOrizj_VdV7ziVt/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SB / SB-A Series",
+        "SBB Series (Inch)",
+        "GE-E / GE-ES Series",
+        "GE-G / GE-GS Series"
+      ],
+      "short": "Articulating bearing surfaces for angular alignment and oscillating motion.",
+      "subcategoryId": "iko-spherical-bushings-sub",
+      "subcategoryName": "Spherical Bushings & Articulation",
+      "variants": []
+    },
+    {
+      "id": "support-unit-for-ball-screw",
+      "applications": [
+        "CNC machining centers",
+        "Precision linear actuators",
+        "Robotic positioning axes"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "BSSU",
+      "description": "Pre-assembled fixed-side (BK/FK/EK) and supported-side (BF/FF/EF/AF) ball screw end support units fitted with preloaded angular contact ball bearings for zero-backlash axial rigidity.",
+      "features": [
+        "Preloaded angular contact bearings for high axial rigidity",
+        "Available in square, flanged, and low-profile blocks",
+        "Supplied with locknut and oil seals"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1-lxgZg6gk1WYhqSCLq1FCYaC_vKNDTWG",
+      "isActive": true,
+      "motion": "Precision Ball Screw End Support",
+      "name": "Ball Screw Support Units",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Ball Screw Support Units Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "BK",
+        "BF",
+        "FK",
+        "FF",
+        "EK",
+        "EF",
+        "AF"
+      ],
+      "short": "Fixed & floated end bearing blocks for precision ball screws.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "dual-shaft-guides",
+      "applications": [
+        "Laser engraving machines",
+        "High-speed camera sliders",
+        "Medical dispensing robots"
+      ],
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "DG",
+      "description": "Integrated twin hardened shafts embedded into an anodized aluminum track with roller slider blocks, delivering high speed, whisper-quiet travel, and high moment rigidity.",
+      "features": [
+        "Speeds up to 10 m/s with low noise",
+        "Adjustable preload roller bearings inside block",
+        "High resistance to contamination"
+      ],
+      "image": "/assets/products/dual-shaft-guide.webp",
+      "isActive": true,
+      "motion": "High-Speed Dual Track",
+      "name": "Dual Guides",
+      "pdfFileName": "DUAL SHAFT GUIDES_V3.pdf",
+      "pdfTitle": "KHS-LG Dual Guides Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1j07mM1F1uPtXYK0lu_VNpp6xhJ9KNeZD/view?usp=sharing",
+      "series": [
+        "TPS"
+      ],
+      "short": "Parallel twin-shaft guidance blocks and rails for high stability.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "linear-bushing-housing-units",
+      "applications": [
+        "CNC router carriages",
+        "Pick & place linear slides",
+        "Automated inspection tables"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "LBHU",
+      "description": "Precision anodized aluminum pillow blocks pre-fitted with linear ball bushings or oilless bronze/polymer bushings for direct bolt-on linear slide construction.",
+      "features": [
+        "Pre-aligned anodized aluminum housing block",
+        "Available with recirculating ball or oilless OB bushes",
+        "Standardized bolt hole mounting pattern"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1Yy_3IeBkSMYuINL3moEZrJlXTS6g6fRn",
+      "isActive": true,
+      "motion": "Bolt-On Linear Block",
+      "name": "Linear Bushing Housing Units",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Linear Bushing Housing Units Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SC",
+        "SCS",
+        "OBSC (housing with OB oilless bush)"
+      ],
+      "short": "Pre-assembled aluminum housing blocks with linear or oilless bushings.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "linear-motion-bearings",
+      "applications": [
+        "CNC machines & 3D printers",
+        "Automation pick & place units",
+        "Packaging & sorting equipment"
+      ],
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "LMB",
+      "description": "Linear ball bushings featuring multiple closed ball circuits that circulate endlessly inside an outer cylinder, providing limitless low-friction linear travel on hardened shafts.",
+      "features": [
+        "Low friction coefficient (µ = 0.001 - 0.003)",
+        "Available in bearing steel, nickel chrome (NC), stainless steel (SS), and plastic",
+        "Double lip wiper seals for dust protection"
+      ],
+      "image": "/assets/products/Linear Motion Bearings.webp",
+      "isActive": true,
+      "motion": "Unlimited Linear Stroke",
+      "name": "Linear Motion Bearings",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Linear Motion Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "series": [
+        "LM, LME, LMK, LMF, LMH",
+        "LMEK, LMEF, LMKC, LMFC, LMHC",
+        "LMFM, LMES, LMS, KH",
+        "Materials: Bearing Steel, NC (Nickel Chrome e.g. NCLMK, NCLMF), SS (Stainless Steel), Plastic"
+      ],
+      "short": "Guided motion along a straight axis with recirculating balls.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [
+        {
+          "partNumber": "LM 8 UU",
+          "series": "LM Series",
+          "innerDiameter": 8,
+          "outerDiameter": 15,
+          "width": 24,
+          "dynamicLoadRating": 0.27,
+          "staticLoadRating": 0.4,
+          "_id": "6b2b7ce5324f26e15e0e787c"
+        },
+        {
+          "partNumber": "LM 10 UU",
+          "series": "LM Series",
+          "innerDiameter": 10,
+          "outerDiameter": 19,
+          "width": 29,
+          "dynamicLoadRating": 0.38,
+          "staticLoadRating": 0.56,
+          "_id": "6b2b7ce5324f26e15e0e787d"
+        },
+        {
+          "partNumber": "LM 12 UU",
+          "series": "LM Series",
+          "innerDiameter": 12,
+          "outerDiameter": 21,
+          "width": 30,
+          "dynamicLoadRating": 0.52,
+          "staticLoadRating": 0.8,
+          "_id": "6b2b7ce5324f26e15e0e787e"
+        },
+        {
+          "partNumber": "LM 16 UU",
+          "series": "LM Series",
+          "innerDiameter": 16,
+          "outerDiameter": 28,
+          "width": 37,
+          "dynamicLoadRating": 0.79,
+          "staticLoadRating": 1.2,
+          "_id": "6b2b7ce5324f26e15e0e787f"
+        },
+        {
+          "partNumber": "LM 20 UU",
+          "series": "LM Series",
+          "innerDiameter": 20,
+          "outerDiameter": 32,
+          "width": 42,
+          "dynamicLoadRating": 0.88,
+          "staticLoadRating": 1.4,
+          "_id": "6b2b7ce5324f26e15e0e7880"
+        },
+        {
+          "partNumber": "LM 25 UU",
+          "series": "LM Series",
+          "innerDiameter": 25,
+          "outerDiameter": 40,
+          "width": 59,
+          "dynamicLoadRating": 1,
+          "staticLoadRating": 1.6,
+          "_id": "6b2b7ce5324f26e15e0e7881"
+        },
+        {
+          "partNumber": "LM 30 UU",
+          "series": "LM Series",
+          "innerDiameter": 30,
+          "outerDiameter": 45,
+          "width": 64,
+          "dynamicLoadRating": 1.6,
+          "staticLoadRating": 2.8,
+          "_id": "6b2b7ce5324f26e15e0e7882"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "oilless-linear-bushings",
+      "applications": [
+        "Injection mold & press die guide pins",
+        "High-temperature oven conveyors",
+        "Heavy oscillatory linear guides"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "OLB",
+      "description": "High-strength brass/bronze linear sleeve bushings embedded with solid graphite lubricant plugs, engineered for high-load, high-temperature, and oscillatory linear strokes.",
+      "features": [
+        "Solid graphite plugs eliminate external greasing",
+        "High shock load and temperature resistance",
+        "Long wear life on hardened shafts"
+      ],
+      "image": "/assets/products/permaglide-dry-bush.webp",
+      "isActive": true,
+      "motion": "Oilless Heavy Sliding",
+      "name": "Oilless Linear Bushings",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Oilless Linear Bushings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "KOB (10, 12, 16, 20, 25, 30, 40, 50)",
+        "OB (oilless bush)"
+      ],
+      "short": "Self-lubricating solid bronze graphite-plugged linear bushings.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "plastic-body-linear-motion-bushings",
+      "applications": [
+        "Food & pharmaceutical machinery",
+        "Textile & dust-exposed guides",
+        "Lightweight automation slides"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "PLMB",
+      "description": "Engineering polymer LM-series linear bushings offering dry-running operation, zero metal-to-metal corrosion, and quiet performance in washdown, dust-prone, or lightweight mechanisms.",
+      "features": [
+        "100% lubricant-free and corrosion-proof",
+        "Silent operation with zero ball noise",
+        "Drop-in LM dimensional compatibility"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/11248p93ftpyDzo9IbTlzHZueAjx12EZD",
+      "isActive": true,
+      "motion": "Dry-Running Polymer Linear",
+      "name": "Plastic Body Linear Motion Bushings",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Plastic Body Linear Motion Bushings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "LM series in plastic"
+      ],
+      "short": "Lightweight, corrosion-free polymer linear motion bushings.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "super-ball-bushings",
+      "applications": [
+        "High-load automation gantries",
+        "Precision packaging machinery",
+        "Medical & semiconductor linear axes"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-bushings-guides",
+      "categoryName": "Linear Bushings & Guides",
+      "code": "SBB",
+      "description": "Super ball bushings feature hardened steel load plates inside a precision polymer retainer, offering self-alignment up to 0.5° and up to 3x the load capacity of standard linear bushings.",
+      "features": [
+        "Self-aligning tilting races compensate for shaft deflection",
+        "Up to 3x load capacity and 27x travel life vs standard bushings",
+        "Available in closed and open executions"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1SwQfzeZaXXsiXbv_1I6lganTVYK-P5I5",
+      "isActive": true,
+      "motion": "High-Load Self-Aligning Linear",
+      "name": "Super Ball Bushings",
+      "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Super Ball Bushings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SB",
+        "SBE"
+      ],
+      "short": "Self-aligning high-load ball bushings with up to 3x load capacity.",
+      "subcategoryId": "linear-bushings-guides-sub",
+      "subcategoryName": "Linear Bushings & Guides",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "shaft-custom-made",
+      "applications": [
+        "Special purpose machinery (SPM)",
+        "Robotic arms",
+        "Testing rigs"
+      ],
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "CMS",
+      "description": "Tailored linear shafts machined to OEM engineering drawings. Options include threaded spigots, circlip grooves, stepped diameters, tapped radial/axial holes, and keyways.",
+      "features": [
+        "Custom end machining to drawing",
+        "Internal & external threading",
+        "Special length & tolerance options"
+      ],
+      "image": "/assets/products/shaft-custom-made.webp",
+      "isActive": true,
+      "motion": "Custom OEM Shafting",
+      "name": "Custom Machined Shafts",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "series": [
+        "Machined to drawing - up to Ø150 mm and up to 6000 mm long"
+      ],
+      "short": "Custom-machined ends, tapped holes, and stepped diameters to drawing.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "hard-chrome-hollow-shafts",
+      "applications": [
+        "High-speed pick & place gantries",
+        "Lightweight robotic axes",
+        "Internal pneumatic/cable-routed linear slides"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "HCHS",
+      "description": "Precision induction-hardened hollow linear shafts that reduce moving mass by up to 50% while allowing internal routing of air lines, wiring, or coolant through the shaft bore.",
+      "features": [
+        "Up to 50% weight reduction vs solid shafts",
+        "Hollow bore for wiring or pneumatic routing",
+        "Induction-hardened & hard-chrome plated surface"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1UKg2rz2Xa-JWCgBWz35ewouPph-_-PX4",
+      "isActive": true,
+      "motion": "Lightweight Linear Guidance",
+      "name": "Hard Chrome Hollow Shafts",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "Dia: Ø10, 12, 16, 20, 25, 30, 35, 40, 50, 60 mm",
+        "Lengths: cut to required length"
+      ],
+      "short": "Lightweight induction-hardened hollow linear shafts.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "hard-chrome-shafts",
+      "applications": [
+        "Linear bushing slides",
+        "3D printing & CNC machinery",
+        "Hydraulic cylinder guide shafts"
+      ],
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "HCS",
+      "description": "Precision linear shafts manufactured from Cf53 / C45E steel, induction-hardened to HRC 60-64 and coated with hard chrome for high wear resistance and corrosion defense.",
+      "features": [
+        "Tolerance class ISO h6 / h7",
+        "Surface finish Ra ≤ 0.2µm",
+        "Cut to any length on request"
+      ],
+      "image": "/assets/products/linear-motion-shaft.webp",
+      "isActive": true,
+      "motion": "Precision Linear Guidance",
+      "name": "Hard-Chrome Shafts",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "series": [
+        "Dia: Ø3 to Ø100 mm in stock (Ø3, 4, 5, 6, 8, 10, 12, 13, 14, 15, 16, 18, 19, 20, 22, 25, 28, 30, 32, 35, 40, 45, 50, 55, 60, 70, 75, 80, 90, 100), larger up to Ø150 mm on order",
+        "Lengths: 1010, 2010, 3010, 4010, 5010, 6010 mm, or cut to any length"
+      ],
+      "short": "Induction-hardened linear shafts with hard chrome plating.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "shaft-supporting-units",
+      "applications": [
+        "End mounting for linear shafts",
+        "Cantilevered guide arrangements",
+        "Test fixture assemblies"
+      ],
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "SSU",
+      "description": "High-strength aluminium alloy end blocks with clamp screws, engineered for rapid, rigid and repeatable shaft mounting in mechanical assemblies.",
+      "features": [
+        "Anodized aluminium body",
+        "Integrated pinch clamping screw",
+        "Standardized base & flange mounting holes"
+      ],
+      "image": "/assets/products/shaft-support-unit.webp",
+      "isActive": true,
+      "motion": "Rigid End Clamping",
+      "name": "Shaft Support Units",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "series": [
+        "SK (vertical support, Ø8 to Ø60)",
+        "SHF (flange support, Ø8 to Ø60)"
+      ],
+      "short": "Precision machined SK vertical and SHF flange shaft support units.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "shafts-with-support",
+      "applications": [
+        "CNC wood routers & plasma cutters",
+        "Long stroke gantries",
+        "Material transfer conveyors"
+      ],
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "SWAS",
+      "description": "Pre-drilled and bolted linear shaft assemblies mounted to extruded aluminium support rails. Engineered to eliminate bending and deflection in long-stroke automated machinery.",
+      "features": [
+        "Rigid extruded aluminium base rail",
+        "Pre-drilled base mounting holes",
+        "Compatible with open linear ball bearing blocks"
+      ],
+      "image": "/assets/products/linear-motion-shaft-with-support.webp",
+      "isActive": true,
+      "motion": "Deflection-Free Linear Motion",
+      "name": "Shafts with Aluminium Support",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "series": [
+        "Dia: Ø12, 16, 20, 25, 30, 35, 40, 50 mm",
+        "Lengths: 1010, 2010, 3010, 4010, 5010 mm, or cut to any length"
+      ],
+      "short": "Continuous aluminium rail support eliminates shaft deflection.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "soft-chrome-shafts",
+      "applications": [
+        "Hydraulic & pneumatic tie rods",
+        "Custom-drilled guide shafts",
+        "General industrial shafting"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "linear-shafts-supports",
+      "categoryName": "Linear Shafts & Supports",
+      "code": "SCS",
+      "description": "Precision ground and chrome-plated unhardened steel shafts ideal for applications requiring easy in-house drilling, threading, or keyway machining without annealing.",
+      "features": [
+        "Easy to drill, tap, and machine without heat treatment",
+        "Corrosion-resistant hard-chrome surface finish",
+        "Available in standard lengths or cut to size"
+      ],
+      "image": "/assets/products/linear-motion-shaft.webp",
+      "isActive": true,
+      "motion": "Machinable Linear Shafting",
+      "name": "Soft Chrome Shafts",
+      "pdfFileName": "KHS-LG Linear Shafts & Supports Brochure.pdf",
+      "pdfTitle": "KHS-LG Linear Shafts & Supports Brochure",
+      "pdfUrl": "/assets/khs-lg-linear-shafts-supports-brochure.pdf",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "Dia: Ø6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 50, 60, 80 mm",
+        "Lengths: 1010, 2010, 3010, 4010, 5010 mm, or cut to any length"
+      ],
+      "short": "Machinable chrome-plated linear shafts for easy end threading & drilling.",
+      "subcategoryId": "linear-shafts-supports-sub",
+      "subcategoryName": "Linear Shafts & Supports",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "drawn-cup-needle-roller-bearings",
+      "applications": [
+        "Automotive power steering",
+        "Household appliances",
+        "Small engine starters"
+      ],
+      "categoryId": "needle-bearings",
+      "categoryName": "Needle Bearings",
+      "code": "DCNB",
+      "description": "Manufactured with deep-drawn thin-walled sheet steel outer rings, pressed into housing bores without needing axial location shoulders.",
+      "features": [
+        "Economical high-volume production design",
+        "Press-fit installation without snap rings",
+        "Available with open or closed end"
+      ],
+      "image": "/assets/products/drawn-cup-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Compact Cost-Effective Radial",
+      "name": "Drawn Cup Needle Roller Bearings",
+      "pdfFileName": "DRAWN CUP ROLLER CLUTCHES_V2.pdf",
+      "pdfTitle": "KHS-LG Drawn Cup Needle Roller Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing",
+      "series": [
+        "HK",
+        "BA",
+        "BK",
+        "DL",
+        "BHA",
+        "JL",
+        "TA",
+        "BAM",
+        "B (inch)"
+      ],
+      "short": "Thin-walled pressed outer ring for economical compact mounting.",
+      "subcategoryId": "needle-bearings-sub",
+      "subcategoryName": "Needle Bearings",
+      "variants": [
+        {
+          "partNumber": "HK 1010",
+          "series": "HK Series",
+          "innerDiameter": 10,
+          "outerDiameter": 14,
+          "width": 10,
+          "dynamicLoadRating": 4.3,
+          "staticLoadRating": 4.9,
+          "_id": "6b2b7ce5324f26e15e0e7886"
+        },
+        {
+          "partNumber": "HK 1212",
+          "series": "HK Series",
+          "innerDiameter": 12,
+          "outerDiameter": 18,
+          "width": 12,
+          "dynamicLoadRating": 6.8,
+          "staticLoadRating": 8.6,
+          "_id": "6b2b7ce5324f26e15e0e7887"
+        },
+        {
+          "partNumber": "HK 1512",
+          "series": "HK Series",
+          "innerDiameter": 15,
+          "outerDiameter": 21,
+          "width": 12,
+          "dynamicLoadRating": 7.9,
+          "staticLoadRating": 10.8,
+          "_id": "6b2b7ce5324f26e15e0e7888"
+        },
+        {
+          "partNumber": "HK 2016",
+          "series": "HK Series",
+          "innerDiameter": 20,
+          "outerDiameter": 26,
+          "width": 16,
+          "dynamicLoadRating": 12.8,
+          "staticLoadRating": 20,
+          "_id": "6b2b7ce5324f26e15e0e7889"
+        },
+        {
+          "partNumber": "HK 2520",
+          "series": "HK Series",
+          "innerDiameter": 25,
+          "outerDiameter": 32,
+          "width": 20,
+          "dynamicLoadRating": 17.6,
+          "staticLoadRating": 30.5,
+          "_id": "6b2b7ce5324f26e15e0e788a"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "flat-roller-cages",
+      "applications": [
+        "Machine tool ways",
+        "Measuring equipment slides",
+        "Press tool dies"
+      ],
+      "categoryId": "needle-bearings",
+      "categoryName": "Needle Bearings",
+      "code": "FNRC",
+      "description": "Flat cage linear rolling elements used between precision machine slideways, delivering high accuracy and high load carrying capacity.",
+      "features": [
+        "High rigidity in flat profile",
+        "Smooth travel without backlash",
+        "Available in single and double row configurations"
+      ],
+      "image": "/assets/products/flat-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Linear Slideway Guidance",
+      "name": "Flat Needle Roller Cages",
+      "pdfFileName": "FLAT NEEDLE ROLLER CAGES_V2.pdf",
+      "pdfTitle": "KHS-LG Flat Needle Roller Cages Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1NWrpNZ0kb8Py4LCy7p25nRZrVfEExmh9/view?usp=sharing",
+      "series": [
+        "FF",
+        "FF..ZW (double row)"
+      ],
+      "short": "Precision flat needle roller guides for linear ways.",
+      "subcategoryId": "needle-bearings-sub",
+      "subcategoryName": "Needle Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "machined-type-needle-roller-bearings",
+      "applications": [
+        "Machine tool gearboxes",
+        "Construction machinery drives",
+        "Industrial printing cylinders"
+      ],
+      "categoryId": "needle-bearings",
+      "categoryName": "Needle Bearings",
+      "code": "MNRB",
+      "description": "Manufactured with high-rigidity machined outer rings and needle roller complements. Available with or without inner rings, combined needle-thrust units, and precision IR/LRT inner rings.",
+      "features": [
+        "High dynamic load ratings",
+        "Available with integral oil holes and grooves",
+        "Available with combined thrust & inner ring options"
+      ],
+      "image": "/assets/products/machined-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Compact Radial",
+      "name": "Machined Needle Roller Bearings",
+      "pdfFileName": "MACHINED NEEDLE ROLLER BEARINGS_V2.pdf",
+      "pdfTitle": "KHS-LG Machined Needle Roller Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1Hx3hJDXsRAidqsy8WdclZ21NLR2UF_fe/view?usp=sharing",
+      "series": [
+        "NK, NKS, NKI, NKIS",
+        "NA48, NA49, NA69, NA22",
+        "RNA48, RNA49, RNA69",
+        "BR, NAF, NJA, PNA, RPNA, TR",
+        "Combined: NKX, NKXR, NKIA, NKIB, NX, NKRX, ZARN",
+        "Inner rings: IR, LRT"
+      ],
+      "short": "High radial capacity in compact precision housings.",
+      "subcategoryId": "needle-bearings-sub",
+      "subcategoryName": "Needle Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "needle-roller-and-cage-assemblies",
+      "applications": [
+        "Automobile connecting rods & gearboxes",
+        "Motorcycle crankpins",
+        "Compressors & textile spindles"
+      ],
+      "categoryId": "needle-bearings",
+      "categoryName": "Needle Bearings",
+      "code": "NRCA",
+      "description": "Comprising precision needle rollers retained in lightweight synthetic resin or steel cages. Utilizes the shaft and housing bore as raceways for minimum radial space and maximum load capacity.",
+      "features": [
+        "Smallest radial section of all rolling bearings",
+        "High rotational speed capability",
+        "High load capacity in limited space"
+      ],
+      "image": "/assets/products/needle-roller-and-cage-assembly.webp",
+      "isActive": true,
+      "motion": "Minimal Cross-Section Radial",
+      "name": "Needle Roller and Cage Assemblies",
+      "pdfFileName": "MACHINED NEEDLE ROLLER BEARINGS_V2.pdf",
+      "pdfTitle": "KHS-LG Needle Roller Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1Hx3hJDXsRAidqsy8WdclZ21NLR2UF_fe/view?usp=sharing",
+      "series": [
+        "K"
+      ],
+      "short": "Low-section rolling elements for compact shaft arrangements.",
+      "subcategoryId": "needle-bearings-sub",
+      "subcategoryName": "Needle Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "thrust-needle-roller-bearings",
+      "applications": [
+        "Automotive automatic transmissions",
+        "Hydraulic pumps & motors",
+        "Variable displacement actuators"
+      ],
+      "categoryId": "needle-bearings",
+      "categoryName": "Needle Bearings",
+      "code": "TNRB",
+      "description": "Needle roller thrust assemblies and hardened raceway washers designed to fit in spaces no thicker than a conventional washer while supporting high axial thrust forces.",
+      "features": [
+        "Very compact axial section (from 2mm thickness)",
+        "High axial rigidity",
+        "Combined with AS/LS/NTA raceway washers"
+      ],
+      "image": "/assets/products/thrust-needle-roller-bearing.webp",
+      "isActive": true,
+      "motion": "High-Capacity Axial Thrust",
+      "name": "Thrust Needle Roller Bearings & Washers",
+      "pdfFileName": "Thrust needle roller bearings_V1 (1).pdf",
+      "pdfTitle": "KHS-LG Thrust Needle Roller Bearings & Washers Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1rcdtDTlqXtHR1HjtPBR0kKhea2pqgYRD/view?usp=sharing",
+      "series": [
+        "AXK",
+        "AS",
+        "LS",
+        "NTA"
+      ],
+      "short": "Compact axial-load support for constrained assemblies.",
+      "subcategoryId": "needle-bearings-sub",
+      "subcategoryName": "Needle Bearings",
+      "variants": [
+        {
+          "partNumber": "AXK 1528",
+          "series": "AXK Series",
+          "innerDiameter": 15,
+          "outerDiameter": 28,
+          "width": 2,
+          "dynamicLoadRating": 11.2,
+          "staticLoadRating": 33.5,
+          "_id": "6b2b7ce5324f26e15e0e7883"
+        },
+        {
+          "partNumber": "AXK 2035",
+          "series": "AXK Series",
+          "innerDiameter": 20,
+          "outerDiameter": 35,
+          "width": 2,
+          "dynamicLoadRating": 12.8,
+          "staticLoadRating": 45,
+          "_id": "6b2b7ce5324f26e15e0e7884"
+        },
+        {
+          "partNumber": "AXK 2542",
+          "series": "AXK Series",
+          "innerDiameter": 25,
+          "outerDiameter": 42,
+          "width": 2,
+          "dynamicLoadRating": 14.3,
+          "staticLoadRating": 57,
+          "_id": "6b2b7ce5324f26e15e0e7885"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "drawn-cup-needle-roller-clutches",
+      "applications": [
+        "Office copiers & paper feed rollers",
+        "Exercise equipment drives",
+        "Automotive auxiliary indexing"
+      ],
+      "categoryId": "one-way-clutches",
+      "categoryName": "One Way Clutches",
+      "code": "DCNC",
+      "description": "One-way clutches comprising a thin drawn cup outer ring with ramps and individually spring-loaded rollers, transmitting high torque in one direction while freewheeling in reverse.",
+      "features": [
+        "Very compact radial cross-section",
+        "Instantaneous backstop lockup with zero backlash",
+        "Available with integrated supporting needle bearings (HFL)"
+      ],
+      "image": "/assets/products/drawn-cup-needle-roller-clutch.webp",
+      "isActive": true,
+      "motion": "One-Way Overrunning & Indexing",
+      "name": "Drawn Cup Needle Roller Clutches",
+      "pdfFileName": "DRAWN CUP ROLLER CLUTCHES_V2.pdf",
+      "pdfTitle": "KHS-LG Drawn Cup Needle Roller Clutches Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing",
+      "series": [
+        "HF",
+        "HFL",
+        "RCB",
+        "RC"
+      ],
+      "short": "Compact one-way clutch assemblies for precision mechanisms.",
+      "subcategoryId": "one-way-clutches-sub",
+      "subcategoryName": "One Way Clutches",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "one-way-clutch",
+      "applications": [
+        "Bucket elevator backstops",
+        "Printing press indexing drives",
+        "Dual-motor drive overrunning"
+      ],
+      "categoryId": "one-way-clutches",
+      "categoryName": "One Way Clutches",
+      "code": "OWCB",
+      "description": "Industrial overrunning sprag and roller clutches engineered for backstopping elevators, indexing feed motions, and overrunning dual-motor drives.",
+      "features": [
+        "High torque capacity in standard bearing dimensions",
+        "Keyway mounting on shaft or housing",
+        "Reliable sprag & roller lockup mechanism"
+      ],
+      "image": "/assets/products/one-way-clutch.webp",
+      "isActive": true,
+      "motion": "Unidirectional Torque Transmission",
+      "name": "One Way Clutch Bearings",
+      "pdfFileName": "DRAWN CUP ROLLER CLUTCHES_V2.pdf",
+      "pdfTitle": "KHS-LG One Way Clutch Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/18Nx72MlYM_ElnRkhPK_qo8bEhOJbkZUl/view?usp=sharing",
+      "series": [
+        "CSK, NF, NFS, NSS, AS, BB",
+        "Sprag cages: DC, BW, BWC"
+      ],
+      "short": "Sprag and roller freewheels for backstopping and indexing.",
+      "subcategoryId": "one-way-clutches-sub",
+      "subcategoryName": "One Way Clutches",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "insert-bearings",
+      "applications": [
+        "Pillow block & flange unit replacements",
+        "Agricultural harvesters & disc harrows",
+        "Conveyor drive rollers"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "pillow-blocks-housings",
+      "categoryName": "Pillow Blocks & Housings",
+      "code": "INS",
+      "description": "Ready-to-mount spherical outer diameter insert ball bearings with set-screw, eccentric collar, or adapter sleeve locking, engineered for replacement in pillow blocks and agricultural equipment.",
+      "features": [
+        "Spherical outer ring compensates for misalignment",
+        "Set-screw, eccentric locking collar, or adapter sleeve",
+        "Heavy-duty agricultural seal options"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1sKb7I6_cmGIrSkOKH89BZGqVSRw3MT4p",
+      "isActive": true,
+      "motion": "Self-Aligning Insert Support",
+      "name": "Insert Bearings",
+      "pdfFileName": "Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf",
+      "pdfTitle": "KHS-LG Insert Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "UC",
+        "UK",
+        "SA",
+        "UCX",
+        "SB",
+        "17262 / 17263 series",
+        "CS",
+        "CSB",
+        "YEL",
+        "203 KRR (agricultural)"
+      ],
+      "short": "Spherical-OD insert ball bearings for mounted housings and ag machinery.",
+      "subcategoryId": "pillow-blocks-housings-sub",
+      "subcategoryName": "Pillow Blocks & Housings",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "pillow-block-bearings",
+      "applications": [
+        "Agricultural conveyors & harvesting equipment",
+        "Mining conveyor pulleys",
+        "Food processing lines"
+      ],
+      "categoryId": "pillow-blocks-housings",
+      "categoryName": "Pillow Blocks & Housings",
+      "code": "PBB",
+      "description": "Precision insert ball bearings pre-mounted in rigid cast iron, pressed steel, or ductile iron housings. Features self-aligning spherical seating and double-lip flingers.",
+      "features": [
+        "Self-aligning spherical insert",
+        "Set-screw, adapter sleeve, or eccentric locking collar",
+        "Pre-lubricated with grease fitting"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/11C1YC_hy3F9zVK5BTUBnjgyLe7XZUMMt",
+      "isActive": true,
+      "motion": "Mounted Shaft Support",
+      "name": "Pillow Block Bearings",
+      "pdfFileName": "Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf",
+      "pdfTitle": "KHS-LG Pillow Block Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing",
+      "series": [
+        "UCP, UCF, UCFL, UCT",
+        "KFL / UFL miniature flange units",
+        "UCFC, UCPA, UKP",
+        "SBPFL pressed steel flange",
+        "UCFB, UCPH, UKF, KP/UP",
+        "BLF, SBPP, UCFA, NANFL",
+        "SAFCT, SALF, UCECH, UCHA, UCHB",
+        "UCTX heavy take-up, UKFC, YCJ"
+      ],
+      "short": "Mounted bearing units for dependable shaft support.",
+      "subcategoryId": "pillow-blocks-housings-sub",
+      "subcategoryName": "Pillow Blocks & Housings",
+      "variants": [
+        {
+          "partNumber": "UCP 204",
+          "series": "UCP Series",
+          "innerDiameter": 20,
+          "outerDiameter": 127,
+          "width": 31,
+          "dynamicLoadRating": 12.8,
+          "staticLoadRating": 6.65,
+          "_id": "6b2b7ce6324f26e15e0e78a2"
+        },
+        {
+          "partNumber": "UCP 205",
+          "series": "UCP Series",
+          "innerDiameter": 25,
+          "outerDiameter": 140,
+          "width": 34,
+          "dynamicLoadRating": 14,
+          "staticLoadRating": 7.88,
+          "_id": "6b2b7ce6324f26e15e0e78a3"
+        },
+        {
+          "partNumber": "UCP 206",
+          "series": "UCP Series",
+          "innerDiameter": 30,
+          "outerDiameter": 165,
+          "width": 38,
+          "dynamicLoadRating": 19.5,
+          "staticLoadRating": 11.3,
+          "_id": "6b2b7ce6324f26e15e0e78a4"
+        },
+        {
+          "partNumber": "UCP 207",
+          "series": "UCP Series",
+          "innerDiameter": 35,
+          "outerDiameter": 167,
+          "width": 43,
+          "dynamicLoadRating": 25.7,
+          "staticLoadRating": 15.3,
+          "_id": "6b2b7ce6324f26e15e0e78a5"
+        },
+        {
+          "partNumber": "UCP 208",
+          "series": "UCP Series",
+          "innerDiameter": 40,
+          "outerDiameter": 184,
+          "width": 49,
+          "dynamicLoadRating": 29.1,
+          "staticLoadRating": 17.8,
+          "_id": "6b2b7ce6324f26e15e0e78a6"
+        },
+        {
+          "partNumber": "UCF 204",
+          "series": "UCF Series",
+          "innerDiameter": 20,
+          "outerDiameter": 86,
+          "width": 33,
+          "dynamicLoadRating": 12.8,
+          "staticLoadRating": 6.65,
+          "_id": "6b2b7ce6324f26e15e0e78a7"
+        },
+        {
+          "partNumber": "UCF 205",
+          "series": "UCF Series",
+          "innerDiameter": 25,
+          "outerDiameter": 95,
+          "width": 36,
+          "dynamicLoadRating": 14,
+          "staticLoadRating": 7.88,
+          "_id": "6b2b7ce6324f26e15e0e78a8"
+        },
+        {
+          "partNumber": "UCFL 205",
+          "series": "UCFL Series",
+          "innerDiameter": 25,
+          "outerDiameter": 130,
+          "width": 36,
+          "dynamicLoadRating": 14,
+          "staticLoadRating": 7.88,
+          "_id": "6b2b7ce6324f26e15e0e78a9"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "thermoplastic-body-pillow-block-bearings",
+      "applications": [
+        "Food & beverage bottling lines",
+        "Pharmaceutical packaging equipment",
+        "Chemical & washdown conveyors"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "categoryId": "pillow-blocks-housings",
+      "categoryName": "Pillow Blocks & Housings",
+      "code": "TPBB",
+      "description": "Lightweight, corrosion-resistant PBT thermoplastic housings fitted with stainless steel or chrome steel insert bearings for food processing, beverage, chemical, and washdown machinery.",
+      "features": [
+        "Washdown and chemical resistant thermoplastic body",
+        "Smooth crevice-free hygienic housing profile",
+        "Available in UCP pillow block and UCF flange units"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1iiqJooorPd1I2xdH5eaRV82VMymBTeE1",
+      "isActive": true,
+      "motion": "Corrosion-Resistant Mounted Support",
+      "name": "Thermoplastic Body Pillow Block Bearings",
+      "pdfFileName": "Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf",
+      "pdfTitle": "KHS-LG Thermoplastic Body Pillow Block Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "UCF",
+        "UCP"
+      ],
+      "short": "Corrosion-proof thermoplastic housings for washdown & food lines.",
+      "subcategoryId": "pillow-blocks-housings-sub",
+      "subcategoryName": "Pillow Blocks & Housings",
+      "variants": [],
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "heavy-duty-pillow-block-bearings",
+      "applications": [
+        "Quarry stone crushers",
+        "Heavy conveyors & material handling",
+        "Heavy industrial blowers"
+      ],
+      "categoryId": "pillow-blocks-housings",
+      "categoryName": "Pillow Blocks & Housings",
+      "code": "XLF",
+      "description": "XLF heavy-duty pillow block and flanged bearing units engineered for high shock loads, heavy shaft forces, and harsh industrial environments.",
+      "features": [
+        "Reinforced XLF heavy-duty housing construction",
+        "Heavy-duty UC insert with triple-lip sealing",
+        "High static and dynamic load rating"
+      ],
+      "image": "/assets/products/heavy-duty-pillow-block-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy-Duty Shaft Support",
+      "name": "XLF Heavy Duty Pillow Block Bearings",
+      "pdfFileName": "Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf",
+      "pdfTitle": "KHS-LG XLF Heavy Duty Pillow Block Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1GP5PrTNCLKtPcC8dfLrTecLtBIsPESo7/view?usp=sharing",
+      "series": [
+        "XLF: UCP, UCF, UCFL, UCFC, UCT",
+        "UC insert",
+        "XLF housings"
+      ],
+      "short": "XLF series heavy-duty mounted units for severe industrial loads.",
+      "subcategoryId": "pillow-blocks-housings-sub",
+      "subcategoryName": "Pillow Blocks & Housings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "radial-spherical-plain-bearings",
+      "applications": [
+        "Hydraulic cylinder rod eyes",
+        "Excavator bucket pivots",
+        "Bridge and building expansion bearings"
+      ],
+      "categoryId": "rod-ends-spherical-bearings",
+      "categoryName": "Rod Ends & Spherical Bearings",
+      "code": "RSPB",
+      "description": "Spherical plain bearings with spherical contact surfaces on inner and outer rings, engineered to carry heavy radial and multi-directional tilting forces in industrial hinges and cylinders.",
+      "features": [
+        "Very high static and dynamic load capacity",
+        "Steel/Steel and Maintenance-free PTFE types",
+        "Angular tilt compensation up to 15°"
+      ],
+      "image": "/assets/products/radial-spherical-plain-bearing.webp",
+      "isActive": true,
+      "motion": "Multi-Axis Tilting & Oscillation",
+      "name": "Radial Spherical Plain Bearings",
+      "pdfFileName": "RADIAL SPHERICAL PLAIN BEARING.pdf",
+      "pdfTitle": "KHS-LG Radial Spherical Plain Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1MWAVlvysOf0Fblppr5-85W5Iqo9uH88u/view?usp=sharing",
+      "series": [
+        "GE",
+        "SBB",
+        "PB",
+        "GEZ",
+        "GEG",
+        "GK",
+        "GES",
+        "GF",
+        "SPB"
+      ],
+      "short": "Plain spherical motion for heavy alignment and oscillating loads.",
+      "subcategoryId": "rod-ends-spherical-bearings-sub",
+      "subcategoryName": "Rod Ends & Spherical Bearings",
+      "variants": [
+        {
+          "partNumber": "GE 10 ES",
+          "series": "GE Series",
+          "innerDiameter": 10,
+          "outerDiameter": 19,
+          "width": 9,
+          "dynamicLoadRating": 10.6,
+          "staticLoadRating": 53,
+          "_id": "6b2b7ce6324f26e15e0e7898"
+        },
+        {
+          "partNumber": "GE 12 ES",
+          "series": "GE Series",
+          "innerDiameter": 12,
+          "outerDiameter": 22,
+          "width": 10,
+          "dynamicLoadRating": 14,
+          "staticLoadRating": 70,
+          "_id": "6b2b7ce6324f26e15e0e7899"
+        },
+        {
+          "partNumber": "GE 15 ES",
+          "series": "GE Series",
+          "innerDiameter": 15,
+          "outerDiameter": 26,
+          "width": 12,
+          "dynamicLoadRating": 22.4,
+          "staticLoadRating": 112,
+          "_id": "6b2b7ce6324f26e15e0e789a"
+        },
+        {
+          "partNumber": "GE 17 ES",
+          "series": "GE Series",
+          "innerDiameter": 17,
+          "outerDiameter": 30,
+          "width": 14,
+          "dynamicLoadRating": 30,
+          "staticLoadRating": 146,
+          "_id": "6b2b7ce6324f26e15e0e789b"
+        },
+        {
+          "partNumber": "GE 20 ES",
+          "series": "GE Series",
+          "innerDiameter": 20,
+          "outerDiameter": 35,
+          "width": 16,
+          "dynamicLoadRating": 48,
+          "staticLoadRating": 240,
+          "_id": "6b2b7ce6324f26e15e0e789c"
+        },
+        {
+          "partNumber": "GE 25 ES",
+          "series": "GE Series",
+          "innerDiameter": 25,
+          "outerDiameter": 42,
+          "width": 20,
+          "dynamicLoadRating": 62,
+          "staticLoadRating": 310,
+          "_id": "6b2b7ce6324f26e15e0e789d"
+        },
+        {
+          "partNumber": "GE 30 ES",
+          "series": "GE Series",
+          "innerDiameter": 30,
+          "outerDiameter": 47,
+          "width": 22,
+          "dynamicLoadRating": 80,
+          "staticLoadRating": 400,
+          "_id": "6b2b7ce6324f26e15e0e789e"
+        },
+        {
+          "partNumber": "GE 35 ES",
+          "series": "GE Series",
+          "innerDiameter": 35,
+          "outerDiameter": 55,
+          "width": 25,
+          "dynamicLoadRating": 100,
+          "staticLoadRating": 500,
+          "_id": "6b2b7ce6324f26e15e0e789f"
+        },
+        {
+          "partNumber": "GE 40 ES",
+          "series": "GE Series",
+          "innerDiameter": 40,
+          "outerDiameter": 62,
+          "width": 28,
+          "dynamicLoadRating": 125,
+          "staticLoadRating": 620,
+          "_id": "6b2b7ce6324f26e15e0e78a0"
+        },
+        {
+          "partNumber": "GE 50 ES",
+          "series": "GE Series",
+          "innerDiameter": 50,
+          "outerDiameter": 75,
+          "width": 35,
+          "dynamicLoadRating": 200,
+          "staticLoadRating": 1000,
+          "_id": "6b2b7ce6324f26e15e0e78a1"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "rod-end-bearings",
+      "applications": [
+        "Automotive steering & suspension linkages",
+        "Pneumatic cylinder clevis ends",
+        "Agricultural machinery links"
+      ],
+      "categoryId": "rod-ends-spherical-bearings",
+      "categoryName": "Rod Ends & Spherical Bearings",
+      "code": "REB",
+      "description": "Comprising a spherical plain bearing eye integrated into a male or female threaded housing shank. Ideal for steering linkages, control rods, and articulating mechanisms.",
+      "features": [
+        "Available in male and female threads (metric and inch)",
+        "Steel-on-steel or maintenance-free PTFE lined",
+        "Withstands alternating shock loads"
+      ],
+      "image": "/assets/products/rod-end-bearing.webp",
+      "isActive": true,
+      "motion": "Spherical Oscillation",
+      "name": "Rod End Bearings",
+      "pdfFileName": "ROD-END-Bearings_V2.pdf",
+      "pdfTitle": "KHS-LG Rod Ends & Spherical Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/19h-_N5QV7MEBg0lyTCi29Ii3MmDxzsVp/view?usp=sharing",
+      "series": [
+        "PHS, POS, SI, SA",
+        "SIL, SAL, SIA, LHSA",
+        "GAR, GAL, GIR, GIL, GIHNK, SIGEW",
+        "SQ (ball joints)",
+        "Inch PHS / POS"
+      ],
+      "short": "Articulating linkage solutions for controlled mechanical motion.",
+      "subcategoryId": "rod-ends-spherical-bearings-sub",
+      "subcategoryName": "Rod Ends & Spherical Bearings",
+      "variants": [
+        {
+          "partNumber": "SI 5 T/K",
+          "series": "SI Series",
+          "innerDiameter": 5,
+          "outerDiameter": 18,
+          "width": 8,
+          "dynamicLoadRating": 3.25,
+          "staticLoadRating": 5.7,
+          "_id": "6b2b7ce5324f26e15e0e788b"
+        },
+        {
+          "partNumber": "SI 6 T/K",
+          "series": "SI Series",
+          "innerDiameter": 6,
+          "outerDiameter": 20,
+          "width": 9,
+          "dynamicLoadRating": 4.3,
+          "staticLoadRating": 7.2,
+          "_id": "6b2b7ce5324f26e15e0e788c"
+        },
+        {
+          "partNumber": "SI 8 T/K",
+          "series": "SI Series",
+          "innerDiameter": 8,
+          "outerDiameter": 24,
+          "width": 12,
+          "dynamicLoadRating": 7.2,
+          "staticLoadRating": 11.6,
+          "_id": "6b2b7ce5324f26e15e0e788d"
+        },
+        {
+          "partNumber": "SI 10 T/K",
+          "series": "SI Series",
+          "innerDiameter": 10,
+          "outerDiameter": 28,
+          "width": 14,
+          "dynamicLoadRating": 10,
+          "staticLoadRating": 14.5,
+          "_id": "6b2b7ce5324f26e15e0e788e"
+        },
+        {
+          "partNumber": "SI 12 T/K",
+          "series": "SI Series",
+          "innerDiameter": 12,
+          "outerDiameter": 32,
+          "width": 16,
+          "dynamicLoadRating": 13.5,
+          "staticLoadRating": 17,
+          "_id": "6b2b7ce5324f26e15e0e788f"
+        },
+        {
+          "partNumber": "SI 16 T/K",
+          "series": "SI Series",
+          "innerDiameter": 16,
+          "outerDiameter": 42,
+          "width": 21,
+          "dynamicLoadRating": 21.5,
+          "staticLoadRating": 28.5,
+          "_id": "6b2b7ce5324f26e15e0e7890"
+        },
+        {
+          "partNumber": "SI 20 T/K",
+          "series": "SI Series",
+          "innerDiameter": 20,
+          "outerDiameter": 50,
+          "width": 25,
+          "dynamicLoadRating": 31.5,
+          "staticLoadRating": 42.5,
+          "_id": "6b2b7ce5324f26e15e0e7891"
+        },
+        {
+          "partNumber": "SA 6 T/K",
+          "series": "SA Series",
+          "innerDiameter": 6,
+          "outerDiameter": 20,
+          "width": 9,
+          "dynamicLoadRating": 4.3,
+          "staticLoadRating": 6,
+          "_id": "6b2b7ce5324f26e15e0e7892"
+        },
+        {
+          "partNumber": "SA 8 T/K",
+          "series": "SA Series",
+          "innerDiameter": 8,
+          "outerDiameter": 24,
+          "width": 12,
+          "dynamicLoadRating": 7.2,
+          "staticLoadRating": 9.8,
+          "_id": "6b2b7ce5324f26e15e0e7893"
+        },
+        {
+          "partNumber": "SA 10 T/K",
+          "series": "SA Series",
+          "innerDiameter": 10,
+          "outerDiameter": 28,
+          "width": 14,
+          "dynamicLoadRating": 10,
+          "staticLoadRating": 13,
+          "_id": "6b2b7ce5324f26e15e0e7894"
+        },
+        {
+          "partNumber": "SA 12 T/K",
+          "series": "SA Series",
+          "innerDiameter": 12,
+          "outerDiameter": 32,
+          "width": 16,
+          "dynamicLoadRating": 13.5,
+          "staticLoadRating": 17,
+          "_id": "6b2b7ce5324f26e15e0e7895"
+        },
+        {
+          "partNumber": "SA 16 T/K",
+          "series": "SA Series",
+          "innerDiameter": 16,
+          "outerDiameter": 42,
+          "width": 21,
+          "dynamicLoadRating": 21.5,
+          "staticLoadRating": 28.5,
+          "_id": "6b2b7ce5324f26e15e0e7896"
+        },
+        {
+          "partNumber": "SA 20 T/K",
+          "series": "SA Series",
+          "innerDiameter": 20,
+          "outerDiameter": 50,
+          "width": 25,
+          "dynamicLoadRating": 31.5,
+          "staticLoadRating": 42.5,
+          "_id": "6b2b7ce5324f26e15e0e7897"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "cylindrical-roller-bearings",
+      "applications": [
+        "Heavy electric traction motors",
+        "Industrial power transmissions",
+        "Machine tool drives"
+      ],
+      "categoryId": "roller-bearings",
+      "categoryName": "Roller Bearings",
+      "code": "CRB",
+      "description": "Featuring modified line contact between cylindrical rollers and raceways, these bearings provide maximum radial capacity and high-speed capability in electric motors and gear transmissions.",
+      "features": [
+        "Line contact for extreme radial capacity",
+        "Accommodates axial shaft expansion in NU/N types",
+        "High rigidity under dynamic load"
+      ],
+      "image": "/assets/products/cylindrical-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Radial",
+      "name": "Cylindrical Roller Bearings",
+      "pdfFileName": "CRB_V7.pdf",
+      "pdfTitle": "KHS-LG Cylindrical Roller Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/19ONQ5qq-HcOjY2T0rZxWWCmMoKknELE2/view?usp=sharing",
+      "series": [
+        "NU, NJ, N, NUP, NCL, RN (10, 2, 22, 23, 29, 3, 30, 33, 4 series)",
+        "NN, NNF, SL01, SL04, SL18 (double row / full complement)"
+      ],
+      "short": "High radial capacity through line contact.",
+      "subcategoryId": "roller-bearings-sub",
+      "subcategoryName": "Roller Bearings",
+      "variants": [
+        {
+          "partNumber": "NJ204ECP3",
+          "series": "NJ Series",
+          "innerDiameter": 20,
+          "outerDiameter": 47,
+          "width": 14,
+          "dynamicLoadRating": 32,
+          "staticLoadRating": 23,
+          "_id": "6b2b7ce4324f26e15e0e786e"
+        },
+        {
+          "partNumber": "NJ304E",
+          "series": "NJ Series",
+          "innerDiameter": 20,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 34,
+          "staticLoadRating": 27,
+          "_id": "6b2b7ce4324f26e15e0e786f"
+        },
+        {
+          "partNumber": "NU205E",
+          "series": "NU Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 33,
+          "staticLoadRating": 28,
+          "_id": "6b2b7ce4324f26e15e0e7870"
+        },
+        {
+          "partNumber": "NJ205E",
+          "series": "NJ Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 36,
+          "staticLoadRating": 27,
+          "_id": "6b2b7ce4324f26e15e0e7871"
+        },
+        {
+          "partNumber": "NUP205E",
+          "series": "NUP Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 15,
+          "dynamicLoadRating": 33,
+          "staticLoadRating": 28,
+          "_id": "6b2b7ce4324f26e15e0e7872"
+        },
+        {
+          "partNumber": "NJ2205E",
+          "series": "NJ Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 18,
+          "dynamicLoadRating": 32,
+          "staticLoadRating": 30,
+          "_id": "6b2b7ce4324f26e15e0e7873"
+        },
+        {
+          "partNumber": "NJ305E",
+          "series": "NJ Series",
+          "innerDiameter": 25,
+          "outerDiameter": 62,
+          "width": 17,
+          "dynamicLoadRating": 46,
+          "staticLoadRating": 38,
+          "_id": "6b2b7ce4324f26e15e0e7874"
+        },
+        {
+          "partNumber": "NU305E",
+          "series": "NU Series",
+          "innerDiameter": 25,
+          "outerDiameter": 62,
+          "width": 17,
+          "dynamicLoadRating": 44,
+          "staticLoadRating": 36,
+          "_id": "6b2b7ce4324f26e15e0e7875"
+        },
+        {
+          "partNumber": "NJ206E",
+          "series": "NJ Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 16,
+          "dynamicLoadRating": 43.5,
+          "staticLoadRating": 37,
+          "_id": "6b2b7ce4324f26e15e0e7876"
+        },
+        {
+          "partNumber": "NU206E",
+          "series": "NU Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 16,
+          "dynamicLoadRating": 43.5,
+          "staticLoadRating": 37,
+          "_id": "6b2b7ce4324f26e15e0e7877"
+        },
+        {
+          "partNumber": "NJ306E",
+          "series": "NJ Series",
+          "innerDiameter": 30,
+          "outerDiameter": 72,
+          "width": 19,
+          "dynamicLoadRating": 59,
+          "staticLoadRating": 50,
+          "_id": "6b2b7ce4324f26e15e0e7878"
+        },
+        {
+          "partNumber": "NJ208E",
+          "series": "NJ Series",
+          "innerDiameter": 40,
+          "outerDiameter": 80,
+          "width": 18,
+          "dynamicLoadRating": 63,
+          "staticLoadRating": 56,
+          "_id": "6b2b7ce4324f26e15e0e7879"
+        },
+        {
+          "partNumber": "NU308E",
+          "series": "NU Series",
+          "innerDiameter": 40,
+          "outerDiameter": 90,
+          "width": 23,
+          "dynamicLoadRating": 88,
+          "staticLoadRating": 78,
+          "_id": "6b2b7ce4324f26e15e0e787a"
+        },
+        {
+          "partNumber": "NJ210E",
+          "series": "NJ Series",
+          "innerDiameter": 50,
+          "outerDiameter": 90,
+          "width": 20,
+          "dynamicLoadRating": 72,
+          "staticLoadRating": 68,
+          "_id": "6b2b7ce4324f26e15e0e787b"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "cylindrical-roller-thrust-bearings",
+      "applications": [
+        "Extruder gearboxes",
+        "Drilling rigs",
+        "Oil & gas swivel heads"
+      ],
+      "categoryId": "roller-bearings",
+      "categoryName": "Roller Bearings",
+      "code": "CRTB",
+      "description": "Comprising cylindrical roller cage assemblies and shaft/housing washers, designed for assemblies with heavy one-directional axial forces and minimal axial envelope space.",
+      "features": [
+        "Exceptional axial rigidity",
+        "Compact axial footprint",
+        "Precision machined cages"
+      ],
+      "image": "/assets/products/cylindrical-roller-thrust-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Axial Thrust",
+      "name": "Cylindrical Roller Thrust Bearings",
+      "pdfFileName": "Cylindrical Roller Thrust Bearing_V6.pdf",
+      "pdfTitle": "KHS-LG Cylindrical Roller Thrust Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1wxUPyB9dqmJ8PQAEICGHj5sk7ZkCs8rm/view?usp=sharing",
+      "series": [
+        "811 (complete bearing, cage & roller assembly, shaft & housing washer)",
+        "812 (complete bearing, cage & roller assembly, shaft & housing washer)"
+      ],
+      "short": "High axial load carrying capacity with high rigidity.",
+      "subcategoryId": "roller-bearings-sub",
+      "subcategoryName": "Roller Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "spherical-roller-bearings",
+      "applications": [
+        "Cement kilns & ball mills",
+        "Steel rolling mills & continuous casters",
+        "Vibrating screens & crushers"
+      ],
+      "categoryId": "roller-bearings",
+      "categoryName": "Roller Bearings",
+      "code": "SRB",
+      "description": "Spherical roller bearings accommodate heavy radial and axial loads with inherent self-alignment, forgiving severe shaft deflection and housing misalignment in steel mills, cement plants, and vibratory screens.",
+      "features": [
+        "Inherent self-alignment up to 2°",
+        "High dynamic load rating for shock environments",
+        "Available with brass (MB) or pressed steel (CC) cages"
+      ],
+      "image": "/assets/products/spherical-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Self-Aligning Heavy Load",
+      "name": "Spherical Roller Bearings",
+      "pdfFileName": "SRB_V3.pdf",
+      "pdfTitle": "KHS-LG Spherical Roller Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/10QIf-QatdL28s90RiswOqehk4GpCGtna/view?usp=sharing",
+      "series": [
+        "222 series",
+        "223 series",
+        "230 series",
+        "232 series",
+        "231 series",
+        "240 series",
+        "213 series",
+        "241 series"
+      ],
+      "short": "Self-aligning heavy-duty motion under harsh conditions.",
+      "subcategoryId": "roller-bearings-sub",
+      "subcategoryName": "Roller Bearings",
+      "variants": [
+        {
+          "partNumber": "22205E",
+          "series": "22200 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 18,
+          "dynamicLoadRating": 48.5,
+          "staticLoadRating": 44,
+          "_id": "6b2b7ce4324f26e15e0e7866"
+        },
+        {
+          "partNumber": "22206E",
+          "series": "22200 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 20,
+          "dynamicLoadRating": 65.5,
+          "staticLoadRating": 60,
+          "_id": "6b2b7ce4324f26e15e0e7867"
+        },
+        {
+          "partNumber": "22207E",
+          "series": "22200 Series",
+          "innerDiameter": 35,
+          "outerDiameter": 72,
+          "width": 23,
+          "dynamicLoadRating": 86.5,
+          "staticLoadRating": 83,
+          "_id": "6b2b7ce4324f26e15e0e7868"
+        },
+        {
+          "partNumber": "22208E",
+          "series": "22200 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 80,
+          "width": 23,
+          "dynamicLoadRating": 96.5,
+          "staticLoadRating": 90,
+          "_id": "6b2b7ce4324f26e15e0e7869"
+        },
+        {
+          "partNumber": "22209E",
+          "series": "22200 Series",
+          "innerDiameter": 45,
+          "outerDiameter": 85,
+          "width": 23,
+          "dynamicLoadRating": 102,
+          "staticLoadRating": 98,
+          "_id": "6b2b7ce4324f26e15e0e786a"
+        },
+        {
+          "partNumber": "22210E",
+          "series": "22200 Series",
+          "innerDiameter": 50,
+          "outerDiameter": 90,
+          "width": 23,
+          "dynamicLoadRating": 108,
+          "staticLoadRating": 108,
+          "_id": "6b2b7ce4324f26e15e0e786b"
+        },
+        {
+          "partNumber": "22308E",
+          "series": "22300 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 90,
+          "width": 33,
+          "dynamicLoadRating": 148,
+          "staticLoadRating": 140,
+          "_id": "6b2b7ce4324f26e15e0e786c"
+        },
+        {
+          "partNumber": "22310E",
+          "series": "22300 Series",
+          "innerDiameter": 50,
+          "outerDiameter": 110,
+          "width": 40,
+          "dynamicLoadRating": 216,
+          "staticLoadRating": 212,
+          "_id": "6b2b7ce4324f26e15e0e786d"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "spherical-roller-thrust-bearings",
+      "applications": [
+        "Hydroelectric generators",
+        "Marine thrusters",
+        "Pulverizer mills"
+      ],
+      "categoryId": "roller-bearings",
+      "categoryName": "Roller Bearings",
+      "code": "SRTB",
+      "description": "Barrel-shaped rollers inclined relative to the bearing axis allow these bearings to support very high axial loads alongside moderate simultaneous radial loads, accommodating shaft deflection.",
+      "features": [
+        "Self-aligning spherical raceway",
+        "Simultaneous heavy axial and radial load capacity",
+        "Oil-lubricated high-reliability designs"
+      ],
+      "image": "/assets/products/spherical-roller-thrust-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Axial & Radial",
+      "name": "Spherical Roller Thrust Bearings",
+      "pdfFileName": "Spherical Roller Thrust Bearing_V3.pdf",
+      "pdfTitle": "KHS-LG Spherical Roller Thrust Bearings Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/11315zprBTocPdC4hK8HzAAnM7P6oSMsi/view?usp=sharing",
+      "series": [
+        "293",
+        "294"
+      ],
+      "short": "Heavy axial load with self-aligning capability.",
+      "subcategoryId": "roller-bearings-sub",
+      "subcategoryName": "Roller Bearings",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "taper-roller-bearings",
+      "applications": [
+        "Automobile wheel hubs & axles",
+        "Heavy industrial gearboxes",
+        "Mining machinery"
+      ],
+      "categoryId": "roller-bearings",
+      "categoryName": "Roller Bearings",
+      "code": "TRB",
+      "description": "Taper roller bearings use tapered rollers running on conical raceways to carry combined radial and thrust loads. A core solution for automotive wheel hubs, differentials, and industrial gearboxes.",
+      "features": [
+        "Separable cone and cup design",
+        "Carries heavy simultaneous radial & thrust loads",
+        "Available in metric and inch sizes"
+      ],
+      "image": "/assets/products/taper-roller-bearing.webp",
+      "isActive": true,
+      "motion": "Combined Heavy Load",
+      "name": "Taper Roller Bearings",
+      "pdfFileName": "TRB_V4.pdf",
+      "pdfTitle": "KHS-LG Taper Roller Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/17jS8fVNbbfaFIx7wLd1mO0N9Yx3wk-Ce/view?usp=sharing",
+      "series": [
+        "320 series",
+        "322 series",
+        "302 series",
+        "303 series",
+        "330 series",
+        "331 series",
+        "329 series",
+        "332 series",
+        "313 series",
+        "323 series",
+        "Inch (cone / cup)"
+      ],
+      "short": "Combined radial and axial loads in one robust geometry.",
+      "subcategoryId": "roller-bearings-sub",
+      "subcategoryName": "Roller Bearings",
+      "variants": [
+        {
+          "partNumber": "30204",
+          "series": "30200 Series",
+          "innerDiameter": 20,
+          "outerDiameter": 47,
+          "width": 15.25,
+          "dynamicLoadRating": 27.5,
+          "staticLoadRating": 27,
+          "_id": "6b2b7ce3324f26e15e0e785b"
+        },
+        {
+          "partNumber": "30205",
+          "series": "30200 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 16.25,
+          "dynamicLoadRating": 31.9,
+          "staticLoadRating": 33.5,
+          "_id": "6b2b7ce3324f26e15e0e785c"
+        },
+        {
+          "partNumber": "32005X",
+          "series": "32000 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 47,
+          "width": 15,
+          "dynamicLoadRating": 26.4,
+          "staticLoadRating": 29,
+          "_id": "6b2b7ce3324f26e15e0e785d"
+        },
+        {
+          "partNumber": "32205",
+          "series": "32200 Series",
+          "innerDiameter": 25,
+          "outerDiameter": 52,
+          "width": 19.25,
+          "dynamicLoadRating": 38,
+          "staticLoadRating": 41.5,
+          "_id": "6b2b7ce3324f26e15e0e785e"
+        },
+        {
+          "partNumber": "30206",
+          "series": "30200 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 17.25,
+          "dynamicLoadRating": 43.5,
+          "staticLoadRating": 45,
+          "_id": "6b2b7ce3324f26e15e0e785f"
+        },
+        {
+          "partNumber": "32006X",
+          "series": "32000 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 55,
+          "width": 17,
+          "dynamicLoadRating": 35.8,
+          "staticLoadRating": 42.5,
+          "_id": "6b2b7ce3324f26e15e0e7860"
+        },
+        {
+          "partNumber": "32206",
+          "series": "32200 Series",
+          "innerDiameter": 30,
+          "outerDiameter": 62,
+          "width": 21.25,
+          "dynamicLoadRating": 52.8,
+          "staticLoadRating": 57,
+          "_id": "6b2b7ce3324f26e15e0e7861"
+        },
+        {
+          "partNumber": "30207",
+          "series": "30200 Series",
+          "innerDiameter": 35,
+          "outerDiameter": 72,
+          "width": 18.25,
+          "dynamicLoadRating": 55,
+          "staticLoadRating": 58.5,
+          "_id": "6b2b7ce3324f26e15e0e7862"
+        },
+        {
+          "partNumber": "30208",
+          "series": "30200 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 80,
+          "width": 19.75,
+          "dynamicLoadRating": 63.8,
+          "staticLoadRating": 71,
+          "_id": "6b2b7ce3324f26e15e0e7863"
+        },
+        {
+          "partNumber": "32208",
+          "series": "32200 Series",
+          "innerDiameter": 40,
+          "outerDiameter": 80,
+          "width": 24.75,
+          "dynamicLoadRating": 80.9,
+          "staticLoadRating": 93,
+          "_id": "6b2b7ce3324f26e15e0e7864"
+        },
+        {
+          "partNumber": "30210",
+          "series": "30200 Series",
+          "innerDiameter": 50,
+          "outerDiameter": 90,
+          "width": 21.75,
+          "dynamicLoadRating": 78.1,
+          "staticLoadRating": 91.5,
+          "_id": "6b2b7ce3324f26e15e0e7865"
+        }
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "stieber-dc-series",
+      "applications": [
+        "Helicopter Drives",
+        "Automotive Automatic Transmissions",
+        "High-Speed Starters",
+        "Special Reducers"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-industrial-backstops",
+      "categoryName": "Industrial Freewheels & Backstops",
+      "code": "DC 22 to 240",
+      "description": "STIEBER DC is a sprag type freewheel cage without inner or outer races. It must be installed in a design providing races, bearing support for axial and radial loads, and lubrication.",
+      "features": [
+        "Ultra-compact design utilizing customer parts as races",
+        "Highest torque capacity per unit space",
+        "Precision sprag contour geometry"
+      ],
+      "image": "/assets/products/permaglide-dry-bush.webp",
+      "isActive": true,
+      "motion": "Integrated Sprag Transmission",
+      "name": "DC Series Sprag Cages",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "DC 22",
+        "DC 38",
+        "DC 49",
+        "DC 72",
+        "DC 100 to 240"
+      ],
+      "short": "Sprag cage element without inner or outer rings for custom machine integration.",
+      "subcategoryId": "stieber-backstops-sub",
+      "subcategoryName": "Heavy Duty Backstops & Sprag Elements",
+      "variants": []
+    },
+    {
+      "id": "stieber-gfr-rsbw-backstops",
+      "applications": [
+        "Inclined Belt Conveyors",
+        "Bucket Elevators",
+        "Mining Conveyors",
+        "Pumping Stations"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-industrial-backstops",
+      "categoryName": "Industrial Freewheels & Backstops",
+      "code": "GFR / RSBW",
+      "description": "STIEBER GFR and RSBW are roller type freewheels, bearing supported using two 160.. series bearings. Enclosed units engineered to prevent reverse runaway of heavy inclined conveyors and bucket elevators.",
+      "features": [
+        "Instantaneous automatic reverse locking",
+        "Massive torque capabilities up to 50,000 Nm",
+        "Oil lubricated sealed housings"
+      ],
+      "image": "/assets/products/one-way-clutch-bearing.webp",
+      "isActive": true,
+      "motion": "Heavy Safety Backstopping",
+      "name": "GFR & RSBW Heavy Duty Backstops",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "GFR 12 to 150",
+        "GFR..F1F2",
+        "RSBW 20 to 90"
+      ],
+      "short": "High-torque backstop clutches preventing reverse rotation on inclined conveyors and bucket elevators.",
+      "subcategoryId": "stieber-backstops-sub",
+      "subcategoryName": "Heavy Duty Backstops & Sprag Elements",
+      "variants": []
+    },
+    {
+      "id": "stieber-csk-p",
+      "applications": [
+        "Gearbox Inputs",
+        "Pumps",
+        "Fan Drives",
+        "Industrial Blowers"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-integrated-clutches",
+      "categoryName": "Integrated & Compact Clutches",
+      "code": "CSK 15-P to 40-P",
+      "description": "CSK..P has the same construction and outside dimensions as type CSK, but has a keyway on the inner race to secure positive shaft drive without relying solely on press-fit tolerance.",
+      "features": [
+        "DIN 6885.1 keyway on inner race",
+        "Press-fit outer ring into housing to N6",
+        "Pre-greased maintenance-free execution"
+      ],
+      "image": "/assets/products/stieber/stieber-csk-series.webp",
+      "isActive": true,
+      "motion": "Keyed Shaft One-Way Drive",
+      "name": "CSK P Series Freewheels",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "CSK 15 P",
+        "CSK 20 P",
+        "CSK 25 P",
+        "CSK 30 P",
+        "CSK 35 P",
+        "CSK 40 P"
+      ],
+      "short": "CSK freewheel featuring keyway on the inner race.",
+      "subcategoryId": "stieber-csk-sub",
+      "subcategoryName": "CSK Ball Bearing Freewheels",
+      "variants": []
+    },
+    {
+      "id": "stieber-csk-pp",
+      "applications": [
+        "Agricultural Drives",
+        "Food Mixers",
+        "Conveyor Backstops",
+        "Textile Drives"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-integrated-clutches",
+      "categoryName": "Integrated & Compact Clutches",
+      "code": "CSK 15-PP to 40-PP",
+      "description": "CSK..PP features keyways on both the inner and outer race, eliminating any requirement for press-fit interference in the housing or on the shaft.",
+      "features": [
+        "Keyway on both inner and outer ring",
+        "Housing tolerance K6 permissible",
+        "Reliable positive torque transmission"
+      ],
+      "image": "/assets/products/stieber/stieber-csk-series.webp",
+      "isActive": true,
+      "motion": "Dual-Keyed One-Way Drive",
+      "name": "CSK PP Series Freewheels",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "CSK 15 PP",
+        "CSK 20 PP",
+        "CSK 25 PP",
+        "CSK 30 PP",
+        "CSK 35 PP",
+        "CSK 40 PP"
+      ],
+      "short": "Keyways on both inner and outer races for positive mechanical torque transmission.",
+      "subcategoryId": "stieber-csk-sub",
+      "subcategoryName": "CSK Ball Bearing Freewheels",
+      "variants": []
+    },
+    {
+      "id": "stieber-csk-standard",
+      "applications": [
+        "Washing Machines",
+        "Lawn Mowers",
+        "Printers & Copiers",
+        "Conveyor Rollers"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-integrated-clutches",
+      "categoryName": "Integrated & Compact Clutches",
+      "code": "CSK 8 to 40",
+      "description": "STIEBER CSK is a sprag type freewheel integrated into a 6200 series ball bearing format. Bearing supported, delivered grease lubricated and protected against dust exceeding 0.3mm.",
+      "features": [
+        "Matches 6200 bearing outer and inner dimensions",
+        "Built-in ball bearing supports radial loads",
+        "High torque transmission through sprag profiles"
+      ],
+      "image": "/assets/products/stieber/stieber-csk-series.webp",
+      "isActive": true,
+      "motion": "Combined Bearing & One-Way Drive",
+      "name": "CSK Series One-Way Clutch Bearings",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "CSK 8",
+        "CSK 12",
+        "CSK 15",
+        "CSK 20",
+        "CSK 25",
+        "CSK 30",
+        "CSK 35",
+        "CSK 40"
+      ],
+      "short": "Sprag freewheel integrated into standard 6200 series ball bearing dimensions.",
+      "subcategoryId": "stieber-csk-sub",
+      "subcategoryName": "CSK Ball Bearing Freewheels",
+      "variants": []
+    },
+    {
+      "id": "stieber-as-series",
+      "applications": [
+        "Agricultural Machinery",
+        "Fitness Equipment",
+        "Textile Machines",
+        "Indexing Drives"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-overrunning-clutches",
+      "categoryName": "Overrunning Clutches",
+      "code": "AS 6 to 120",
+      "description": "STIEBER AS is a roller type freewheel without internal bearings. The outer race and inner race are press-fitted into customer housing and shaft respectively.",
+      "features": [
+        "Press-fit mounting on inner and outer races",
+        "Compact outer diameter",
+        "Zero backlash engagement"
+      ],
+      "image": "/assets/products/stieber/stieber-as-series.webp",
+      "isActive": true,
+      "motion": "Compact One-Way Drive",
+      "name": "AS Series Freewheels",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "AS 6",
+        "AS 8",
+        "AS 12",
+        "AS 20",
+        "AS 40 to 120"
+      ],
+      "short": "Cylindrical press-fit roller type freewheel for compact machine integration.",
+      "subcategoryId": "stieber-overrunning-sub",
+      "subcategoryName": "Standard & Keyway Freewheels",
+      "variants": []
+    },
+    {
+      "id": "stieber-asnu-series",
+      "applications": [
+        "Conveyors",
+        "Gearboxes",
+        "Dual Motor Drives",
+        "Packaging Equipment"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "STIEBER",
+      "categoryId": "stieber-overrunning-clutches",
+      "categoryName": "Overrunning Clutches",
+      "code": "ASNU 8 to 200",
+      "description": "STIEBER ASNU is a roller type freewheel non-bearing supported. Bearing support must be provided for radial and axial loads. The outer race has a positive n6 tolerance to give a press fit in a housing to H7.",
+      "features": [
+        "Keyway on inner race",
+        "Snap-ring groove on outer race for easy location",
+        "High overrunning speed capability"
+      ],
+      "image": "/assets/products/stieber/stieber-asnu-series.webp",
+      "isActive": true,
+      "motion": "One-Way Torque Transmission",
+      "name": "ASNU Series Freewheels",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "pdfUrl": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "ASNU 8",
+        "ASNU 12",
+        "ASNU 20",
+        "ASNU 40",
+        "ASNU 60 to 200"
+      ],
+      "short": "Roller type freewheel with keyway on inner race and snap-ring outer race.",
+      "subcategoryId": "stieber-overrunning-sub",
+      "subcategoryName": "Standard & Keyway Freewheels",
+      "variants": []
+    },
+    {
+      "id": "tpi-open-deep-groove-ball-bearings",
+      "applications": [
+        "Electric Motors",
+        "Machine Spindles",
+        "Automotive Alternators",
+        "Pumps"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "TPI",
+      "categoryId": "tpi-deep-groove-ball-bearings",
+      "categoryName": "Deep Groove Ball Bearings",
+      "code": "6000 / 6200 / 6300",
+      "description": "TPI open deep groove ball bearings feature super-finished raceways, premium steel purity, and optimized internal clearance for demanding electric motor and machine spindle duties.",
+      "features": [
+        "Super-finished raceways for whisper-quiet running",
+        "Vacuum-degassed high-carbon chromium steel",
+        "Tight dimensional and radial runout tolerances"
+      ],
+      "image": "/assets/products/deep-groove-ball-bearing.webp",
+      "isActive": true,
+      "motion": "High-Speed Rotary",
+      "name": "Open Deep Groove Ball Bearings",
+      "pdfFileName": "All_Bearing_Product.pdf",
+      "pdfTitle": "TPI All Bearing Products Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "6000 Series",
+        "6200 Series",
+        "6300 Series",
+        "6800 Series",
+        "6900 Series"
+      ],
+      "short": "Precision high-speed ball bearings for low-torque, clean lubrication systems.",
+      "subcategoryId": "tpi-single-row-deep-groove",
+      "subcategoryName": "Single Row Deep Groove Series",
+      "variants": []
+    },
+    {
+      "id": "tpi-sealed-shielded-bearings",
+      "applications": [
+        "Two-Wheelers & Motorcycles",
+        "Home Appliances",
+        "Agricultural Drives",
+        "Conveyor Rollers"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "TPI",
+      "categoryId": "tpi-deep-groove-ball-bearings",
+      "categoryName": "Deep Groove Ball Bearings",
+      "code": "2RS / ZZ",
+      "description": "TPI 2RS (contact rubber seal) and ZZ (steel shield) bearings are pre-filled with high-grade synthetic grease, preventing contamination and delivering maintenance-free performance.",
+      "features": [
+        "Factory-lubricated with high-stability grease",
+        "Synthetic rubber seals resist moisture and dust",
+        "Extended fatigue life under adverse conditions"
+      ],
+      "image": "/assets/products/deep-groove-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Rotary Enclosed",
+      "name": "Sealed & Shielded Ball Bearings",
+      "pdfFileName": "All_Bearing_Product.pdf",
+      "pdfTitle": "TPI All Bearing Products Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "6000-2RS",
+        "6200-2RS",
+        "6300-2RS",
+        "6000-ZZ",
+        "6200-ZZ",
+        "6300-ZZ"
+      ],
+      "short": "Pre-lubricated maintenance-free bearings with synthetic contact or non-contact seals.",
+      "subcategoryId": "tpi-single-row-deep-groove",
+      "subcategoryName": "Single Row Deep Groove Series",
+      "variants": []
+    },
+    {
+      "id": "tpi-emq-motor-bearings",
+      "applications": [
+        "HVAC Blower Motors",
+        "Industrial Fan Drives",
+        "Submersible Pumps",
+        "Servo Motors"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "TPI",
+      "categoryId": "tpi-miniature-specialty-bearings",
+      "categoryName": "Miniature & Electric Motor Bearings",
+      "code": "EMQ / V2 / V3",
+      "description": "TPI EMQ grade bearings are manufactured to rigorous noise and vibration thresholds (Anderon / V2 / V3 standards), ensuring silent and smooth motor performance.",
+      "features": [
+        "100% automated vibration and noise spectrum tested",
+        "Premium polyurea grease for long thermal life",
+        "Optimized curvature and sphericity"
+      ],
+      "image": "/assets/products/deep-groove-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Low-Vibration Rotary",
+      "name": "EMQ Electric Motor Bearings",
+      "pdfFileName": "Precision_Rolling_Bearings TPI.pdf",
+      "pdfTitle": "TPI Precision Rolling Bearings Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1R5jv1mP7Fag6XST6d3Y-ExwuBcJAxgpH/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "6200-EMQ",
+        "6201-EMQ",
+        "6202-EMQ",
+        "6204-EMQ",
+        "6205-EMQ",
+        "6305-EMQ"
+      ],
+      "short": "Individually 100% vibration and noise tested electric motor quality bearings.",
+      "subcategoryId": "tpi-miniature-series",
+      "subcategoryName": "Miniature Precision Bearings",
+      "variants": []
+    },
+    {
+      "id": "tpi-miniature-ball-bearings",
+      "applications": [
+        "Power Tools",
+        "Medical Handpieces",
+        "Drone Gimbal Drives",
+        "Micro Motors"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "TPI",
+      "categoryId": "tpi-miniature-specialty-bearings",
+      "categoryName": "Miniature & Electric Motor Bearings",
+      "code": "608 / 624 / 625 / 626",
+      "description": "TPI miniature bearings deliver smooth, low-torque rotation in space-constrained assemblies. Designed with ABEC-3 / ABEC-5 precision grades for high reliability.",
+      "features": [
+        "Bore sizes from 3mm to 9mm",
+        "Extreme rotational smoothness",
+        "Low starting and running torque"
+      ],
+      "image": "/assets/products/deep-groove-ball-bearing.webp",
+      "isActive": true,
+      "motion": "Micro Rotary",
+      "name": "Miniature Instrument Bearings",
+      "pdfFileName": "All_Bearing_Product.pdf",
+      "pdfTitle": "TPI Miniature & Precision Bearing Products Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1sp9JkHB-4o6JNU_HvR4b42qYt3REeUsN/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "608 Series",
+        "624 Series",
+        "625 Series",
+        "626 Series",
+        "688 Series"
+      ],
+      "short": "Precision miniature bearings for small motors, power tools, and robotic actuators.",
+      "subcategoryId": "tpi-miniature-series",
+      "subcategoryName": "Miniature Precision Bearings",
+      "variants": []
+    },
+    {
+      "id": "stud-and-yoke-track-roller-bearings",
+      "applications": [
+        "Cam mechanisms & indexing units",
+        "Pallet conveyor lines",
+        "Packaging machine transfer arms"
+      ],
+      "categoryId": "track-rollers-cam-followers",
+      "categoryName": "Track Rollers & Cam Followers",
+      "code": "STTR",
+      "description": "Featuring heavy-walled outer rings and integral threaded mounting studs designed to roll directly on steel tracks, cam mechanisms and conveyor guides.",
+      "features": [
+        "Thick-walled outer ring withstands track shock loads",
+        "Crowned outer ring prevents edge loading",
+        "Integral threaded stud for rapid cantilever mounting"
+      ],
+      "image": "/assets/products/track-roller-bearing-stud-yoke.webp",
+      "isActive": true,
+      "motion": "Track Guidance & Cam Motion",
+      "name": "Stud Type Track Rollers (Cam Followers)",
+      "pdfFileName": "Stud-yoke-type-track-roller-bearings_V4 (1).pdf",
+      "pdfTitle": "KHS-LG Stud Type Track Rollers (Cam Followers) Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1rrwTfk_XtuRC55CLDcnkArsmZKPa3SVC/view?usp=sharing",
+      "series": [
+        "CF",
+        "CFE",
+        "CFH",
+        "CCFH",
+        "CR",
+        "MCF",
+        "NUKR"
+      ],
+      "short": "Track-running stud cam followers for cam, guide and conveyor motion.",
+      "subcategoryId": "track-rollers-cam-followers-sub",
+      "subcategoryName": "Track Rollers & Cam Followers",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "track-roller-bearings",
+      "applications": [
+        "Steel mill transfer cars",
+        "Overhead crane guide rollers",
+        "Conveyor chain guides"
+      ],
+      "categoryId": "track-rollers-cam-followers",
+      "categoryName": "Track Rollers & Cam Followers",
+      "code": "YTTR",
+      "description": "Non-stud roller followers designed to mount over support pins or shafts. Features heavy duty needle, cylindrical, or ball roller complements and lateral guide rings.",
+      "features": [
+        "Yoke type pin mounting",
+        "Withstands heavy radial and moment forces",
+        "Available in needle, cylindrical, and ball roller types"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1bN5qxUL2nfMPh4KGtIAiFu8hgdgVQ4EP",
+      "isActive": true,
+      "motion": "Yoke Track Rolling",
+      "name": "Yoke Type Track Rollers",
+      "pdfFileName": "TRACK ROLLER BEARINGS_V2(1).pdf",
+      "pdfTitle": "KHS-LG Yoke Type Track Rollers Technical Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1Irk-v9HJeS4QwI8oZGMd1L5zmZtsgJMs/view?usp=sharing",
+      "series": [
+        "NATV, NAST, RNAST, NUTR, NART, MCYR",
+        "Ball type: LR, LFR"
+      ],
+      "short": "Yoke type roller followers for pin and clevis mounting.",
+      "subcategoryId": "track-rollers-cam-followers-sub",
+      "subcategoryName": "Track Rollers & Cam Followers",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "classical-wrapped-v-belt",
+      "applications": [
+        "Industrial pump & compressor drives",
+        "Ventilation blowers",
+        "Crushers & agricultural machinery"
+      ],
+      "categoryId": "v-belts-timing-belts",
+      "categoryName": "V-Belts & Timing Belts",
+      "code": "CWVB",
+      "description": "Constructed with high-tensile polyester cords and heat/oil resistant fabric wrapping, providing high durability across general manufacturing and agricultural pulley drives.",
+      "features": [
+        "High tensile cords resist stretching",
+        "Anti-static, oil and heat resistant jacket",
+        "Matched set precision"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/19YJ_NPruxLp6FKCTuXiz-SarfV0L8ZG5",
+      "isActive": true,
+      "motion": "Friction Belt Drive",
+      "name": "Classical Wrapped V-Belt",
+      "pdfFileName": "KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf",
+      "pdfTitle": "KHS-LG Industrial V-Belts & Timing Belts Technical Brochure",
+      "pdfUrl": "https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing",
+      "series": [
+        "A, B, C, D",
+        "Banded AX, BX"
+      ],
+      "short": "General industrial wrapped V-belt for dependable power transmission.",
+      "subcategoryId": "v-belts-timing-belts-sub",
+      "subcategoryName": "V-Belts & Timing Belts",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "industrial-pu-timing-belt",
+      "applications": [
+        "Clean-room automation",
+        "Conveyor flight positioning",
+        "Linear actuator drives"
+      ],
+      "categoryId": "v-belts-timing-belts",
+      "categoryName": "V-Belts & Timing Belts",
+      "code": "IPUB",
+      "description": "Abrasion-resistant polyurethane with high-tensile steel cord reinforcement. Highly resistant to chemicals, oils, and abrasion; ideal for clean-room and conveyor indexing.",
+      "features": [
+        "Steel cord tension members for high tensile modulus",
+        "Clean, dust-free polyurethane compound",
+        "Available open-ended or truly endless"
+      ],
+      "image": "/assets/products/timing-belt.webp",
+      "isActive": true,
+      "motion": "Clean Linear Indexing",
+      "name": "Industrial PU Timing Belt",
+      "pdfFileName": "KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf",
+      "pdfTitle": "KHS-LG Polyurethane Timing Belts Technical Brochure",
+      "pdfUrl": "https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing",
+      "series": [
+        "XL (PU rubber coated)",
+        "T5",
+        "T10"
+      ],
+      "short": "Precision polyurethane timing belt for indexed and clean motion.",
+      "subcategoryId": "v-belts-timing-belts-sub",
+      "subcategoryName": "V-Belts & Timing Belts",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "industrial-rubber-timing-belt",
+      "applications": [
+        "Automotive camshaft timing",
+        "Textile spinning synchronization",
+        "Packaging machines"
+      ],
+      "categoryId": "v-belts-timing-belts",
+      "categoryName": "V-Belts & Timing Belts",
+      "code": "IRTB",
+      "description": "Fiberglass-reinforced chloroprene rubber timing belt with curvilinear or trapezoidal tooth profiles, ensuring exact synchronism without slip or creep.",
+      "features": [
+        "Zero slip positive engagement",
+        "No lubrication required",
+        "Curvilinear tooth profiles (HTD / XL / L / H / XH)"
+      ],
+      "image": "/assets/products/timing-belt.webp",
+      "isActive": true,
+      "motion": "Positive Synchronous Drive",
+      "name": "Industrial Rubber Timing Belt",
+      "pdfFileName": "KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf",
+      "pdfTitle": "KHS-LG Rubber Timing Belts Technical Brochure",
+      "pdfUrl": "https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing",
+      "series": [
+        "HTD 5M, 8M, 14M",
+        "XL, L, H, XH"
+      ],
+      "short": "Synchronous rubber timing belt for accurate motion control.",
+      "subcategoryId": "v-belts-timing-belts-sub",
+      "subcategoryName": "V-Belts & Timing Belts",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "poly-ribbed-v-belt",
+      "applications": [
+        "Automotive serpentine drives",
+        "Washing machines & appliances",
+        "High-speed industrial machinery"
+      ],
+      "categoryId": "v-belts-timing-belts",
+      "categoryName": "V-Belts & Timing Belts",
+      "code": "PRVB",
+      "description": "Combines the high power capacity of V-belts with the flexibility of flat belts. Ideal for compact serpentine drives operating at high speed ratios.",
+      "features": [
+        "Exceptional flexibility over backside idlers",
+        "High power transmission per unit width",
+        "Quiet and smooth operation"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/19YJ_NPruxLp6FKCTuXiz-SarfV0L8ZG5",
+      "isActive": true,
+      "motion": "High-Speed Serpentine Drive",
+      "name": "Poly-Ribbed V-Belt",
+      "pdfFileName": "KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf",
+      "pdfTitle": "KHS-LG Poly-Ribbed V-Belts Technical Brochure",
+      "pdfUrl": "https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing",
+      "series": [
+        "PJ",
+        "PK",
+        "PL"
+      ],
+      "short": "Multi-ribbed flat belt combining flexibility with high power transmission.",
+      "subcategoryId": "v-belts-timing-belts-sub",
+      "subcategoryName": "V-Belts & Timing Belts",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "wedge-cogged-v-belt",
+      "applications": [
+        "Automotive engine front accessories",
+        "Heavy machine tool drives",
+        "High-speed blowers"
+      ],
+      "categoryId": "v-belts-timing-belts",
+      "categoryName": "V-Belts & Timing Belts",
+      "code": "WCVB",
+      "description": "Precision molded cogs increase belt flexibility over small diameter sheaves while releasing operational heat, delivering up to 3x power capacity over classical belts.",
+      "features": [
+        "Molded cogs allow small pulley diameters",
+        "Raw edge sidewalls provide superior grip",
+        "Lower operating temperature"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/19YJ_NPruxLp6FKCTuXiz-SarfV0L8ZG5",
+      "isActive": true,
+      "motion": "High-Torque Compact Drive",
+      "name": "Wedge Cogged V-Belt",
+      "pdfFileName": "KHS-PRODUCT-BROCHURE-8-10-2021-CTC belts 1.pdf",
+      "pdfTitle": "KHS-LG Wedge Cogged V-Belts Technical Brochure",
+      "pdfUrl": "https://drive.google.com/file/d/1qubqf-7G0JqqBsZwnvjtmb1g8BlhQ8AG/view?usp=sharing",
+      "series": [
+        "Narrow wedge: SPZ, SPA, SPB, SPC, 3V, 8V",
+        "Raw-edge cogged: AX, BX, CX, XPZ, XPA, XPB, 3VX"
+      ],
+      "short": "Raw-edge cogged profile enhances flexibility and heat dissipation.",
+      "subcategoryId": "v-belts-timing-belts-sub",
+      "subcategoryName": "V-Belts & Timing Belts",
+      "variants": [],
+      "availability": "Ready Stock & OEM Schedules",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "brand": "KHS-LG"
+    },
+    {
+      "id": "won-flanged-linear-bushings",
+      "name": "Flanged Linear Bushings",
+      "code": "LMF / LMK / LMH",
+      "brand": "WON ST",
+      "categoryId": "won-linear-ball-bushings",
+      "categoryName": "Linear Ball Bushings & Units",
+      "subcategoryId": "won-ball-bushings-sub",
+      "subcategoryName": "Recirculating Bushing Units",
+      "short": "Flanged linear ball bushings for direct bolt-on mounting.",
+      "description": "WON linear ball bushings with an integrated flange - round (LMF), square (LMK) and cut (LMH) - that bolt straight onto the machine frame, removing the need for a separate housing. Available in Asian (LM) and European (LME) standards, standard and long versions.",
+      "motion": "Cylindrical Linear",
+      "applications": [
+        "Automated Gantry Systems",
+        "Packaging Machinery",
+        "Printing Equipment",
+        "Testing Rigs"
+      ],
+      "features": [
+        "Integrated flange - no separate housing needed",
+        "Round, square and cut flange types",
+        "Double seal options for dust protection"
+      ],
+      "series": [
+        "LMF (round flange), LMK (square flange), LMH (cut flange)",
+        "LMF-L, LMK-L, LMH-L (long)",
+        "LMEF, LMEK (European)",
+        "LMEF-L, LMEK-L (European long)"
+      ],
+      "image": "/assets/products/won/won-lm-series-bushing.webp",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "pdfFileName": null,
+      "pdfTitle": null,
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "availability": "Ready Stock & OEM Schedules",
+      "isActive": true,
+      "variants": []
+    },
+    {
+      "id": "won-linear-ball-bushings-std",
+      "applications": [
+        "Automated Gantry Systems",
+        "Printing Equipment",
+        "Medical Dispensers",
+        "Testing Rigs"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-linear-ball-bushings",
+      "categoryName": "Linear Ball Bushings & Units",
+      "code": "LM / LME",
+      "description": "Standard cylindrical linear ball bushings engineered for precise guided motion along hardened round shafts. For flanged types, see WON Flanged Linear Bushings.",
+      "features": [
+        "High precision outer sleeve",
+        "Standard, long, open and adjustable types",
+        "Double seal options for dust protection"
+      ],
+      "image": "/assets/products/won/won-lm-series-bushing.webp",
+      "isActive": true,
+      "motion": "Cylindrical Linear",
+      "name": "Linear Ball Bushings",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "LM Series (Asian standard)",
+        "LM-L (long), LM-OP (open), LM-AJ (adjustable)",
+        "LME Series (European standard)",
+        "LME-L (long), LME-OP (open)"
+      ],
+      "short": "Precision ground outer cylinders with smooth recirculating ball circuits.",
+      "subcategoryId": "won-ball-bushings-sub",
+      "subcategoryName": "Recirculating Bushing Units",
+      "variants": []
+    },
+    {
+      "id": "won-housed-ball-bushings",
+      "applications": [
+        "Slide Tables",
+        "Positioning Stages",
+        "Conveyor Diverters",
+        "Labeling Machines"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-linear-ball-bushings",
+      "categoryName": "Linear Ball Bushings & Units",
+      "code": "SC / SCE",
+      "description": "WON aluminium housing units with a linear ball bushing pre-assembled inside. Standard, long and side-mount blocks bolt directly to the machine, giving quick and accurate installation for guided linear motion on round shafts.",
+      "features": [
+        "Direct top or bottom mounting bolt holes",
+        "Lightweight rigid aluminum housing",
+        "Open and closed block designs"
+      ],
+      "image": "https://lh3.googleusercontent.com/d/1IbxYXfYZN9vXoCVYEzoy1r6nQ5jkrRKL",
+      "isActive": true,
+      "motion": "Housed Linear Travel",
+      "name": "Linear Motion Housing Bearings",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SC Series (standard block)",
+        "SC-L (long block)",
+        "SCV (side mount block)",
+        "SCE Series (European standard)"
+      ],
+      "short": "Ready-to-mount aluminum pillow blocks housing linear ball bushings.",
+      "subcategoryId": "won-ball-bushings-sub",
+      "subcategoryName": "Recirculating Bushing Units",
+      "variants": []
+    },
+    {
+      "id": "won-super-ball-bush",
+      "applications": [
+        "Packaging Machinery",
+        "Textile Equipment",
+        "Assembly Automation",
+        "Inspection Stations"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-linear-ball-bushings",
+      "categoryName": "Linear Ball Bushings & Units",
+      "code": "SB / SBE",
+      "description": "WON Super Ball Bush uses flexible outer bearing plates that self-align to compensate for minor shaft deflection or housing misalignment, multiplying travel life up to 27 times.",
+      "features": [
+        "Self-aligning plates absorb up to 0.5° angular error",
+        "3x load capacity of conventional bushes",
+        "Reduced friction coefficient"
+      ],
+      "image": "/assets/products/won/won-super-ball-bushing.webp",
+      "isActive": true,
+      "motion": "Self-Aligning Linear",
+      "name": "Super Ball Bush",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SB Series (Asian standard), SBO (open type)",
+        "SBE Series (European standard), SBEO (open type)",
+        "SBA, SBAO (open type), CS, CS-A (European)",
+        "Blocks (Asian): SH, SH-A, SHO, SHW",
+        "Blocks (European): CSW, CSOW, CSO, CSW-A, CSOW-A, CSO-A"
+      ],
+      "short": "Self-aligning bearing plates giving 3x the load capacity of standard bushings.",
+      "subcategoryId": "won-ball-bushings-sub",
+      "subcategoryName": "Recirculating Bushing Units",
+      "variants": []
+    },
+    {
+      "id": "won-cross-roller-guideways",
+      "applications": [
+        "Semiconductor Wire Bonders",
+        "Measuring Instruments",
+        "Optical Stages",
+        "Precision Grinders"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-linear-motion-guides",
+      "categoryName": "Linear Motion Guides & Ways",
+      "code": "WRG",
+      "description": "WON cross roller guideways employ cylindrical rollers arranged perpendicularly in alternating 90-degree V-groove raceways, providing virtually zero deflection.",
+      "features": [
+        "Highest linear stiffness per cross-section",
+        "Zero stick-slip for sub-micron movements",
+        "Preloaded play-free operation"
+      ],
+      "image": "/assets/products/won/won-cross-roller-guides.webp",
+      "isActive": true,
+      "motion": "Micro-Precision Linear",
+      "name": "Crossed Roller Guides",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "WRG Series (standard)",
+        "WRGT, WRGT-B, WRGO",
+        "WRGU, WRGU-AC, WRGW, WRG-AC"
+      ],
+      "short": "Orthogonal crossed roller guidance offering maximum stiffness and micro-positioning accuracy.",
+      "subcategoryId": "won-lm-guides-sub",
+      "subcategoryName": "Profile Rail Guideways",
+      "variants": []
+    },
+    {
+      "id": "won-compact-ball-splines",
+      "applications": [
+        "SCARA Robot Arms",
+        "Automatic Tool Changers",
+        "Z-Axis Vertical Drives",
+        "Winding Machines"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-shafts-slide-units",
+      "categoryName": "Linear Shafts & Slide Units",
+      "code": "WSP / WLS",
+      "description": "WON ball splines transmit torque while moving linearly along a splined shaft. Range covers compact ball splines (WSP series, with flanged and compact-flange types) and linear ball splines (WLS, WLSF) for robots, tool changers and vertical axes.",
+      "features": [
+        "Zero angular backlash",
+        "Smooth linear travel while transmitting high torque",
+        "Compact cylindrical nut profile"
+      ],
+      "image": "/assets/products/won/won-ball-spline.webp",
+      "isActive": true,
+      "motion": "Combined Linear & Torque",
+      "name": "Ball Splines",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "Compact Ball Spline: WSP, WSPL",
+        "Flanged: WSPF, WSPFL, WSPK, WSPKL",
+        "Flanged compact: WSPT, WSPTF, WSPTO, WSPTFO",
+        "Linear Ball Spline: WLS, WLSF"
+      ],
+      "short": "Simultaneous linear motion and torque transmission on a single spline shaft.",
+      "subcategoryId": "won-shafts-splines-sub",
+      "subcategoryName": "Precision Shafts & Slide Units",
+      "variants": []
+    },
+    {
+      "id": "won-linear-motion-shafts",
+      "applications": [
+        "Guide Pillars",
+        "Pneumatic Actuator Guides",
+        "Machine Tool Spindles",
+        "Automation Slides"
+      ],
+      "availability": "Ready Stock & OEM Schedules",
+      "brand": "WON ST",
+      "categoryId": "won-shafts-slide-units",
+      "categoryName": "Linear Shafts & Slide Units",
+      "code": "SF / SU / WCS",
+      "description": "WON ST linear motion shafts are manufactured from high-grade alloy steel, induction hardened to 60-64 HRC, centerless ground and hard chrome plated for minimal friction and maximum longevity.",
+      "features": [
+        "Hardness 60-64 HRC",
+        "Surface finish Ra 0.2µm or better",
+        "Tolerance g6 / h6 precision"
+      ],
+      "image": "/assets/products/linear-motion-shaft.webp",
+      "isActive": true,
+      "motion": "Precision Shaft Guide",
+      "name": "Precision Linear Motion Shafts",
+      "pdfFileName": "won-catalogue.pdf",
+      "pdfTitle": "WON ST Linear Motion Guide & Systems Master Catalogue",
+      "pdfUrl": "https://drive.google.com/file/d/1CoboGCWg74D0CdFhK3od70o-OLVdetP5/view?usp=sharing",
+      "qualityStandard": "ISO 9001:2015 Certified",
+      "series": [
+        "SF Solid Shaft",
+        "SU Stainless Shaft",
+        "WCS Hard Chrome",
+        "Custom Machined"
+      ],
+      "short": "Induction hardened and hard-chrome plated shafts for maximum wear life.",
+      "subcategoryId": "won-shafts-splines-sub",
+      "subcategoryName": "Precision Shafts & Slide Units",
+      "variants": []
+    }
+  ],
+  "jobs": [
+    {
+      "id": "sales-executive",
+      "title": "Sales Executive",
+      "location": "Mumbai HO",
+      "department": "Sales",
+      "type": "Full Time",
+      "overview": "Contribute to customer engagement and business development across industrial markets.",
+      "responsibilities": [
+        "Customer interaction",
+        "Lead generation",
+        "Business development"
+      ],
+      "requirements": [
+        "Relevant qualification",
+        "Clear communication skills",
+        "Customer-focused approach"
+      ],
+      "isActive": true
+    },
+    {
+      "id": "area-sales-manager",
+      "title": "Area Sales Manager",
+      "location": "Mumbai HO",
+      "department": "Sales",
+      "type": "Full Time",
+      "overview": "Support regional customer relationships and help grow industrial product sales.",
+      "responsibilities": [
+        "Area account development",
+        "Customer relationship management",
+        "Sales coordination"
+      ],
+      "requirements": [
+        "Relevant sales experience",
+        "Strong communication skills",
+        "Commercial awareness"
+      ],
+      "isActive": true
+    },
+    {
+      "id": "sales-coordinator",
+      "title": "Sales Co-ordinator",
+      "location": "Mumbai HO",
+      "department": "Sales",
+      "type": "Full Time",
+      "overview": "Keep customer, quotation and sales activities moving with precision and consistency.",
+      "responsibilities": [
+        "Sales documentation",
+        "Customer follow-up",
+        "Internal coordination"
+      ],
+      "requirements": [
+        "Organised working style",
+        "Good communication skills",
+        "Attention to detail"
+      ],
+      "isActive": true
+    },
+    {
+      "id": "technical-sales-engineer",
+      "title": "Technical Sales Engineer",
+      "location": "Mumbai HO",
+      "department": "Technical Sales",
+      "type": "Full Time",
+      "overview": "Connect industrial applications with practical bearing and motion solutions.",
+      "responsibilities": [
+        "Application discussions",
+        "Technical product support",
+        "Customer solution development"
+      ],
+      "requirements": [
+        "Engineering or technical qualification",
+        "Interest in industrial products",
+        "Clear technical communication"
+      ],
+      "isActive": true
+    },
+    {
+      "id": "telecaller",
+      "title": "Telecaller",
+      "location": "Mumbai HO",
+      "department": "Sales / Telecalling",
+      "type": "Full Time",
+      "overview": "Build the first connection with customers and support a responsive sales process.",
+      "responsibilities": [
+        "Outbound customer calls",
+        "Lead qualification",
+        "Requirement follow-up"
+      ],
+      "requirements": [
+        "Confident communication",
+        "Professional phone manner",
+        "Customer-oriented approach"
+      ],
+      "isActive": true
+    },
+    {
+      "id": "sales-internship",
+      "title": "Sales Internship Program",
+      "location": "Mumbai HO",
+      "department": "Sales",
+      "type": "Internship",
+      "overview": "Gain hands-on exposure to industrial sales, communication and customer handling.",
+      "responsibilities": [
+        "Sales team support",
+        "Market and customer research",
+        "Learning product applications"
+      ],
+      "requirements": [
+        "Motivation to learn",
+        "Good communication skills",
+        "Curious and dependable approach"
+      ],
+      "isActive": true
+    }
+  ],
+  "departments": [
+    {
+      "id": "accounts",
+      "name": "Accounts"
+    },
+    {
+      "id": "human-resources",
+      "name": "Human Resources"
+    },
+    {
+      "id": "management",
+      "name": "Management"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing"
+    },
+    {
+      "id": "operations",
+      "name": "Operations"
+    },
+    {
+      "id": "research-and-development",
+      "name": "Research and Development"
+    },
+    {
+      "id": "sales",
+      "name": "Sales"
+    },
+    {
+      "id": "sales-telecalling",
+      "name": "Sales / Telecalling"
+    },
+    {
+      "id": "technical-sales",
+      "name": "Technical Sales"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
+import { useEffect, useMemo, useRef } from 'react';
+import { ArrowUpRightIcon, ChevronRightIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCatalogData } from '../../hooks/useCatalogData';
 import { cn } from '../../utils/cn';
@@ -12,24 +12,24 @@ interface MenuProduct {
 interface MenuFamily {
   id: string;
   title: string;
-  description: string;
   products: MenuProduct[];
 }
 
 function CategoryCard({
   family,
   mobile,
-  onSelect
+  onNavigate
 }: {
   family: MenuFamily;
   mobile?: boolean;
-  onSelect: () => void;
+  onNavigate: () => void;
 }) {
   if (mobile) {
     return (
-      <button
-        type="button"
-        onClick={onSelect}
+      <Link
+        to="/products"
+        state={{ scrollToCategory: family.id }}
+        onClick={onNavigate}
         className="group flex w-full items-center justify-between border-b border-ink-800 py-2.5 text-left text-steel-200 transition-colors"
       >
         <span className="min-w-0 pr-3">
@@ -44,18 +44,17 @@ function CategoryCard({
           className="h-4 w-4 shrink-0 text-steel-500 transition-colors group-hover:text-signal"
           aria-hidden
         />
-      </button>
+      </Link>
     );
   }
 
-  const previewText =
-    family.description.trim() ||
-    family.products.slice(0, 3).map((p) => p.name).join(' · ');
+  const productNamesPreview = family.products.map((p) => p.name).join(' · ');
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
+    <Link
+      to="/products"
+      state={{ scrollToCategory: family.id }}
+      onClick={onNavigate}
       className="group relative flex flex-col justify-between overflow-hidden rounded-lg border border-ink-800 bg-ink-900/95 p-4 text-left transition-all duration-200 hover:border-signal/55 hover:bg-ink-850 hover:shadow-lg"
     >
       <span
@@ -68,8 +67,8 @@ function CategoryCard({
           <span className="font-display text-lg font-bold uppercase leading-tight tracking-[0.03em] text-steel-50 transition-colors group-hover:text-signal">
             {family.title}
           </span>
-          <ChevronRightIcon
-            className="mt-0.5 h-4 w-4 shrink-0 text-steel-500 transition-all group-hover:translate-x-0.5 group-hover:text-signal"
+          <ArrowUpRightIcon
+            className="mt-0.5 h-4 w-4 shrink-0 text-steel-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal"
             aria-hidden
           />
         </div>
@@ -78,87 +77,13 @@ function CategoryCard({
           {family.products.length} {family.products.length === 1 ? 'Product' : 'Products'}
         </p>
 
-        <p className="mt-2 text-[11px] leading-relaxed text-steel-300 line-clamp-2">
-          {previewText}
-        </p>
+        {productNamesPreview && (
+          <p className="mt-2 text-[11px] leading-relaxed text-steel-300 line-clamp-2">
+            {productNamesPreview}
+          </p>
+        )}
       </div>
-    </button>
-  );
-}
-
-function ProductList({
-  family,
-  mobile,
-  onBack,
-  onNavigate
-}: {
-  family: MenuFamily;
-  mobile?: boolean;
-  onBack: () => void;
-  onNavigate: () => void;
-}) {
-  return (
-    <div className="animate-[fadeIn_180ms_ease-out]">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-md border border-ink-700 bg-ink-900 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-steel-100 transition-colors hover:border-signal/60 hover:text-signal"
-        >
-          <ArrowLeftIcon className="h-3.5 w-3.5 text-signal" aria-hidden />
-          Back to categories
-        </button>
-
-        <Link
-          to="/products"
-          state={{ scrollToCategory: family.id }}
-          onClick={onNavigate}
-          className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal transition-colors hover:text-signal-bright"
-        >
-          View {family.title} section
-          <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden />
-        </Link>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-b border-ink-800 pb-3">
-        <div>
-          <h2 className="font-display text-xl font-bold uppercase tracking-[0.04em] text-steel-50">
-            {family.title}
-          </h2>
-          <span className="mt-1.5 block h-0.5 w-10 bg-signal" aria-hidden />
-        </div>
-        <span className="rounded border border-signal/35 bg-signal/10 px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-signal">
-          {family.products.length} {family.products.length === 1 ? 'product' : 'products'}
-        </span>
-      </div>
-
-      <div className={cn('mt-4 grid gap-2.5', mobile ? 'grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3')}>
-        {family.products.map((product) => (
-          <Link
-            key={product.id}
-            to="/products"
-            state={{
-              scrollToCategory: family.id,
-              scrollToProduct: product.id
-            }}
-            onClick={onNavigate}
-            className="group relative flex min-w-0 items-center justify-between gap-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-900/95 px-4 py-3 text-[13px] font-medium text-steel-50 transition-all duration-150 hover:border-signal/55 hover:bg-ink-850 hover:text-signal"
-          >
-            <span
-              className="absolute inset-y-0 left-0 w-0.5 bg-signal/30 transition-colors group-hover:bg-signal"
-              aria-hidden
-            />
-            <span className="min-w-0 truncate pl-1 font-display uppercase tracking-wide">
-              {product.name}
-            </span>
-            <ArrowRightIcon
-              className="h-3.5 w-3.5 shrink-0 text-steel-400 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-signal"
-              aria-hidden
-            />
-          </Link>
-        ))}
-      </div>
-    </div>
+    </Link>
   );
 }
 
@@ -169,7 +94,6 @@ function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNaviga
       categoriesTree.map((cat) => ({
         id: cat.id,
         title: cat.name,
-        description: cat.description || '',
         products: cat.subcategories.flatMap((sub) =>
           sub.products.map((p) => ({ id: p.id, name: p.name }))
         )
@@ -177,35 +101,20 @@ function ProductMenuContent({ mobile, onNavigate }: { mobile?: boolean; onNaviga
     [categoriesTree]
   );
 
-  const [selectedFamily, setSelectedFamily] = useState<MenuFamily | null>(null);
-
-  useEffect(() => {
-    setSelectedFamily(null);
-  }, [mobile]);
-
   return (
     <div className={cn(mobile ? 'space-y-2' : 'min-h-[380px]')}>
-      {selectedFamily ? (
-        <ProductList
-          family={selectedFamily}
-          mobile={mobile}
-          onBack={() => setSelectedFamily(null)}
-          onNavigate={onNavigate}
-        />
-      ) : (
-        <div className="animate-[fadeIn_180ms_ease-out]">
-          <div className={cn(mobile ? 'grid grid-cols-1' : 'grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4')}>
-            {menuFamilies.map((family) => (
-              <CategoryCard
-                key={family.id}
-                family={family}
-                mobile={mobile}
-                onSelect={() => setSelectedFamily(family)}
-              />
-            ))}
-          </div>
+      <div className="animate-[fadeIn_180ms_ease-out]">
+        <div className={cn(mobile ? 'grid grid-cols-1' : 'grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4')}>
+          {menuFamilies.map((family) => (
+            <CategoryCard
+              key={family.id}
+              family={family}
+              mobile={mobile}
+              onNavigate={onNavigate}
+            />
+          ))}
         </div>
-      )}
+      </div>
     </div>
   );
 }

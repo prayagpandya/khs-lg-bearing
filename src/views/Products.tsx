@@ -12,11 +12,7 @@ import {
 } from 'lucide-react';
 import { PageHero } from '../components/layout/PageHero';
 import { CTASection } from '../components/sections/CTASection';
-import {
-  PRODUCT_CATEGORIES_TREE,
-  ALL_TREE_PRODUCTS,
-  TreeProduct
-} from '../data/productTree';
+import type { TreeProduct } from '../data/productTree';
 import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { NoProductFoundNotice } from '../components/ui/NoProductFoundNotice';

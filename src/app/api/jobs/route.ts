@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../server/db.js';
 import { JobOpening } from '../../../../server/models/JobOpening.js';
 import { isAdminRequest } from '../../../lib/adminAuth';
-import { jobs as staticJobs } from '../../../data/jobs';
+import { readCatalogSnapshot, syncCatalogSnapshot } from '../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,20 +16,11 @@ function slugifyJobId(title: string): string {
 
 async function ensureSeededJobs() {
   const count = await JobOpening.countDocuments();
-  if (count === 0 && staticJobs.length > 0) {
-    await JobOpening.insertMany(
-      staticJobs.map((j) => ({
-        id: j.id,
-        title: j.title,
-        location: j.location,
-        department: j.department,
-        type: j.type,
-        overview: j.overview,
-        responsibilities: j.responsibilities,
-        requirements: j.requirements,
-        isActive: true
-      }))
-    );
+  if (count === 0) {
+    const snapshot = readCatalogSnapshot();
+    if (snapshot.jobs.length > 0) {
+      await JobOpening.insertMany(snapshot.jobs);
+    }
   }
 }
 
@@ -104,6 +95,7 @@ export async function POST(req: NextRequest) {
       isActive
     });
 
+    await syncCatalogSnapshot();
     return NextResponse.json({ job: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

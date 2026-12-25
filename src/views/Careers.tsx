@@ -19,7 +19,7 @@ import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { COMPANY_PHONE, COMPANY_PHONE_RAW } from '../data/company';
 import { COUNTRY_CODES } from '../data/countryCodes';
-import { ApplicationFormData, Job, jobs, openWhatsAppApplication } from '../data/jobs';
+import { ApplicationFormData, Job, openWhatsAppApplication } from '../data/jobs';
 import { startSmoothScroll, stopSmoothScroll } from '../hooks/useSmoothScroll';
 import { useSeo } from '../hooks/useSeo';
 
@@ -129,7 +129,7 @@ export function Careers() {
 }
 
 function FeaturedJobs({ onApply }: { onApply: (job: Job) => void }) {
-  const [openings, setOpenings] = useState<Job[]>(jobs);
+  const [openings, setOpenings] = useState<Job[]>([]);
   const [filter, setFilter] = useState('All');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
 

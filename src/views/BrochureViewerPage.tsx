@@ -12,10 +12,10 @@ import {
   ProtectedPdfViewerFrame,
   resolveProductBrochure
 } from '../components/ui/ProductBrochureModals';
-import { getTreeProductById, type TreeProduct } from '../data/productTree';
-import { findBrandProductById } from '../data/brandTree';
+import type { TreeProduct } from '../data/productTree';
 import { getCatalogueById } from '../data/catalogues';
 import { useSeo } from '../hooks/useSeo';
+import { useCatalogData } from '../hooks/useCatalogData';
 
 const LEGACY_SLUG_ALIASES: Record<string, string> = {
   'cylindrical-ball-bearings': 'cylindrical-roller-bearings'
@@ -24,15 +24,13 @@ const LEGACY_SLUG_ALIASES: Record<string, string> = {
 export function BrochureViewerPage() {
   const { slug } = useParams();
   const normalizedSlug = slug ? LEGACY_SLUG_ALIASES[slug] ?? slug : undefined;
+  const { allProducts } = useCatalogData();
 
-  const khsProduct = getTreeProductById(normalizedSlug);
-  const brandMatch = !khsProduct ? findBrandProductById(normalizedSlug) : undefined;
-  const catalogueMatch =
-    !khsProduct && !brandMatch ? getCatalogueById(normalizedSlug) : undefined;
+  const dbProduct = allProducts.find((p) => p.id === normalizedSlug);
+  const catalogueMatch = !dbProduct ? getCatalogueById(normalizedSlug) : undefined;
 
   const product: TreeProduct | undefined =
-    khsProduct ??
-    brandMatch?.product ??
+    dbProduct ??
     (catalogueMatch ? catalogueToTreeProduct(catalogueMatch) : undefined);
 
   const [downloadOpen, setDownloadOpen] = useState(false);

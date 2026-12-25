@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   CheckCircle2Icon,
   MailIcon,
@@ -16,7 +16,6 @@ import { PageHero } from '../components/layout/PageHero';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { company, COMPANY_PHONE_RAW, COMPANY_WHATSAPP_URL } from '../data/company';
-import { PRODUCT_CATEGORIES_TREE } from '../data/productTree';
 import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { useSearchParams } from 'react-router-dom';
@@ -37,7 +36,7 @@ const EMPTY: FormState = {
   companyName: '',
   phone: '',
   email: '',
-  requirement: PRODUCT_CATEGORIES_TREE[0]?.name ?? 'Ball Bearings',
+  requirement: '',
   message: ''
 };
 
@@ -55,6 +54,12 @@ export function Contact() {
       ? `${requestedBrand} Products`
       : null;
   const [form, setForm] = useState<FormState>(() => requestedRequirement ? { ...EMPTY, requirement: requestedRequirement, message: `I am interested in ${requestedRequirement}. Please share availability, specifications and quotation.` } : EMPTY);
+
+  useEffect(() => {
+    if (!form.requirement && categoriesTree.length > 0) {
+      setForm((prev) => ({ ...prev, requirement: categoriesTree[0].name }));
+    }
+  }, [categoriesTree, form.requirement]);
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const mapDestination = company.headOfficeMapQuery;

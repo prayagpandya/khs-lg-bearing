@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../server/db.js';
 import { Category } from '../../../../server/models/Category.js';
 import { isAdminRequest } from '../../../lib/adminAuth';
+import { syncCatalogSnapshot } from '../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,6 +68,7 @@ export async function POST(req: NextRequest) {
       description: String(description || '').trim().slice(0, 110),
       subcategories
     });
+    await syncCatalogSnapshot();
     return NextResponse.json({ category: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

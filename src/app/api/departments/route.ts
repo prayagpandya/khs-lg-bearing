@@ -2,38 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../server/db.js';
 import { Department } from '../../../../server/models/Department.js';
 import { isAdminRequest } from '../../../lib/adminAuth';
+import { readCatalogSnapshot, syncCatalogSnapshot } from '../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
-
-const DEFAULT_DEPARTMENTS = [
-  'Sales',
-  'Technical Sales',
-  'Sales / Telecalling',
-  'Marketing',
-  'Operations',
-  'Research and Development',
-  'Accounts',
-  'Human Resources',
-  'Management'
-];
-
-function slugifyDept(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 async function ensureDefaultDepartments() {
   const count = await Department.countDocuments();
   if (count === 0) {
-    await Department.insertMany(
-      DEFAULT_DEPARTMENTS.map((name) => ({
-        id: slugifyDept(name),
-        name
-      }))
-    );
+    const snapshot = readCatalogSnapshot();
+    if (snapshot.departments.length > 0) {
+      await Department.insertMany(snapshot.departments);
+    }
   }
 }
 
@@ -68,7 +47,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Department name is required.' }, { status: 400 });
     }
 
-    const id = slugifyDept(name) || `dept-${Date.now()}`;
+    const id =
+      name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || `dept-${Date.now()}`;
     const existing = await Department.findOne({
       $or: [{ id }, { name: { $regex: `^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' } }]
     });
@@ -80,6 +64,7 @@ export async function POST(req: NextRequest) {
     }
 
     const created = await Department.create({ id, name });
+    await syncCatalogSnapshot();
     return NextResponse.json({ department: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(

@@ -29,7 +29,7 @@ export function OurBrands() {
               <span className="text-signal">Global expertise.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-steel-200">
-              KHS-LG collaborates with premier international engineering manufacturers to supply customers with world-class precision bearings, linear motion systems, and power transmission components for demanding industrial applications.
+              KHS Innovation &amp; Engineering LLP collaborates with premier international engineering manufacturers to supply customers with world-class precision bearings, linear motion systems, and power transmission components for demanding industrial applications.
             </p>
           </div>
         </div>
@@ -153,15 +153,11 @@ export function OurBrands() {
           <div className="khs-brand-highlight-card mt-12 rounded-2xl p-8 sm:p-10 transition-all duration-300">
             <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
-                <div className="khs-highlight-badge mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wider">
-                  <SparklesIcon className="h-3.5 w-3.5" />
-                  <span>KHS-LG Proprietary Manufacturing</span>
-                </div>
                 <h3 className="khs-highlight-title font-display text-2xl font-bold uppercase tracking-wide sm:text-3xl">
-                  Engineered in-house with 50+ years of industrial legacy
+                  Engineered with 50+ years of industrial legacy
                 </h3>
                 <p className="khs-highlight-desc mt-3 max-w-2xl text-sm leading-relaxed">
-                  Alongside leading international brands, KHS-LG manufactures over 13,500+ SKUs of specialized bearings, linear motion guides, and power transmission components, exporting to over 25+ countries worldwide with stringent ISO 9001 certified quality.
+                  Alongside leading international brands, KHS-LG supplies over 13,500+ SKUs of specialized bearings, linear motion guides, and power transmission components, exporting to over 25+ countries worldwide with stringent ISO 9001 certified quality.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-4">
                   <MagneticButton to="/products" variant="yellow">

@@ -29,7 +29,8 @@ import {
   BrochureDownloadModal,
   BrochureViewerModal
 } from '../components/ui/ProductBrochureModals';
-import { getTreeProductById, type TreeProduct } from '../data/productTree';
+import type { TreeProduct } from '../data/productTree';
+import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { NoProductFoundNotice } from '../components/ui/NoProductFoundNotice';
 
@@ -41,6 +42,7 @@ const RANGE_FIELDS = [
 
 export function BearingSearchPage() {
   const [params, setParams] = useSearchParams();
+  const { allProducts } = useCatalogData();
 
   // Read URL query params
   const initialQuery = params.get('q') ?? params.get('search') ?? '';
@@ -64,7 +66,7 @@ export function BearingSearchPage() {
   const [downloadingProduct, setDownloadingProduct] = useState<TreeProduct | null>(null);
 
   const toBrochureProduct = (item: BearingRecord): TreeProduct => {
-    const existing = getTreeProductById(item.slug);
+    const existing = allProducts.find((p) => p.id === item.slug);
     if (existing) {
       return {
         ...existing,

@@ -1,9 +1,9 @@
 import { SearchIcon, SlidersHorizontalIcon } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHero } from '../components/layout/PageHero';
 import { BlogCard } from '../components/sections/BlogCard';
-import { getLatestPosts, searchPosts } from '../data/blog';
+import { blogPosts as initialBlogPosts, type BlogPost } from '../data/blog';
 import { useSeo } from '../hooks/useSeo';
 
 const PAGE_SIZE = 6;
@@ -11,21 +11,51 @@ const PAGE_SIZE = 6;
 export function Blog() {
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [allPosts, setAllPosts] = useState<BlogPost[]>(initialBlogPosts);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/blogs?published=true')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.blogs)) {
+          setAllPosts(data.blogs);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const query = params.get('q') ?? '';
   const category = params.get('category') ?? 'All';
   const sort = params.get('sort') === 'oldest' ? 'oldest' : 'newest';
-  const categories = ['All', ...Array.from(new Set(getLatestPosts().map((post) => post.category)))];
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(allPosts.map((post) => post.category)))],
+    [allPosts]
+  );
   const posts = useMemo(() => {
-    const list = searchPosts(query).filter((post) => category === 'All' || post.category === category);
-    return sort === 'oldest' ? [...list].reverse() : list;
-  }, [category, query, sort]);
+    const q = query.trim().toLowerCase();
+    const list = allPosts.filter((post) => {
+      const matchesCat = category === 'All' || post.category === category;
+      if (!matchesCat) return false;
+      if (!q) return true;
+      return [post.title, post.category, post.excerpt, ...(post.tags || [])]
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+    const sorted = [...list].sort((a, b) => b.date.localeCompare(a.date));
+    return sort === 'oldest' ? sorted.reverse() : sorted;
+  }, [allPosts, category, query, sort]);
   const visiblePosts = posts.slice(0, visible);
 
   useSeo({
     title: 'Engineering Insights',
     description: 'KHS-LG engineering insights on bearings, linear motion, maintenance, manufacturing and OEM solutions.',
     path: '/blog',
-    structuredData: { '@context': 'https://schema.org', '@type': 'Blog', name: 'KHS-LG Engineering Insights', blogPost: getLatestPosts().map((post) => ({ '@type': 'BlogPosting', headline: post.title, url: `https://khslg.com/blog/${post.slug}`, datePublished: post.date })) }
+    structuredData: { '@context': 'https://schema.org', '@type': 'Blog', name: 'KHS-LG Engineering Insights', blogPost: allPosts.map((post) => ({ '@type': 'BlogPosting', headline: post.title, url: `https://khslg.com/blog/${post.slug}`, datePublished: post.date })) }
   });
 
   const updateParams = (key: string, value: string) => {

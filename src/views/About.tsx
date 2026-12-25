@@ -39,7 +39,7 @@ export function About() {
             <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/35 shadow-2xl">
               <div className="overflow-hidden border-b border-white/10">
                 <img
-                  src="/assets/khs-lg-team.jpg"
+                  src="/assets/khs-lg-team.webp"
                   alt="KHS-LG Team — KHS Innovation & Engineering LLP"
                   className="max-h-[min(56vh,460px)] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
                 />

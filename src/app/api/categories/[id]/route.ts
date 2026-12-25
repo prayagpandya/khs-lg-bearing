@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../../server/db.js';
 import { Category } from '../../../../../server/models/Category.js';
 import { isAdminRequest } from '../../../../lib/adminAuth';
+import { syncCatalogSnapshot } from '../../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,7 @@ export async function PUT(
     if (!updated) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 });
     }
+    await syncCatalogSnapshot();
     return NextResponse.json({ category: updated });
   } catch (err) {
     return NextResponse.json(
@@ -53,6 +55,7 @@ export async function DELETE(
     if (!deleted) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 });
     }
+    await syncCatalogSnapshot();
     return NextResponse.json({ deleted: true, id: params.id });
   } catch (err) {
     return NextResponse.json(

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../../server/db.js';
 import { Department } from '../../../../../server/models/Department.js';
 import { isAdminRequest } from '../../../../lib/adminAuth';
+import { syncCatalogSnapshot } from '../../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Department not found' }, { status: 404 });
     }
 
+    await syncCatalogSnapshot();
     return NextResponse.json({ deleted: true });
   } catch (err) {
     return NextResponse.json(

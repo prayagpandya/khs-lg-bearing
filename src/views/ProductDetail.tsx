@@ -21,16 +21,8 @@ import {
   BrochureDownloadModal,
   BrochureViewerModal
 } from '../components/ui/ProductBrochureModals';
-import {
-  ALL_TREE_PRODUCTS,
-  getTreeProductById,
-  TreeProduct
-} from '../data/productTree';
-import {
-  findBrandProductById,
-  getAllBrandProducts
-} from '../data/brandTree';
-import { getBrand } from '../data/brands';
+import type { TreeProduct } from '../data/productTree';
+import { brands } from '../data/brands';
 import { productFamilies } from '../data/productFamilies';
 import { bearingRecords } from '../data/bearingSearch';
 import { COMPANY_WHATSAPP_URL } from '../data/company';
@@ -45,14 +37,13 @@ const LEGACY_SLUG_ALIASES: Record<string, string> = {
 export function ProductDetail() {
   const { slug } = useParams();
   const normalizedSlug = slug ? LEGACY_SLUG_ALIASES[slug] ?? slug : undefined;
-  const { products: dbProducts } = useCatalogData();
+  const { allProducts, loadedFromDb } = useCatalogData();
 
-  // 1. Resolve KHS-LG Tree Product (from MongoDB) or Partner Brand Product
-  const khsProduct =
-    dbProducts.find((p) => p.id === normalizedSlug) ?? getTreeProductById(normalizedSlug);
-  const brandMatch = !khsProduct ? findBrandProductById(normalizedSlug) : undefined;
-  const product: TreeProduct | undefined = khsProduct ?? brandMatch?.product;
-  const brand = brandMatch ? getBrand(brandMatch.brandSlug) : undefined;
+  // Resolve KHS-LG or Partner Brand Product from MongoDB
+  const product: TreeProduct | undefined = allProducts.find((p) => p.id === normalizedSlug);
+  const brand = product?.brand && product.brand !== 'KHS-LG'
+    ? brands.find((b) => b.name === product.brand || b.slug === product.brand)
+    : undefined;
 
   // 2. Check if URL is one of the 8 Product Family slugs (e.g. /products/rolling-bearings)
   const isFamilySlug =
@@ -87,6 +78,14 @@ export function ProductDetail() {
     return <ProductFamily />;
   }
 
+  if (!product && !loadedFromDb) {
+    return (
+      <main className="min-h-screen bg-ink-950 pt-32 pb-20 text-center text-steel-300">
+        Loading product specifications...
+      </main>
+    );
+  }
+
   if (!product) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#05070B] px-5 pt-24">
@@ -113,14 +112,14 @@ export function ProductDetail() {
   // Matching dimensional records from bearingSearch if available
   const dimensionalSpecs = bearingRecords.filter((rec) => rec.slug === product.id);
 
-  // Related products from same brand or same category
-  const siblingPool = brandMatch
-    ? getAllBrandProducts(brandMatch.brandSlug)
-    : ALL_TREE_PRODUCTS.filter((p) => p.categoryId === product.categoryId);
+  // Related products from same brand or same category (from MongoDB)
+  const siblingPool = brand
+    ? allProducts.filter((p) => p.brand === brand.name)
+    : allProducts.filter((p) => (!p.brand || p.brand === 'KHS-LG') && p.categoryId === product.categoryId);
   const relatedProducts = (
     siblingPool.filter((p) => p.id !== product.id).length >= 3
       ? siblingPool.filter((p) => p.id !== product.id)
-      : ALL_TREE_PRODUCTS.filter((p) => p.id !== product.id)
+      : allProducts.filter((p) => p.id !== product.id)
   ).slice(0, 3);
 
   const inquirePath = brand

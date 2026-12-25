@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDB } from '../../../../server/db.js';
 import { Product } from '../../../../server/models/Product.js';
 import { isAdminRequest } from '../../../lib/adminAuth';
+import { syncCatalogSnapshot } from '../../../lib/catalogSnapshot';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,6 +78,7 @@ export async function POST(req: NextRequest) {
       );
     }
     const created = await Product.create(data);
+    await syncCatalogSnapshot();
     return NextResponse.json({ product: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
