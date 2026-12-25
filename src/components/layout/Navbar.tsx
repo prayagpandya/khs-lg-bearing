@@ -15,8 +15,6 @@ import { BrandMegaMenu } from './BrandMegaMenu';
 import { NAV_ITEMS } from '../../data/navigation';
 import { ALL_TREE_PRODUCTS, TreeProduct } from '../../data/productTree';
 import { BearingGlyph } from '../ui/BearingGlyph';
-import { WhatsAppIcon } from '../ui/SocialIcons';
-import { COMPANY_WHATSAPP_URL } from '../../data/company';
 import { NoProductFoundNotice } from '../ui/NoProductFoundNotice';
 
 export function Logo({ className }: { className?: string }) {
@@ -483,18 +481,6 @@ export function Navbar() {
                 </div>
               )}
             </div>
-
-            {/* Direct WhatsApp Quick-Chat in Navbar */}
-            <a
-              href={COMPANY_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Chat on WhatsApp (+91 91752 75964)"
-              aria-label="Chat on WhatsApp"
-              className="navbar-icon-btn hidden sm:flex h-9 w-9 items-center justify-center rounded-full text-[#25D366] transition-colors hover:bg-[#25D366]/15 hover:text-[#25D366]"
-            >
-              <WhatsAppIcon className="h-4 w-4" aria-hidden />
-            </a>
 
             {/* Mobile Hamburger Button */}
             <button
