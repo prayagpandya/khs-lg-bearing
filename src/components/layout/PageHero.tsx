@@ -171,7 +171,13 @@ export function PageHero({
 
   // Standard Page Hero Mode — Transparent over the fixed golden ambient background
   return (
-    <header className="relative overflow-visible pb-6 pt-24 sm:pb-8 sm:pt-28 lg:pb-10 lg:pt-32">
+    <header
+      className={`relative overflow-visible ${
+        rightContent
+          ? 'flex min-h-[calc(100svh-16px)] items-center pb-6 pt-24 sm:pb-8 sm:pt-24 lg:pb-8 lg:pt-24'
+          : 'pb-6 pt-24 sm:pb-8 sm:pt-28 lg:pb-10 lg:pt-32'
+      }`}
+    >
       <div className="relative z-[2] mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <div className="max-w-3xl">

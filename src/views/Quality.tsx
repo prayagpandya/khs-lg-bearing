@@ -3,7 +3,6 @@ import {
   ActivityIcon,
   ArrowRightIcon,
   CheckCircle2Icon,
-  DownloadIcon,
   DraftingCompassIcon,
   EyeIcon,
   FileCheck2Icon,
@@ -123,16 +122,16 @@ export function Quality() {
 
   return (
     <main>
-      {/* 1. HERO: Bold Typography + Full KHS-LG Team Banner */}
+      {/* 1. HERO: Bold Typography + ISO 9001:2015 Certificate Showcase */}
       <header
-        className="relative overflow-hidden border-b border-ink-700 bg-ink-950 pb-12 pt-24 sm:pb-14 sm:pt-28 lg:pb-16 lg:pt-32"
+        className="relative flex min-h-[calc(100svh-16px)] items-center justify-center overflow-hidden border-b border-ink-700 bg-ink-950 pb-8 pt-20 sm:pb-10 sm:pt-24"
         aria-label="Quality assurance introduction"
       >
         <div className="industrial-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
-        <div className="relative mx-auto grid w-full max-w-[1600px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
-          <div>
+        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center gap-10 px-5 sm:px-8 lg:flex-row lg:gap-16">
+          <div className="w-full max-w-xl">
             <TechnicalLabel code="Quality assurance">
-              {company.certification} · Engineering Quality
+              {company.certification} Certified · Engineering Quality
             </TechnicalLabel>
             <RevealText
               as="h1"
@@ -141,30 +140,59 @@ export function Quality() {
               className="mt-3 text-[clamp(2.6rem,5.5vw,4.8rem)] font-bold leading-[0.9] text-white heading-readable-shadow"
             />
             <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-100 text-readable-shadow">
-              Quality at KHS-LG is a connected discipline: understand the application, control every micron, verify performance with documented evidence, and deliver with zero compromise.
+              Certified under {company.certification}, KHS-LG builds quality through engineering review, calibrated metrology, pre-dispatch inspection, and permanent laser traceability.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-100">
-              <span className="matte-glass-pill rounded-xl px-3.5 py-2">Requirement-led</span>
+            <div className="mt-6 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-100">
+              <span className="matte-glass-pill rounded-xl px-3.5 py-2">{company.certification} Certified</span>
               <span className="matte-glass-pill rounded-xl px-3.5 py-2">Evidence-based</span>
               <span className="matte-glass-pill rounded-xl px-3.5 py-2">100% Batch Traceable</span>
             </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxImage({
+                    src: '/assets/quality/06-iso-9001-2015-certificate.png',
+                    title: 'KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate'
+                  })
+                }
+                className="inline-flex items-center gap-2 rounded-xl bg-signal px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 shadow-[0_4px_14px_rgba(245,180,0,0.3)] transition-all hover:bg-signal-bright"
+              >
+                <EyeIcon className="h-4 w-4" aria-hidden />
+                Preview Certificate
+              </button>
+            </div>
           </div>
 
-          {/* Large Hero Visual: KHS-LG Team Banner */}
-          <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/35 shadow-2xl">
-            <div className="overflow-hidden border-b border-white/10">
+          {/* Right Hero Visual: ISO 9001:2015 Certificate Preview (Portrait-fitted, zero side whitespace) */}
+          <div className="matte-glass-card w-fit max-w-full overflow-hidden rounded-2xl border border-signal/45 shadow-2xl">
+            <div
+              className="group relative cursor-pointer overflow-hidden border-b border-white/10"
+              onClick={() =>
+                setLightboxImage({
+                  src: '/assets/quality/06-iso-9001-2015-certificate.png',
+                  title: 'KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate'
+                })
+              }
+            >
               <img
-                src="/assets/quality/01-banner-khs-lg-full-team.jpg"
-                alt="KHS-LG Quality & Engineering Team"
-                className="aspect-[16/10] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                src="/assets/quality/06-iso-9001-2015-certificate.png"
+                alt="KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate"
+                className="block h-[min(75vh,660px)] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               />
+              <div className="absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/45 via-transparent to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-signal px-3 py-1.5 font-mono text-[10px] font-bold uppercase text-ink-950">
+                  <EyeIcon className="h-3.5 w-3.5" /> Click to Enlarge
+                </span>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
-                People Behind Every Precision Bearing
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
+                <CheckCircle2Icon className="h-3.5 w-3.5" aria-hidden />
+                {company.certification} Certified
               </span>
               <span className="font-mono text-[10px] uppercase tracking-wider text-steel-300">
-                {company.certification} Quality Culture
+                Click to enlarge
               </span>
             </div>
           </div>
@@ -617,16 +645,6 @@ export function Quality() {
               KHS Innovation &amp; Engineering LLP maintains {company.certification} certification as the backbone of our documented quality management system — ensuring repeatable inspection, batch traceability, and continuous customer satisfaction.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/assets/quality/06-iso-9001-2015-certificate.pdf"
-                download="KHS-LG-ISO-9001-2015-Certificate.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-signal px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 shadow-[0_4px_14px_rgba(245,180,0,0.3)] transition-all hover:bg-signal-bright"
-              >
-                <DownloadIcon className="h-4 w-4" aria-hidden />
-                Download Certificate (PDF)
-              </a>
               <button
                 type="button"
                 onClick={() =>
@@ -635,7 +653,7 @@ export function Quality() {
                     title: 'KHS Innovation & Engineering LLP — ISO 9001:2015 Certificate'
                   })
                 }
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-5 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-signal hover:text-signal"
+                className="inline-flex items-center gap-2 rounded-xl bg-signal px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 shadow-[0_4px_14px_rgba(245,180,0,0.3)] transition-all hover:bg-signal-bright"
               >
                 <EyeIcon className="h-4 w-4" aria-hidden />
                 Preview Certificate
@@ -643,9 +661,9 @@ export function Quality() {
             </div>
           </Reveal>
 
-          <div className="matte-glass-card overflow-hidden rounded-2xl border border-signal/50 shadow-2xl">
+          <div className="matte-glass-card mx-auto w-fit max-w-full overflow-hidden rounded-2xl border border-signal/50 shadow-2xl">
             <div
-              className="group relative cursor-pointer overflow-hidden border-b border-white/10 bg-white"
+              className="group relative cursor-pointer overflow-hidden border-b border-white/10"
               onClick={() =>
                 setLightboxImage({
                   src: '/assets/quality/06-iso-9001-2015-certificate.png',
@@ -656,10 +674,10 @@ export function Quality() {
               <img
                 src="/assets/quality/06-iso-9001-2015-certificate.png"
                 alt="KHS-LG ISO 9001:2015 Registration Certificate"
-                className="aspect-[4/3] w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                className="block h-[min(62vh,540px)] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </div>
-            <div className="flex items-center justify-between px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 px-4 py-3">
               <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-tech text-signal">
                 <CheckCircle2Icon className="h-3.5 w-3.5" aria-hidden />
                 {company.certification} Certified
