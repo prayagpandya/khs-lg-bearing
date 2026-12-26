@@ -29,7 +29,7 @@ const FEATURED_HOMEPAGE_PRODUCTS: FeaturedProduct[] = [
     code: 'LMB',
     category: 'Linear Motion',
     motion: 'Linear Travel',
-    image: '/assets/products/linear-motion-bearing.webp',
+    image: '/assets/products/Linear Motion Bearings.webp',
     short: 'Recirculating linear ball bushings engineered for smooth, low-friction axial travel in precision automation and machine tools.',
     link: '/products/linear-motion-bearings'
   },

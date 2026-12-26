@@ -93,7 +93,7 @@ export const MOTION_PRODUCTS: MotionProduct[] = [
     pillarName: 'Linear Motion',
     code: 'LM / LME / LMK Series',
     headline: 'Axial Travel • Low Friction',
-    image: '/assets/products/linear-motion-bearing.webp',
+    image: '/assets/products/Linear Motion Bearings.webp',
     link: '/products?category=linear-motion'
   },
   {
