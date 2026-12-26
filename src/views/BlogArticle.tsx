@@ -4,9 +4,9 @@ import { Link, useParams } from 'react-router-dom';
 import { BlogVisual } from '../components/sections/BlogCard';
 import {
   ArticleBlock,
-  blogPosts as initialBlogPosts,
   type BlogPost
 } from '../data/blog';
+import { useBlogsData } from '../hooks/useBlogsData';
 import { MagneticButton } from '../components/ui/MagneticButton';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { useSeo } from '../hooks/useSeo';
@@ -180,10 +180,7 @@ function TableOfContents({
               const id = createAnchorId(heading.text);
               const isActive = activeId === id;
               return (
-                <li
-                  key={`${heading.text}-${index}`}
-                  className={heading.level === 3 ? 'pl-3' : ''}
-                >
+                <li key={`${heading.text}-${index}`}>
                   <button
                     type="button"
                     onClick={() => onSelectHeading(id)}
@@ -230,27 +227,8 @@ function TableOfContents({
 
 export function BlogArticle() {
   const { slug } = useParams();
-  const [posts, setPosts] = useState<BlogPost[]>(initialBlogPosts);
-  const [loaded, setLoaded] = useState(false);
+  const { posts, loaded } = useBlogsData();
   const [activeHeadingId, setActiveHeadingId] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/blogs?published=true')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data?.blogs)) {
-          setPosts(data.blogs);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoaded(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const post = useMemo(
     () => posts.find((item) => item.slug === slug),
@@ -260,7 +238,8 @@ export function BlogArticle() {
   const headings = useMemo(
     () =>
       (post?.content || []).filter(
-        (block): block is Extract<ArticleBlock, { type: 'heading' }> => block.type === 'heading'
+        (block): block is Extract<ArticleBlock, { type: 'heading' }> =>
+          block.type === 'heading' && block.level !== 3
       ),
     [post]
   );

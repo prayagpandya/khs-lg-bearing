@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { PageHero } from '../components/layout/PageHero';
 import { StatsSection } from '../components/sections/StatsSection';
-import { GlobalPresence } from '../components/sections/GlobalPresence';
 import { CTASection } from '../components/sections/CTASection';
 import { Reveal } from '../components/ui/RevealText';
 import { TechnicalLabel } from '../components/ui/SectionHeading';
@@ -108,7 +107,6 @@ export function About() {
       <StatsSection />
       <DealerNetworkSection />
       <ExportFootprintSection />
-      <GlobalPresence />
       <CTASection />
     </main>);
 

@@ -157,6 +157,8 @@ export function BearingSearch() {
               </label>
               <Link
                 to="/bearing-search"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-mono text-[11px] font-bold uppercase tracking-tech text-signal text-readable-shadow hover:underline inline-flex items-center gap-1"
               >
                 Open Full Dimension Finder <ArrowUpRightIcon className="h-3.5 w-3.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]" />

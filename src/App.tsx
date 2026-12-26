@@ -42,7 +42,8 @@ export function App({ showIntroLoader = true, customCursor = true }: AppProps) {
   const isStandaloneViewer =
     typeof window !== 'undefined' &&
     (window.location.pathname.startsWith('/brochure-viewer') ||
-      window.location.pathname.startsWith('/admin'));
+      window.location.pathname.startsWith('/admin') ||
+      window.location.pathname.startsWith('/bearing-search'));
   const hasSeenIntro =
     typeof window !== 'undefined' && sessionStorage.getItem(INTRO_SEEN_KEY) === '1';
   const effectiveLoader = showIntroLoader && !isStandaloneViewer && !hasSeenIntro;

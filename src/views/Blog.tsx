@@ -1,9 +1,9 @@
 import { SearchIcon, SlidersHorizontalIcon } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHero } from '../components/layout/PageHero';
 import { BlogCard } from '../components/sections/BlogCard';
-import { blogPosts as initialBlogPosts, type BlogPost } from '../data/blog';
+import { useBlogsData } from '../hooks/useBlogsData';
 import { useSeo } from '../hooks/useSeo';
 
 const PAGE_SIZE = 6;
@@ -11,22 +11,7 @@ const PAGE_SIZE = 6;
 export function Blog() {
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [allPosts, setAllPosts] = useState<BlogPost[]>(initialBlogPosts);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/blogs?published=true')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data?.blogs)) {
-          setAllPosts(data.blogs);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { posts: allPosts } = useBlogsData();
 
   const query = params.get('q') ?? '';
   const category = params.get('category') ?? 'All';

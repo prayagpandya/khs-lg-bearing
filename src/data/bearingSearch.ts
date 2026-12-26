@@ -207,6 +207,12 @@ function normalise(value: string) {
   return value.trim().toLowerCase();
 }
 
+function tokenize(value: string) {
+  return normalise(value)
+    .split(/[\s\-_/(),.&]+/)
+    .filter(Boolean);
+}
+
 function numericValue(value: string) {
   if (!value || !value.trim()) return undefined;
   const parsed = Number(value);
@@ -230,19 +236,61 @@ function textRank(record: BearingRecord, query: string) {
   const category = normalise(record.category);
   if (partNumber === term) return 0;
   if (partNumber.startsWith(term)) return 1;
-  if (series.includes(term)) return 2;
+  if (partNumber.includes(term) || series.includes(term)) return 2;
   if (name.includes(term) || category.includes(term)) return 3;
   return 4;
+}
+
+function editDistanceAtMostOne(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+    } else {
+      edits++;
+      if (edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else {
+        i++;
+        j++;
+      }
+    }
+  }
+  if (i < a.length || j < b.length) edits++;
+  return edits <= 1;
 }
 
 export function searchProducts(query: string, records = bearingRecords) {
   const term = normalise(query);
   if (!term) return records;
+  const tokens = tokenize(term);
+  const compactTerm = term.replace(/[\s\-_/(),.&]+/g, '');
+
   return records
-    .filter((record) =>
-      [record.partNumber, record.name, record.category, record.series]
-        .some((value) => normalise(value).includes(term))
-    )
+    .filter((record) => {
+      const haystack = normalise(
+        `${record.partNumber} ${record.name} ${record.category} ${record.series} ${record.slug}`
+      );
+      if (haystack.includes(term)) return true;
+      const compactHaystack = haystack.replace(/[\s\-_/(),.&]+/g, '');
+      if (compactTerm && compactHaystack.includes(compactTerm)) return true;
+      const haystackWords = tokenize(haystack);
+      return (
+        tokens.length > 0 &&
+        tokens.every(
+          (tok) =>
+            haystack.includes(tok) ||
+            (tok.length >= 4 &&
+              !/\d/.test(tok) &&
+              haystackWords.some((w) => editDistanceAtMostOne(tok, w)))
+        )
+      );
+    })
     .sort((a, b) => textRank(a, term) - textRank(b, term));
 }
 

@@ -459,16 +459,15 @@ export function Navbar() {
 
                   {/* Dropdown Footer */}
                   <div className="mt-2.5 border-t border-ink-800/80 pt-2 flex items-center justify-between text-[11px] font-mono text-steel-400 px-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchOpen(false);
-                        navigate('/bearing-search');
-                      }}
+                    <Link
+                      to="/bearing-search"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setSearchOpen(false)}
                       className="text-steel-400 hover:text-signal hover:underline inline-flex items-center gap-1 transition-colors"
                     >
                       <span>Dimensional Search</span>
-                    </button>
+                    </Link>
                     <button
                       type="button"
                       onClick={() => {

@@ -102,8 +102,9 @@ export function BearingSearchPage() {
     path: '/bearing-search'
   });
 
-  // Sync state if URL changes
+  // Consume any incoming URL query parameters once into local state, keeping /bearing-search URL clean
   useEffect(() => {
+    if (!params.toString()) return;
     const q = params.get('q') ?? params.get('search') ?? '';
     const dMin = params.get('d_min') ?? '';
     const dMax = params.get('d_max') ?? '';
@@ -118,36 +119,15 @@ export function BearingSearchPage() {
     setOuterDiameter({ min: DMin, max: DMax });
     setWidth({ min: BMin, max: BMax });
     setSelectedCategory(cat);
-  }, [params]);
-
-  // Push updates to URL
-  const updateUrlParams = (
-    newQuery: string,
-    newCat: string,
-    d: { min: string; max: string },
-    D: { min: string; max: string },
-    B: { min: string; max: string }
-  ) => {
-    const next = new URLSearchParams();
-    if (newQuery.trim()) next.set('q', newQuery.trim());
-    if (newCat && newCat !== 'All Categories') next.set('category', newCat);
-    if (d.min) next.set('d_min', d.min);
-    if (d.max) next.set('d_max', d.max);
-    if (D.min) next.set('D_min', D.min);
-    if (D.max) next.set('D_max', D.max);
-    if (B.min) next.set('B_min', B.min);
-    if (B.max) next.set('B_max', B.max);
-    setParams(next, { replace: true });
-  };
+    setParams({}, { replace: true });
+  }, [params, setParams]);
 
   const handleQueryChange = (val: string) => {
     setQuery(val);
-    updateUrlParams(val, selectedCategory, innerDiameter, outerDiameter, width);
   };
 
   const handleCategoryChange = (cat: string) => {
     setSelectedCategory(cat);
-    updateUrlParams(query, cat, innerDiameter, outerDiameter, width);
   };
 
   const handleRangeChange = (
@@ -158,17 +138,11 @@ export function BearingSearchPage() {
     if (val && !/^\d*(\.\d*)?$/.test(val)) return;
 
     if (key === 'innerDiameter') {
-      const next = { ...innerDiameter, [side]: val };
-      setInnerDiameter(next);
-      updateUrlParams(query, selectedCategory, next, outerDiameter, width);
+      setInnerDiameter((prev) => ({ ...prev, [side]: val }));
     } else if (key === 'outerDiameter') {
-      const next = { ...outerDiameter, [side]: val };
-      setOuterDiameter(next);
-      updateUrlParams(query, selectedCategory, innerDiameter, next, width);
+      setOuterDiameter((prev) => ({ ...prev, [side]: val }));
     } else {
-      const next = { ...width, [side]: val };
-      setWidth(next);
-      updateUrlParams(query, selectedCategory, innerDiameter, outerDiameter, next);
+      setWidth((prev) => ({ ...prev, [side]: val }));
     }
   };
 
@@ -178,7 +152,6 @@ export function BearingSearchPage() {
     setInnerDiameter({ min: '', max: '' });
     setOuterDiameter({ min: '', max: '' });
     setWidth({ min: '', max: '' });
-    setParams({});
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -376,7 +349,6 @@ export function BearingSearchPage() {
                     onClick={() => {
                       const next = { min: String(bore), max: String(bore) };
                       setInnerDiameter(next);
-                      updateUrlParams(query, selectedCategory, next, outerDiameter, width);
                     }}
                     className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
                       innerDiameter.min === String(bore) && innerDiameter.max === String(bore)

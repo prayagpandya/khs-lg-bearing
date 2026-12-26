@@ -20,6 +20,7 @@ import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { COMPANY_PHONE, COMPANY_PHONE_RAW } from '../data/company';
 import { COUNTRY_CODES } from '../data/countryCodes';
 import { ApplicationFormData, Job, openWhatsAppApplication } from '../data/jobs';
+import { useJobsData } from '../hooks/useJobsData';
 import { startSmoothScroll, stopSmoothScroll } from '../hooks/useSmoothScroll';
 import { useSeo } from '../hooks/useSeo';
 
@@ -129,24 +130,9 @@ export function Careers() {
 }
 
 function FeaturedJobs({ onApply }: { onApply: (job: Job) => void }) {
-  const [openings, setOpenings] = useState<Job[]>([]);
+  const { jobs: openings } = useJobsData();
   const [filter, setFilter] = useState('All');
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/jobs?active=true')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && Array.isArray(data?.jobs)) {
-          setOpenings(data.jobs);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const filters = useMemo(() => {
     const base = ['All', 'Sales', 'Technical', 'Internship'];

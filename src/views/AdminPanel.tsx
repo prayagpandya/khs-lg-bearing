@@ -27,6 +27,8 @@ import {
 import type { TreeProduct } from '../data/productTree';
 import type { ArticleBlock, BlogPost } from '../data/blog';
 import { invalidateCatalogCache, type DbCategory } from '../hooks/useCatalogData';
+import { invalidateBlogsCache } from '../hooks/useBlogsData';
+import { invalidateJobsCache } from '../hooks/useJobsData';
 
 const TOKEN_STORAGE_KEY = 'khs_lg_admin_token';
 
@@ -410,6 +412,8 @@ export function AdminPanel() {
 
   const fetchProducts = useCallback(async () => {
     invalidateCatalogCache();
+    invalidateBlogsCache();
+    invalidateJobsCache();
     setLoading(true);
     try {
       const [prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
@@ -4034,13 +4038,6 @@ export function AdminPanel() {
                               className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
                             >
                               + Heading
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => addBlockToSection(secIdx, 'heading', 3)}
-                              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold text-steel-100 hover:border-signal hover:text-signal"
-                            >
-                              + Subheading
                             </button>
                             <button
                               type="button"
