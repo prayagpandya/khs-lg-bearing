@@ -129,7 +129,7 @@ export const stats: Stat[] = [
   { value: 13500, suffix: '+', label: 'KHS-LG SKUs', note: 'Across industrial motion categories' },
   { value: 12000, suffix: '+', label: 'Customers Served', note: 'Across industrial markets' },
   { value: 25, suffix: '+', label: 'Export Countries', note: 'International market reach' },
-  { value: 99, suffix: '+', label: 'Team Members', note: 'Engineers, specialists & operations staff' }
+  { value: 90, suffix: '+', label: 'Team Members', note: 'Engineers, specialists & operations staff' }
 ];
 
 export const markets: { country: string; lat: number; lon: number }[] = [

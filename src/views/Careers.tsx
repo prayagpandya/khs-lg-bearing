@@ -68,29 +68,29 @@ export function Careers() {
         <div className="w-full max-w-xl shrink-0 lg:w-[44%]">
           <div className="matte-glass-card rounded-2xl border border-signal/35 p-6 sm:p-7 shadow-2xl space-y-5">
             <div className="border-b border-white/10 pb-4">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-tech text-signal">
+              <p className="font-mono text-xs font-semibold uppercase tracking-tech text-signal">
                 Life at KHS-LG
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold uppercase text-white heading-readable-shadow sm:text-3xl">
                 Engineering Growth &amp; Real Ownership
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-steel-100 text-readable-shadow">
+              <p className="mt-2.5 text-base leading-relaxed text-steel-100 text-readable-shadow">
                 From application engineering and quality metrology to national sales and export operations, every role directly impacts industrial reliability.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-3.5">
-                <p className="font-display text-xl font-bold text-signal">50+ Years</p>
-                <p className="mt-0.5 text-xs text-steel-200">Industrial heritage &amp; mentorship</p>
+              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-4">
+                <p className="font-display text-2xl font-bold text-signal">50+ Years</p>
+                <p className="mt-1 text-sm text-steel-200">Industrial heritage &amp; mentorship</p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-3.5">
-                <p className="font-display text-xl font-bold text-signal">99+ People</p>
-                <p className="mt-0.5 text-xs text-steel-200">Collaborative cross-functional team</p>
+              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-4">
+                <p className="font-display text-2xl font-bold text-signal">99+ People</p>
+                <p className="mt-1 text-sm text-steel-200">Collaborative cross-functional team</p>
               </div>
             </div>
             <a
               href="#featured-jobs"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-signal-bright"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-signal-bright"
             >
               View Open Positions
               <ArrowDownIcon className="h-4 w-4" aria-hidden />
@@ -110,7 +110,7 @@ export function Careers() {
               Learn. Contribute. <span className="text-signal">Grow.</span>
             </h2>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-steel-100 text-readable-shadow">
+          <p className="max-w-xl text-base leading-relaxed text-steel-100 text-readable-shadow">
             Build your career with hands-on exposure to real industrial bearing solutions, alongside an experienced team that values initiative, continuous learning, and practical execution.
           </p>
         </div>
@@ -118,31 +118,31 @@ export function Careers() {
         {/* 3 Distinct Growth Pillars */}
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <div className="matte-glass-card group rounded-2xl p-6 transition-all">
-            <span className="font-mono text-[10px] uppercase tracking-tech text-signal">01 / Industry Exposure</span>
-            <h3 className="mt-3 font-display text-xl font-bold uppercase text-steel-50 group-hover:text-signal">
+            <span className="font-mono text-xs uppercase tracking-tech text-signal">01 / Industry Exposure</span>
+            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-steel-50 group-hover:text-signal">
               Real Industrial Impact
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-steel-100 text-readable-shadow">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-steel-100 text-readable-shadow">
               Work with world-class bearing technologies and precision motion solutions across automotive, automation, steel mills, and heavy equipment sectors.
             </p>
           </div>
 
           <div className="matte-glass-card group rounded-2xl p-6 transition-all">
-            <span className="font-mono text-[10px] uppercase tracking-tech text-signal">02 / Mentorship</span>
-            <h3 className="mt-3 font-display text-xl font-bold uppercase text-steel-50 group-hover:text-signal">
+            <span className="font-mono text-xs uppercase tracking-tech text-signal">02 / Mentorship</span>
+            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-steel-50 group-hover:text-signal">
               Mentorship & Learning
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-steel-100 text-readable-shadow">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-steel-100 text-readable-shadow">
               Gain hands-on guidance from industry specialists with 50+ years of domain heritage, mastering customer consultation, technical sales, and commercial skills.
             </p>
           </div>
 
           <div className="matte-glass-card group rounded-2xl p-6 transition-all">
-            <span className="font-mono text-[10px] uppercase tracking-tech text-signal">03 / Advancement</span>
-            <h3 className="mt-3 font-display text-xl font-bold uppercase text-steel-50 group-hover:text-signal">
+            <span className="font-mono text-xs uppercase tracking-tech text-signal">03 / Advancement</span>
+            <h3 className="mt-3 font-display text-2xl font-bold uppercase text-steel-50 group-hover:text-signal">
               Merit-Based Growth
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-steel-100 text-readable-shadow">
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-steel-100 text-readable-shadow">
               Whether you are a fresher or an experienced professional, KHS-LG recognizes ambition and performance with clear responsibilities and leadership avenues.
             </p>
           </div>
@@ -151,19 +151,19 @@ export function Careers() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-2">
           <a
             href="#featured-jobs"
-            className="inline-flex items-center gap-2 font-display text-xs font-bold uppercase tracking-[0.14em] text-signal hover:text-signal-bright"
+            className="inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.14em] text-signal hover:text-signal-bright"
           >
             Explore open vacancies <ArrowDownIcon className="h-4 w-4" aria-hidden />
           </a>
-          <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">
+          <span className="font-mono text-xs uppercase tracking-tech text-steel-200 text-readable-shadow">
             Head Office: Mumbai · Opportunities across Sales, Technical, Operations
           </span>
         </div>
       </div>
     </section>
-    <section className="bg-ink-950 py-12 lg:py-18"><div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><TechnicalLabel code="02 / Areas">Explore your opportunity</TechnicalLabel><div className="mt-8 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-2 xl:grid-cols-4">{AREAS.map((area, index) => <article key={area.name} className="group bg-ink-950 p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-ink-800"><div className="flex items-start justify-between"><area.icon className="h-6 w-6 text-signal" strokeWidth={1.5} aria-hidden /><span className="font-mono text-[9px] tracking-tech text-steel-200 text-readable-shadow">{String(index + 1).padStart(2, '0')}</span></div><h2 className="mt-10 font-display text-2xl font-semibold uppercase leading-none text-white heading-readable-shadow group-hover:text-signal">{area.name}</h2><p className="mt-4 text-sm leading-relaxed text-steel-100 text-readable-shadow">{area.description}</p></article>)}</div></div></section>
+    <section className="bg-ink-950 py-12 lg:py-18"><div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8"><TechnicalLabel code="02 / Areas">Explore your opportunity</TechnicalLabel><div className="mt-8 grid gap-px border border-ink-700 bg-ink-700 md:grid-cols-2 xl:grid-cols-4">{AREAS.map((area, index) => <article key={area.name} className="group bg-ink-950 p-7 transition-all duration-300 hover:-translate-y-1 hover:bg-ink-800"><div className="flex items-start justify-between"><area.icon className="h-6 w-6 text-signal" strokeWidth={1.5} aria-hidden /><span className="font-mono text-xs tracking-tech text-steel-200 text-readable-shadow">{String(index + 1).padStart(2, '0')}</span></div><h2 className="mt-8 font-display text-2xl sm:text-3xl font-semibold uppercase leading-none text-white heading-readable-shadow group-hover:text-signal">{area.name}</h2><p className="mt-4 text-base leading-relaxed text-steel-100 text-readable-shadow">{area.description}</p></article>)}</div></div></section>
     <FeaturedJobs onApply={openApplication} />
-    <section className="bg-ink-950 py-12 lg:py-18"><div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 text-center sm:px-8"><TechnicalLabel code="04 / Next step" className="justify-center">Ready to grow with KHS-LG?</TechnicalLabel><h2 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem,6vw,5.5rem)] font-bold uppercase leading-[0.9] text-white heading-readable-shadow">Your next chapter <span className="text-signal">starts here.</span></h2><p className="mt-6 max-w-xl text-[15px] leading-relaxed text-steel-100 text-readable-shadow">Explore our open positions and take the next step in your career.</p><div className="mt-9 flex flex-wrap justify-center gap-3"><MagneticButton href="#featured-jobs" variant="yellow" icon={<ArrowDownIcon className="h-4 w-4" aria-hidden />}>View open positions</MagneticButton><a href={`https://wa.me/${COMPANY_PHONE_RAW}?text=${encodeURIComponent('Hello KHS-LG Careers Team, I have a query regarding career opportunities at KHS-LG.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-ink-600 px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel-100 text-readable-shadow hover:border-signal hover:text-signal">Have a question? WhatsApp</a></div><p className="mt-6 font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow">{COMPANY_PHONE}</p></div></section>
+    <section className="bg-ink-950 py-12 lg:py-18"><div className="mx-auto flex w-full max-w-[1200px] flex-col items-center px-5 text-center sm:px-8"><TechnicalLabel code="04 / Next step" className="justify-center">Ready to grow with KHS-LG?</TechnicalLabel><h2 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem,6vw,5.5rem)] font-bold uppercase leading-[0.9] text-white heading-readable-shadow">Your next chapter <span className="text-signal">starts here.</span></h2><p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-steel-100 text-readable-shadow">Explore our open positions and take the next step in your career.</p><div className="mt-9 flex flex-wrap justify-center gap-3"><MagneticButton href="#featured-jobs" variant="yellow" icon={<ArrowDownIcon className="h-4 w-4" aria-hidden />}>View open positions</MagneticButton><a href={`https://wa.me/${COMPANY_PHONE_RAW}?text=${encodeURIComponent('Hello KHS-LG Careers Team, I have a query regarding career opportunities at KHS-LG.')}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 border border-ink-600 px-6 py-3.5 font-display text-sm font-semibold uppercase tracking-[0.14em] text-steel-100 text-readable-shadow hover:border-signal hover:text-signal">Have a question? WhatsApp</a></div><p className="mt-6 font-mono text-xs uppercase tracking-tech text-steel-200 text-readable-shadow">{COMPANY_PHONE}</p></div></section>
     {selectedJob && <ApplicationModal job={selectedJob} onClose={() => setSelectedJob(null)} />}
   </main>;
 }
@@ -205,15 +205,15 @@ function FeaturedJobs({ onApply }: { onApply: (job: Job) => void }) {
     setExpandedJobId(null);
   };
 
-  return <section id="featured-jobs" className="relative border-y border-ink-700 bg-ink-900 py-12 lg:py-18"><div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden /><div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8"><div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between"><div><TechnicalLabel code="03 / Open positions">Featured jobs</TechnicalLabel><h2 className="mt-5 font-display text-4xl font-bold uppercase text-white heading-readable-shadow sm:text-5xl">Find your next move.</h2></div><div className="flex items-end justify-between gap-8 lg:flex-col lg:items-end lg:gap-3"><p className="max-w-sm text-sm leading-relaxed text-steel-100 text-readable-shadow lg:text-right">Explore current opportunities at Mumbai HO and take the next step with KHS-LG.</p><span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">{String(filteredJobs.length).padStart(2, '0')} open positions</span></div></div><div className="matte-glass-bar mt-8 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3"><span className="mr-3 font-mono text-[9px] uppercase tracking-tech text-steel-200 text-readable-shadow">Filter by</span>{filters.map((item) => <button key={item} type="button" onClick={() => chooseFilter(item)} aria-pressed={filter === item} className={`rounded-lg border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors ${filter === item ? 'border-signal bg-signal text-ink-950 font-bold' : 'border-white/15 bg-white/[0.04] text-steel-100 text-readable-shadow hover:border-signal/60 hover:text-signal'}`}>{item}</button>)}</div><div className="mt-5 space-y-3">{filteredJobs.map((job) => <JobRow key={job.id} job={job} index={openings.indexOf(job)} expanded={expandedJobId === job.id} onToggle={() => setExpandedJobId((current) => current === job.id ? null : job.id)} onApply={onApply} />)}</div></div></section>;
+  return <section id="featured-jobs" className="relative border-y border-ink-700 bg-ink-900 py-12 lg:py-18"><div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden /><div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8"><div className="flex flex-col gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between"><div><TechnicalLabel code="03 / Open positions">Featured jobs</TechnicalLabel><h2 className="mt-5 font-display text-4xl font-bold uppercase text-white heading-readable-shadow sm:text-5xl">Find your next move.</h2></div><div className="flex items-end justify-between gap-8 lg:flex-col lg:items-end lg:gap-3"><p className="max-w-sm text-base leading-relaxed text-steel-100 text-readable-shadow lg:text-right">Explore current opportunities at Mumbai HO and take the next step with KHS-LG.</p><span className="whitespace-nowrap font-mono text-xs uppercase tracking-tech text-signal text-readable-shadow">{String(filteredJobs.length).padStart(2, '0')} open positions</span></div></div><div className="matte-glass-bar mt-8 flex flex-wrap items-center gap-2 rounded-2xl px-4 py-3"><span className="mr-3 font-mono text-xs uppercase tracking-tech text-steel-200 text-readable-shadow">Filter by</span>{filters.map((item) => <button key={item} type="button" onClick={() => chooseFilter(item)} aria-pressed={filter === item} className={`rounded-lg border px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${filter === item ? 'border-signal bg-signal text-ink-950 font-bold' : 'border-white/15 bg-white/[0.04] text-steel-100 text-readable-shadow hover:border-signal/60 hover:text-signal'}`}>{item}</button>)}</div><div className="mt-5 space-y-3">{filteredJobs.map((job) => <JobRow key={job.id} job={job} index={openings.indexOf(job)} expanded={expandedJobId === job.id} onToggle={() => setExpandedJobId((current) => current === job.id ? null : job.id)} onApply={onApply} />)}</div></div></section>;
 }
 
 function JobRow({ job, index, expanded, onToggle, onApply }: { job: Job; index: number; expanded: boolean; onToggle: () => void; onApply: (job: Job) => void }) {
-  return <article className={`group relative border-b border-ink-700 transition-colors duration-300 ${expanded ? 'bg-ink-950' : 'hover:bg-ink-800'}`}><span className={`absolute bottom-0 left-0 top-0 w-px origin-top bg-signal transition-transform duration-300 ${expanded ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'}`} aria-hidden /><button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`job-details-${job.id}`} className="grid w-full items-center gap-5 px-4 py-7 text-left sm:grid-cols-[56px_minmax(0,1fr)_180px_auto] sm:px-6 lg:gap-8 lg:px-8"><span className={`font-mono text-sm tracking-tech text-readable-shadow transition-colors ${expanded ? 'text-signal' : 'text-signal/85 group-hover:text-signal'}`}>{String(index + 1).padStart(2, '0')}</span><span className="min-w-0"><strong className="block font-display text-2xl font-semibold uppercase leading-none text-white heading-readable-shadow transition-colors group-hover:text-signal sm:text-3xl">{job.title}</strong><span className="mt-3 block font-mono text-[10px] uppercase tracking-[0.12em] text-steel-200 text-readable-shadow">{job.department} <span className="mx-1 text-steel-400">/</span> {job.location}</span></span><span className="font-mono text-[10px] uppercase tracking-tech text-steel-200 text-readable-shadow sm:text-right">{job.type}</span><span className="inline-flex items-center gap-2 justify-self-start font-display text-sm font-semibold uppercase tracking-[0.14em] text-signal text-readable-shadow sm:justify-self-end">{expanded ? 'Close role' : 'View role'} <ArrowUpRightIcon className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-90' : 'group-hover:translate-x-1 group-hover:-translate-y-1'}`} aria-hidden /></span></button>{expanded && <div id={`job-details-${job.id}`} className="grid gap-8 border-t border-ink-700 px-4 pb-8 pt-7 sm:px-[92px] lg:grid-cols-[1.1fr_1fr_1fr_auto] lg:items-start lg:px-[124px]"><div><p className="font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">Job overview</p><p className="mt-4 max-w-md text-sm leading-relaxed text-steel-100 text-readable-shadow">{job.overview}</p></div><DetailList label="Responsibilities" items={job.responsibilities} /><DetailList label="Requirements" items={job.requirements} /><button type="button" onClick={() => onApply(job)} aria-label={`Apply for ${job.title}`} className="inline-flex items-center gap-2 self-end whitespace-nowrap border border-signal bg-ink-950/80 px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-ink-950 lg:mb-1">Apply now <ArrowUpRightIcon className="h-4 w-4" aria-hidden /></button></div>}</article>;
+  return <article className={`group relative border-b border-ink-700 transition-colors duration-300 ${expanded ? 'bg-ink-950' : 'hover:bg-ink-800'}`}><span className={`absolute bottom-0 left-0 top-0 w-px origin-top bg-signal transition-transform duration-300 ${expanded ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'}`} aria-hidden /><button type="button" onClick={onToggle} aria-expanded={expanded} aria-controls={`job-details-${job.id}`} className="grid w-full items-center gap-5 px-4 py-7 text-left sm:grid-cols-[56px_minmax(0,1fr)_180px_auto] sm:px-6 lg:gap-8 lg:px-8"><span className={`font-mono text-base tracking-tech text-readable-shadow transition-colors ${expanded ? 'text-signal' : 'text-signal/85 group-hover:text-signal'}`}>{String(index + 1).padStart(2, '0')}</span><span className="min-w-0"><strong className="block font-display text-2xl font-semibold uppercase leading-none text-white heading-readable-shadow transition-colors group-hover:text-signal sm:text-3xl">{job.title}</strong><span className="mt-3 block font-mono text-xs uppercase tracking-[0.12em] text-steel-200 text-readable-shadow">{job.department} <span className="mx-1 text-steel-400">/</span> {job.location}</span></span><span className="font-mono text-xs uppercase tracking-tech text-steel-200 text-readable-shadow sm:text-right">{job.type}</span><span className="inline-flex items-center gap-2 justify-self-start font-display text-sm font-semibold uppercase tracking-[0.14em] text-signal text-readable-shadow sm:justify-self-end">{expanded ? 'Close role' : 'View role'} <ArrowUpRightIcon className={`h-4 w-4 transition-transform duration-300 ${expanded ? 'rotate-90' : 'group-hover:translate-x-1 group-hover:-translate-y-1'}`} aria-hidden /></span></button>{expanded && <div id={`job-details-${job.id}`} className="grid gap-8 border-t border-ink-700 px-4 pb-8 pt-7 sm:px-[92px] lg:grid-cols-[1.1fr_1fr_1fr_auto] lg:items-start lg:px-[124px]"><div><p className="font-mono text-xs uppercase tracking-tech text-signal text-readable-shadow">Job overview</p><p className="mt-4 max-w-md text-base leading-relaxed text-steel-100 text-readable-shadow">{job.overview}</p></div><DetailList label="Responsibilities" items={job.responsibilities} /><DetailList label="Requirements" items={job.requirements} /><button type="button" onClick={() => onApply(job)} aria-label={`Apply for ${job.title}`} className="inline-flex items-center gap-2 self-end whitespace-nowrap border border-signal bg-ink-950/80 px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-ink-950 lg:mb-1">Apply now <ArrowUpRightIcon className="h-4 w-4" aria-hidden /></button></div>}</article>;
 }
 
 function DetailList({ label, items }: { label: string; items: string[] }) {
-  return <div><p className="font-mono text-[10px] uppercase tracking-tech text-signal text-readable-shadow">{label}</p><ul className="mt-4 space-y-2 text-sm leading-relaxed text-steel-100 text-readable-shadow">{items.map((item) => <li key={item} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 bg-signal" aria-hidden />{item}</li>)}</ul></div>;
+  return <div><p className="font-mono text-xs uppercase tracking-tech text-signal text-readable-shadow">{label}</p><ul className="mt-4 space-y-2 text-base leading-relaxed text-steel-100 text-readable-shadow">{items.map((item) => <li key={item} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden />{item}</li>)}</ul></div>;
 }
 
 function ApplicationModal({ job, onClose }: { job: Job; onClose: () => void }) {

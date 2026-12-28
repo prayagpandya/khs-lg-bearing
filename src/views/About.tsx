@@ -44,7 +44,7 @@ export function About() {
                 <p className="text-[11px] text-steel-200">Industry Legacy</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#0B0F18]/80 px-3.5 py-3">
-                <p className="font-display text-lg font-bold text-signal">99+ People</p>
+                <p className="font-display text-lg font-bold text-signal">90+ People</p>
                 <p className="text-[11px] text-steel-200">Dedicated Team</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#0B0F18]/80 px-3.5 py-3">
@@ -85,7 +85,7 @@ export function About() {
               </div>
               <div className="flex flex-col gap-0.5 px-5 py-3.5">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-tech text-signal">
-                  Our People · 99+ Team Professionals
+                  Our People · 90+ Team Professionals
                 </p>
                 <p className="text-sm text-steel-100 text-readable-shadow">
                   Engineers, application specialists &amp; operations professionals driving reliable motion.
