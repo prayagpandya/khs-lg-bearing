@@ -229,7 +229,18 @@ export function ExportFootprintSection() {
               detailLabel="Region"
               detailValue={selectedCountry.region}
               description={regionDescriptions[selectedCountry.region] ?? 'This export market is part of KHS-LG\'s international distribution footprint, supporting access to diverse industrial demand.'}
-              accentLabel="Active"
+              dots={(() => {
+                const total = exportCountries.length;
+                const windowSize = Math.min(12, total);
+                const activeIndex = Math.max(0, exportCountries.findIndex((c) => c.id === selectedCountry.id));
+                const start = Math.max(0, Math.min(activeIndex - Math.floor(windowSize / 2), total - windowSize));
+                return exportCountries.slice(start, start + windowSize).map((country) => ({
+                  id: country.id,
+                  label: country.country,
+                  active: country.id === selectedCountry.id,
+                  onSelect: () => selectCountry(country.id)
+                }));
+              })()}
             />
           </div>
         </div>

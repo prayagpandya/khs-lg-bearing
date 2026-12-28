@@ -102,6 +102,19 @@ export function DealerNetworkSection() {
   const mapFocusTransform = `translate(${INDIA_MAP_WIDTH / 2 + focusTranslateX} ${INDIA_MAP_HEIGHT / 2 + focusTranslateY}) scale(1.015) translate(${-INDIA_MAP_WIDTH / 2} ${-INDIA_MAP_HEIGHT / 2})`;
   const dealerCount = dealerCities.filter((city) => city.active).length;
 
+  const dealerDots = useMemo(() => {
+    const total = dealerCities.length;
+    const windowSize = Math.min(12, total);
+    const activeIndex = Math.max(0, dealerCities.findIndex((c) => c.id === selectedCity.id));
+    const start = Math.max(0, Math.min(activeIndex - Math.floor(windowSize / 2), total - windowSize));
+    return dealerCities.slice(start, start + windowSize).map((city) => ({
+      id: city.id,
+      label: city.city,
+      active: city.id === selectedCity.id,
+      onSelect: () => selectCity(city.id)
+    }));
+  }, [selectedCity.id]);
+
   return (
     <section aria-label="Our dealer network" className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-6 lg:py-8">
       <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
@@ -129,7 +142,20 @@ export function DealerNetworkSection() {
                   {dealerCities.map((city) => {
                     const position = projectIndiaPosition(city.latitude, city.longitude);
                     const active = city.id === selectedCityId;
-                    return (
+                    const dealerDots = useMemo(() => {
+    const total = dealerCities.length;
+    const windowSize = Math.min(12, total);
+    const activeIndex = Math.max(0, dealerCities.findIndex((c) => c.id === selectedCity.id));
+    const start = Math.max(0, Math.min(activeIndex - Math.floor(windowSize / 2), total - windowSize));
+    return dealerCities.slice(start, start + windowSize).map((city) => ({
+      id: city.id,
+      label: city.city,
+      active: city.id === selectedCity.id,
+      onSelect: () => selectCity(city.id)
+    }));
+  }, [selectedCity.id]);
+
+  return (
                       <g key={city.id} className="cursor-pointer" onClick={() => selectCity(city.id)} role="button" tabIndex={0} aria-pressed={active} aria-label={`View ${city.city} dealer network`} onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault();
@@ -155,7 +181,7 @@ export function DealerNetworkSection() {
               detailLabel="Dealer Network"
               detailValue="India"
               description={cityDescriptions[selectedCity.id] ?? 'This important industrial location supports KHS-LG\'s domestic distribution network across the region.'}
-              accentLabel="Active"
+              dots={dealerDots}
             />
           </div>
 
@@ -165,7 +191,20 @@ export function DealerNetworkSection() {
           <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.16em] text-steel-400">Zonal offices</span>
           {zonalOfficeCities.map((city) => {
             const active = city.id === selectedCityId;
-            return (
+            const dealerDots = useMemo(() => {
+    const total = dealerCities.length;
+    const windowSize = Math.min(12, total);
+    const activeIndex = Math.max(0, dealerCities.findIndex((c) => c.id === selectedCity.id));
+    const start = Math.max(0, Math.min(activeIndex - Math.floor(windowSize / 2), total - windowSize));
+    return dealerCities.slice(start, start + windowSize).map((city) => ({
+      id: city.id,
+      label: city.city,
+      active: city.id === selectedCity.id,
+      onSelect: () => selectCity(city.id)
+    }));
+  }, [selectedCity.id]);
+
+  return (
               <button
                 key={city.id}
                 type="button"

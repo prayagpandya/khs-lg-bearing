@@ -3565,6 +3565,11 @@ video {
   --tw-shadow-colored: 0 0 12px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
+.shadow-\[0_0_12px_rgba\(245\2c 196\2c 0\2c 0\.65\)\]{
+  --tw-shadow: 0 0 12px rgba(245,196,0,0.65);
+  --tw-shadow-colored: 0 0 12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
 .outline-none{
   outline: 2px solid transparent;
   outline-offset: 2px;
@@ -6195,6 +6200,10 @@ html.theme-light .matte-glass-pill {
 .hover\:bg-\[\#111723\]:hover{
   --tw-bg-opacity: 1;
   background-color: rgb(17 23 35 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-white\/45:hover{
+  background-color: rgb(255 255 255 / 0.45);
 }
 
 .hover\:text-\[\#0077b5\]:hover{

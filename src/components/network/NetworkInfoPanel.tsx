@@ -1,17 +1,24 @@
+export type NetworkCarouselDot = {
+  id: string;
+  label: string;
+  active: boolean;
+  onSelect: () => void;
+};
+
 type NetworkInfoPanelProps = {
   title: string;
   subtitle: string;
   detailLabel: string;
   detailValue: string;
   description: string;
-  accentLabel?: string;
+  dots?: NetworkCarouselDot[];
 };
 
-export function NetworkInfoPanel({ title, subtitle, detailLabel, detailValue, description, accentLabel }: NetworkInfoPanelProps) {
+export function NetworkInfoPanel({ title, subtitle, detailLabel, detailValue, description, dots }: NetworkInfoPanelProps) {
   return (
-    <div className="network-info-panel matte-glass-card rounded-[20px] p-6 sm:p-7 lg:p-8">
-      <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-5">
-        <div className="min-w-0">
+    <div className="space-y-4">
+      <div className="network-info-panel matte-glass-card rounded-[20px] p-6 sm:p-7 lg:p-8">
+        <div className="border-b border-white/12 pb-5">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-signal">
             {detailLabel}
           </p>
@@ -19,29 +26,41 @@ export function NetworkInfoPanel({ title, subtitle, detailLabel, detailValue, de
             {title}
           </h3>
         </div>
-        {accentLabel && (
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-signal/45 bg-signal/10 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            {accentLabel}
-          </span>
-        )}
-      </div>
 
-      <div className="mt-5 border-b border-white/10 pb-5">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-steel-400">
-          {subtitle}
-        </p>
-        <p className="mt-2 font-display text-xl sm:text-2xl font-semibold uppercase leading-snug tracking-[0.06em] text-steel-50">
-          {detailValue}
+        <div className="mt-5 border-b border-white/10 pb-5">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-steel-400">
+            {subtitle}
+          </p>
+          <p className="mt-2 font-display text-xl sm:text-2xl font-semibold uppercase leading-snug tracking-[0.06em] text-steel-50">
+            {detailValue}
+          </p>
+        </div>
+
+        <p className="mt-5 text-sm sm:text-[15px] leading-relaxed tracking-[0.01em] text-steel-300">
+          {description}
         </p>
       </div>
 
-      <p className="mt-5 text-sm sm:text-[15px] leading-relaxed tracking-[0.01em] text-steel-300">
-        {description}
-      </p>
+      {dots && dots.length > 0 && (
+        <div className="flex items-center justify-center gap-2 pt-1" role="tablist" aria-label="Locations">
+          {dots.map((dot) => (
+            <button
+              key={dot.id}
+              type="button"
+              role="tab"
+              aria-selected={dot.active}
+              aria-label={dot.label}
+              title={dot.label}
+              onClick={dot.onSelect}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                dot.active
+                  ? 'w-7 bg-signal shadow-[0_0_12px_rgba(245,196,0,0.65)]'
+                  : 'w-2 bg-white/25 hover:bg-white/45'
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
