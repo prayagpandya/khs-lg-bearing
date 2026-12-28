@@ -20,7 +20,11 @@ export function NetworkInfoPanel({ title, subtitle, detailLabel, detailValue, de
           </h3>
         </div>
         {accentLabel && (
-          <span className="shrink-0 rounded-full border border-signal/45 bg-signal/10 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-signal/45 bg-signal/10 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
             {accentLabel}
           </span>
         )}

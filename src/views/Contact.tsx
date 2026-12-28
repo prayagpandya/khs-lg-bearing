@@ -18,7 +18,7 @@ import { TechnicalLabel } from '../components/ui/SectionHeading';
 import { company, COMPANY_PHONE_RAW, COMPANY_WHATSAPP_URL } from '../data/company';
 import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -27,7 +27,7 @@ interface FormState {
   companyName: string;
   phone: string;
   email: string;
-  requirement: string;
+  requirements: string[];
   message: string;
 }
 
@@ -36,7 +36,7 @@ const EMPTY: FormState = {
   companyName: '',
   phone: '',
   email: '',
-  requirement: '',
+  requirements: [],
   message: ''
 };
 
@@ -53,13 +53,21 @@ export function Contact() {
       : requestedBrand
       ? `${requestedBrand} Products`
       : null;
-  const [form, setForm] = useState<FormState>(() => requestedRequirement ? { ...EMPTY, requirement: requestedRequirement, message: `I am interested in ${requestedRequirement}. Please share availability, specifications and quotation.` } : EMPTY);
+  const [form, setForm] = useState<FormState>(() =>
+    requestedRequirement
+      ? {
+          ...EMPTY,
+          requirements: [requestedRequirement],
+          message: `I am interested in ${requestedRequirement}. Please share availability, specifications and quotation.`
+        }
+      : EMPTY
+  );
 
   useEffect(() => {
-    if (!form.requirement && categoriesTree.length > 0) {
-      setForm((prev) => ({ ...prev, requirement: categoriesTree[0].name }));
+    if (form.requirements.length === 0 && categoriesTree.length > 0 && !requestedRequirement) {
+      setForm((prev) => ({ ...prev, requirements: [categoriesTree[0].name] }));
     }
-  }, [categoriesTree, form.requirement]);
+  }, [categoriesTree, form.requirements.length, requestedRequirement]);
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const mapDestination = company.headOfficeMapQuery;
@@ -71,7 +79,16 @@ export function Contact() {
     path: '/contact'
   });
 
-  const update = (key: keyof FormState) => (
+  const toggleRequirement = (option: string) => {
+    setForm((prev) => {
+      const exists = prev.requirements.includes(option);
+      const next = exists
+        ? prev.requirements.filter((item) => item !== option)
+        : [...prev.requirements, option];
+      return { ...prev, requirements: next };
+    });
+  };
+  const update = (key: keyof Omit<FormState, 'requirements'>) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     let val = e.target.value;
@@ -110,13 +127,6 @@ export function Contact() {
       }
     }
 
-    const trimmedMessage = form.message.trim();
-    if (!trimmedMessage) {
-      next.message = 'Please provide details about your requirement.';
-    } else if (trimmedMessage.length < 10) {
-      next.message = 'Please enter at least 10 characters describing your application.';
-    }
-
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -136,10 +146,16 @@ export function Contact() {
       form.companyName.trim() ? `*Company:* ${form.companyName.trim()}` : null,
       form.phone.trim() ? `*Phone:* ${form.phone.trim()}` : null,
       `*Email:* ${form.email.trim()}`,
-      form.requirement.trim() ? `*Product / Requirement:* ${form.requirement.trim()}` : null,
+      ...(form.requirements.length > 0
+        ? [
+            `*Products / Requirements:*`,
+            ...form.requirements.map((item) => `• ${item}`)
+          ]
+        : []),
       ``,
-      `*Application / Requirements:*`,
-      form.message.trim()
+      ...(form.message.trim()
+        ? [`*Application / Requirements:*`, form.message.trim()]
+        : [])
     ].filter(Boolean).join('\n');
 
     const whatsappUrl = `https://wa.me/${COMPANY_PHONE_RAW}?text=${encodeURIComponent(lines)}`;
@@ -156,7 +172,98 @@ export function Contact() {
         code="Contact"
         eyebrow="Request a quote"
         lines={["Let's build", 'Better motion.']}
-        body="Send us the application, the size and the motion you need. The KHS-LG team will come back with the right bearing from the range." />
+        body="Send us the application, the size and the motion you need. The KHS-LG team will come back with the right bearing from our 14,000+ SKU inventory and authorized partner brands."
+        leftFooter={
+          <div className="mt-6 space-y-4">
+            <div className="grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+                <p className="font-display text-xl font-bold text-signal">14,000+</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                  Ready Stock SKUs
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+                <p className="font-display text-xl font-bold text-white">6 Locations</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                  Offices &amp; Warehouses
+                </p>
+              </div>
+              <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+                <p className="font-display text-xl font-bold text-white">Same Day</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                  Technical Quoting
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/bearing-search"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-signal/50 bg-signal/10 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-signal transition-colors hover:bg-signal hover:text-ink-950"
+              >
+                Search by Dimensions
+                <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+              <a
+                href={headOfficeMapUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#05070B]/70 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-100 transition-colors hover:border-signal hover:text-signal"
+              >
+                <MapPinIcon className="h-3.5 w-3.5 text-signal" aria-hidden />
+                Head Office Map
+              </a>
+            </div>
+          </div>
+        }
+        rightContent={
+          <div className="w-full max-w-xl shrink-0 lg:w-[44%]">
+            <div className="matte-glass-card rounded-2xl border border-signal/35 p-6 sm:p-7 shadow-2xl space-y-5">
+              <div className="border-b border-white/10 pb-3.5">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-tech text-signal">
+                  Direct Engineering Desk
+                </p>
+                <h2 className="mt-1.5 font-display text-2xl font-bold uppercase text-white heading-readable-shadow">
+                  Mumbai Head Office &amp; Pan-India Supply
+                </h2>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <a
+                  href={company.phoneHref}
+                  className="rounded-xl border border-white/10 bg-[#05070B]/75 p-4 transition-colors hover:border-signal/60"
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-tech text-steel-400">Call Direct</p>
+                  <p className="mt-1 font-display text-lg font-bold text-signal">{company.phone}</p>
+                </a>
+                <a
+                  href={company.salesEmailHref}
+                  className="rounded-xl border border-white/10 bg-[#05070B]/75 p-4 transition-colors hover:border-signal/60"
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-tech text-steel-400">Sales Email</p>
+                  <p className="mt-1 truncate font-display text-lg font-bold text-signal">{company.salesEmail}</p>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
+                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                  Mon – Sat: 9am – 7pm IST
+                </span>
+                <a
+                  href={COMPANY_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-signal-bright"
+                >
+                  Chat on WhatsApp
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      />
       
 
       {/* Tier 1: Direct Inquiries & Request a Quote */}
@@ -262,18 +369,11 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* Working Hours & SLA */}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="matte-glass-card rounded-2xl p-5">
-                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Response SLA</p>
-                  <p className="mt-1 font-display text-base font-bold uppercase text-white text-readable-shadow">Within 2 Hours</p>
-                  <p className="mt-1 text-xs text-steel-100 text-readable-shadow">For standard catalog bearing RFQs during business hours</p>
-                </div>
-                <div className="matte-glass-card rounded-2xl p-5">
-                  <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Operating Hours</p>
-                  <p className="mt-1 font-display text-base font-bold uppercase text-white text-readable-shadow">Mon – Sat: 9am – 7pm</p>
-                  <p className="mt-1 text-xs text-steel-100 text-readable-shadow">Indian Standard Time (IST) • Dispatches active daily</p>
-                </div>
+              {/* Operating Hours */}
+              <div className="matte-glass-card rounded-2xl p-5">
+                <p className="font-mono text-[9px] uppercase tracking-tech text-steel-300 text-readable-shadow">Operating Hours</p>
+                <p className="mt-1 font-display text-base font-bold uppercase text-white text-readable-shadow">Mon – Sat: 9am – 7pm</p>
+                <p className="mt-1 text-xs text-steel-100 text-readable-shadow">Indian Standard Time (IST) • Dispatches active daily</p>
               </div>
             </div>
 
@@ -340,31 +440,74 @@ export function Contact() {
                 />
 
                 <div className="flex flex-col sm:col-span-2">
-                  <label htmlFor="requirement" className="field-label text-xs">
-                    Product / Requirement
-                  </label>
-                  <select
-                    id="requirement"
-                    value={form.requirement}
-                    onChange={update('requirement')}
-                    className="field-input cursor-pointer text-xs"
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="field-label mb-0 text-xs">
+                      Products / Requirements{' '}
+                      <span className="font-mono text-[10px] font-normal text-steel-400">
+                        (Select one or more)
+                      </span>
+                    </span>
+                    {form.requirements.length > 0 && (
+                      <div className="flex items-center gap-2">
+                        <span className="rounded bg-signal/15 px-2 py-0.5 font-mono text-[10px] font-bold text-signal">
+                          {form.requirements.length} selected
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, requirements: [] }))}
+                          className="font-mono text-[10px] uppercase tracking-wider text-steel-400 hover:text-signal"
+                        >
+                          Clear
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                  <div
+                    role="group"
+                    aria-label="Products or Requirements"
+                    className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#05070B]/60 p-3"
                   >
-                    {requestedRequirement &&
-                      !categoriesTree.some((c) => c.name === requestedRequirement) && (
-                        <option value={requestedRequirement}>{requestedRequirement}</option>
-                      )}
-                    {categoriesTree.map((cat) => (
-                      <option key={cat.id} value={cat.name}>
-                        {cat.name}
-                      </option>
-                    ))}
-                    <option value="Other requirement">Other requirement</option>
-                  </select>
+                    {[
+                      ...(requestedRequirement &&
+                      !categoriesTree.some((c) => c.name === requestedRequirement)
+                        ? [requestedRequirement]
+                        : []),
+                      ...categoriesTree.map((cat) => cat.name),
+                      'Other requirement'
+                    ].map((option) => {
+                      const active = form.requirements.includes(option);
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => toggleRequirement(option)}
+                          aria-pressed={active}
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-[11px] transition-all ${
+                            active
+                              ? 'border-signal bg-signal text-ink-950 font-bold shadow-[0_0_12px_rgba(245,196,0,0.25)]'
+                              : 'border-white/12 bg-ink-900/80 text-steel-200 hover:border-signal/60 hover:text-signal'
+                          }`}
+                        >
+                          <span
+                            className={`flex h-3.5 w-3.5 items-center justify-center rounded border text-[9px] ${
+                              active
+                                ? 'border-ink-950 bg-ink-950 text-signal'
+                                : 'border-white/25 bg-transparent'
+                            }`}
+                            aria-hidden
+                          >
+                            {active ? '✓' : ''}
+                          </span>
+                          <span>{option}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="flex flex-col sm:col-span-2">
                   <label htmlFor="message" className="field-label text-xs">
-                    Message / Specifications <span className="text-signal">*</span>
+                    Message / Specifications
                   </label>
                   <textarea
                     id="message"
@@ -434,15 +577,12 @@ export function Contact() {
             {/* 1. Head Office (Primary) */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl border border-signal/45 p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    01 / Primary Address
-                  </span>
-                  <Building2Icon className="h-4 w-4 text-signal" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Head Office
+                  </h3>
+                  <Building2Icon className="h-5 w-5 shrink-0 text-signal" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Head Office
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.headOffice}
                 </p>
@@ -478,15 +618,12 @@ export function Contact() {
             {/* 2. Mumbai Branch */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    02 / Commercial Branch
-                  </span>
-                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Mumbai Branch
+                  </h3>
+                  <BuildingIcon className="h-5 w-5 shrink-0 text-steel-300" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Mumbai Branch
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.mumbaiBranch}
                 </p>
@@ -501,15 +638,12 @@ export function Contact() {
             {/* 3. Delhi Branch */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    03 / North India Hub
-                  </span>
-                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Delhi Branch
+                  </h3>
+                  <BuildingIcon className="h-5 w-5 shrink-0 text-steel-300" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Delhi Branch
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.delhiBranch}
                 </p>
@@ -524,15 +658,12 @@ export function Contact() {
             {/* 4. Registered Office */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    04 / Legal &amp; Compliance
-                  </span>
-                  <BuildingIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Registered Office
+                  </h3>
+                  <BuildingIcon className="h-5 w-5 shrink-0 text-steel-300" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Registered Office
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.registeredOffice}
                 </p>
@@ -547,15 +678,12 @@ export function Contact() {
             {/* 5. Registered Works Factory */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    05 / Manufacturing Facility
-                  </span>
-                  <FactoryIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Registered Works Factory
+                  </h3>
+                  <FactoryIcon className="h-5 w-5 shrink-0 text-steel-300" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Registered Works Factory
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.factoryOffice}
                 </p>
@@ -570,15 +698,12 @@ export function Contact() {
             {/* 6. Warehouse */}
             <div className="matte-glass-card relative flex flex-col justify-between rounded-2xl p-7 transition-all">
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-tech text-signal">
-                    06 / Logistics &amp; Storage
-                  </span>
-                  <WarehouseIcon className="h-4 w-4 text-steel-300" aria-hidden />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-signal">
+                    Warehouse
+                  </h3>
+                  <WarehouseIcon className="h-5 w-5 shrink-0 text-steel-300" aria-hidden />
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold uppercase text-steel-50">
-                  Warehouse
-                </h3>
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-steel-100 text-readable-shadow">
                   {company.warehouseOffice}
                 </p>

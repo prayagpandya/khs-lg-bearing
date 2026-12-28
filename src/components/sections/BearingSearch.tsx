@@ -15,7 +15,8 @@ import {
   BearingFilters,
   BearingRecord,
   filterProducts,
-  getProductSuggestions
+  getProductSuggestions,
+  loadFinderData
 } from '../../data/bearingSearch';
 
 const EMPTY_RANGE = { min: '', max: '' };
@@ -47,16 +48,21 @@ export function BearingSearch() {
   const navigate = useNavigate();
   const [filters, setFilters] = useState<BearingFilters>(EMPTY_FILTERS);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [finderReady, setFinderReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    loadFinderData().then(() => setFinderReady(true));
+  }, []);
 
   const suggestions = useMemo(() => {
     return filters.query.trim() ? getProductSuggestions(filters.query) : [];
-  }, [filters.query]);
+  }, [filters.query, finderReady]);
 
   const liveMatches = useMemo(() => {
     if (!filters.query.trim() && !hasRangeValue(filters)) return null;
     return filterProducts(filters);
-  }, [filters]);
+  }, [filters, finderReady]);
 
   const errorField = rangeError(filters);
 
@@ -144,7 +150,7 @@ export function BearingSearch() {
             Find your <span className="text-gradient-gold">bearing</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-[15px] font-medium leading-relaxed text-white text-readable-shadow">
-            Search 4,500+ SKUs by bearing designation, manufacturer part number or dimensions (d × D × B).
+            Search 14,000+ SKUs by bearing designation, manufacturer part number or dimensions (d × D × B).
           </p>
         </div>
 

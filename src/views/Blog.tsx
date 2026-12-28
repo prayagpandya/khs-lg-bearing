@@ -1,6 +1,6 @@
-import { SearchIcon, SlidersHorizontalIcon } from 'lucide-react';
+import { ArrowUpRightIcon, BookOpenIcon, SearchIcon, SlidersHorizontalIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PageHero } from '../components/layout/PageHero';
 import { BlogCard } from '../components/sections/BlogCard';
 import { useBlogsData } from '../hooks/useBlogsData';
@@ -35,6 +35,7 @@ export function Blog() {
     return sort === 'oldest' ? sorted.reverse() : sorted;
   }, [allPosts, category, query, sort]);
   const visiblePosts = posts.slice(0, visible);
+  const featuredPost = allPosts[0];
 
   useSeo({
     title: 'Engineering Insights',
@@ -51,7 +52,102 @@ export function Blog() {
   };
 
   return <main>
-    <PageHero code="Insights / Blog" eyebrow="Engineering knowledge for better motion solutions" lines={['Precision', 'in practice.']} body="Field knowledge for bearings, linear motion, maintenance, industrial applications and OEM manufacturing." />
+    <PageHero
+      code="Insights / Blog"
+      eyebrow="Engineering knowledge for better motion solutions"
+      lines={['Precision', 'in practice.']}
+      body="Field knowledge for bearings, linear motion, maintenance, industrial applications and OEM manufacturing. Written by application engineers for plant maintenance teams, design engineers, and procurement specialists."
+      leftFooter={
+        <div className="mt-6 space-y-4">
+          <div className="grid max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+              <p className="font-display text-xl font-bold text-signal">{allPosts.length}+</p>
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                Technical Guides
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+              <p className="font-display text-xl font-bold text-white">50+ Yrs</p>
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                Field Experience
+              </p>
+            </div>
+            <div className="rounded-xl border border-white/12 bg-[#05070B]/70 px-4 py-3 backdrop-blur-sm">
+              <p className="font-display text-xl font-bold text-white">6 Brands</p>
+              <p className="mt-0.5 font-mono text-[10px] uppercase tracking-tech text-steel-200">
+                Application Notes
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/bearing-search"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-signal/50 bg-signal/10 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-signal transition-colors hover:bg-signal hover:text-ink-950"
+            >
+              Open Dimensional Finder
+              <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#05070B]/70 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-100 transition-colors hover:border-signal hover:text-signal"
+            >
+              Ask an Engineer
+            </Link>
+          </div>
+        </div>
+      }
+      rightContent={
+        <div className="w-full max-w-xl shrink-0 lg:w-[44%]">
+          <div className="matte-glass-card rounded-2xl border border-signal/35 p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-tech text-signal">
+                <BookOpenIcon className="h-4 w-4" aria-hidden />
+                Technical Knowledge Base
+              </span>
+              <span className="font-mono text-xs font-semibold text-steel-200">
+                {allPosts.length} Articles
+              </span>
+            </div>
+
+            {featuredPost && (
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-tech text-steel-400">
+                  Featured Guide · {featuredPost.category}
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-bold uppercase leading-tight text-white heading-readable-shadow">
+                  {featuredPost.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-steel-200 line-clamp-2">
+                  {featuredPost.excerpt}
+                </p>
+                <Link
+                  to={`/blog/${featuredPost.slug}`}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-signal px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-signal-bright"
+                >
+                  Read Featured Guide
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden />
+                </Link>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2 border-t border-white/10 pt-3.5">
+              {categories.slice(1, 5).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => updateParams('category', cat)}
+                  className="rounded-lg border border-white/12 bg-[#05070B]/70 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-steel-200 transition-colors hover:border-signal hover:text-signal"
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      }
+    />
     <section className="bg-ink-950 py-10 lg:py-14">
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <div className="flex flex-col gap-7 border-b border-ink-700 pb-8 lg:flex-row lg:items-end lg:justify-between"><div><p className="font-mono text-[10px] uppercase tracking-tech text-signal">Latest insights</p><h2 className="mt-4 font-display text-4xl font-bold uppercase text-steel-50 sm:text-5xl">The working archive</h2></div><p className="max-w-md text-sm leading-relaxed text-steel-500">{posts.length} {posts.length === 1 ? 'article' : 'articles'} found</p></div>

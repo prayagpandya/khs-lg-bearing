@@ -9,6 +9,8 @@ interface NoProductFoundNoticeProps {
   onReset?: () => void;
   className?: string;
   compact?: boolean;
+  title?: string;
+  subtitle?: string;
 }
 
 export function NoProductFoundNotice({
@@ -16,7 +18,9 @@ export function NoProductFoundNotice({
   dimensions,
   onReset,
   className = '',
-  compact = false
+  compact = false,
+  title,
+  subtitle
 }: NoProductFoundNoticeProps) {
   // Build personalized WhatsApp inquiry message
   const details = [
@@ -80,12 +84,12 @@ export function NoProductFoundNotice({
 
         {/* Heading */}
         <h3 className="no-product-notice-title font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-steel-50 leading-tight">
-          Can't find the exact product you need?
+          {title ?? "Can't find the exact product you need?"}
         </h3>
 
         {/* Core user requested message */}
         <p className="no-product-notice-subtitle mt-3 text-base sm:text-lg font-medium text-gradient-gold">
-          Contact our team — we can get the product you want at the best price.
+          {subtitle ?? 'Contact our team — we can get the product you want at the best price.'}
         </p>
 
         <p className="no-product-notice-desc mt-3 text-xs sm:text-sm leading-relaxed text-steel-300 max-w-xl mx-auto font-sans">

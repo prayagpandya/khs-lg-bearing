@@ -3,104 +3,78 @@ import { useSearchParams, Link } from 'react-router-dom';
 import {
   SearchIcon,
   RotateCcwIcon,
-  DownloadIcon,
   ArrowUpRightIcon,
-  CheckIcon,
-  FilterIcon,
-  SlidersHorizontalIcon,
   TableIcon,
   LayoutGridIcon,
   CopyIcon,
   CheckCheckIcon,
-  XIcon,
-  FileTextIcon
+  XIcon
 } from 'lucide-react';
 import { PageHero } from '../components/layout/PageHero';
 import {
-  bearingRecords,
-  filterProducts,
-  BearingRecord,
   BEARING_CATEGORIES,
-  BearingFilters
+  BearingFilters,
+  FinderDataset,
+  GroupedFinderResult,
+  loadFinderData,
+  searchFinderIndex
 } from '../data/bearingSearch';
-import { BearingGlyph } from '../components/ui/BearingGlyph';
 import { WhatsAppIcon } from '../components/ui/SocialIcons';
-import {
-  BrochureDownloadModal,
-  BrochureViewerModal
-} from '../components/ui/ProductBrochureModals';
-import type { TreeProduct } from '../data/productTree';
-import { useCatalogData } from '../hooks/useCatalogData';
 import { useSeo } from '../hooks/useSeo';
 import { NoProductFoundNotice } from '../components/ui/NoProductFoundNotice';
 
 const RANGE_FIELDS = [
-  { key: 'innerDiameter', label: 'Inner Diameter', symbol: 'd', unit: 'mm' },
+  { key: 'innerDiameter', label: 'Inner Diameter / Bore', symbol: 'd', unit: 'mm' },
   { key: 'outerDiameter', label: 'Outer Diameter', symbol: 'D', unit: 'mm' },
   { key: 'width', label: 'Width / Height', symbol: 'B', unit: 'mm' }
 ] as const;
 
+const PAGE_SIZE = 60;
+
 export function BearingSearchPage() {
   const [params, setParams] = useSearchParams();
-  const { allProducts } = useCatalogData();
 
-  // Read URL query params
-  const initialQuery = params.get('q') ?? params.get('search') ?? '';
-  const initialDMin = params.get('d_min') ?? '';
-  const initialDMax = params.get('d_max') ?? '';
-  const initialOuterMin = params.get('D_min') ?? '';
-  const initialOuterMax = params.get('D_max') ?? '';
-  const initialBMin = params.get('B_min') ?? '';
-  const initialBMax = params.get('B_max') ?? '';
-  const initialCategory = params.get('category') ?? 'All Categories';
+  const [dataset, setDataset] = useState<FinderDataset>({ pages: [], records: [] });
+  const [loading, setLoading] = useState(true);
 
-  const [query, setQuery] = useState(initialQuery);
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [innerDiameter, setInnerDiameter] = useState({ min: initialDMin, max: initialDMax });
-  const [outerDiameter, setOuterDiameter] = useState({ min: initialOuterMin, max: initialOuterMax });
-  const [width, setWidth] = useState({ min: initialBMin, max: initialBMax });
+  const [query, setQuery] = useState(() => params.get('q') ?? params.get('search') ?? '');
+  const [selectedCategory, setSelectedCategory] = useState(() => params.get('category') ?? 'All Categories');
+  const [innerDiameter, setInnerDiameter] = useState(() => ({
+    min: params.get('d_min') ?? '',
+    max: params.get('d_max') ?? ''
+  }));
+  const [outerDiameter, setOuterDiameter] = useState(() => ({
+    min: params.get('D_min') ?? '',
+    max: params.get('D_max') ?? ''
+  }));
+  const [width, setWidth] = useState(() => ({
+    min: params.get('B_min') ?? '',
+    max: params.get('B_max') ?? ''
+  }));
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<'table' | 'grid'>('table');
-  const [sortBy, setSortBy] = useState<'partNumber' | 'innerDiameter' | 'outerDiameter' | 'load'>('innerDiameter');
-  const [viewingProduct, setViewingProduct] = useState<TreeProduct | null>(null);
-  const [downloadingProduct, setDownloadingProduct] = useState<TreeProduct | null>(null);
-
-  const toBrochureProduct = (item: BearingRecord): TreeProduct => {
-    const existing = allProducts.find((p) => p.id === item.slug);
-    if (existing) {
-      return {
-        ...existing,
-        pdfUrl: item.pdfUrl ?? existing.pdfUrl,
-        pdfFileName: item.pdfFileName ?? existing.pdfFileName
-      };
-    }
-    return {
-      id: item.slug,
-      name: item.category || item.name,
-      code: item.series,
-      categoryId: 'rolling-bearings',
-      categoryName: item.category,
-      subcategoryId: item.slug,
-      subcategoryName: item.series,
-      short: `${item.name} (${item.partNumber}) technical specifications.`,
-      description: `${item.name} (${item.series}) dimensional and load rating catalogue.`,
-      motion: 'Rotary Motion',
-      applications: ['Industrial Machinery', 'OEM Equipment'],
-      features: ['Precision ground raceways'],
-      series: [item.series],
-      image: '',
-      pdfUrl: item.pdfUrl ?? null,
-      pdfFileName: item.pdfFileName ?? null,
-      pdfTitle: item.name
-    };
-  };
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [sortBy, setSortBy] = useState<'relevance' | 'innerDiameter' | 'outerDiameter' | 'partNumber'>('relevance');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
 
   useSeo({
-    title: 'Bearing Specifications & Dimensional Search',
+    title: 'KHS-LG Dimensional Search & Bearing Finder',
     description:
-      'Search KHS-LG bearings by part number, designation, inner diameter (d), outer diameter (D), and width (B). Filter precision bearings and download technical PDF catalogues.',
+      'Search 14,000+ KHS-LG SKUs by part number, designation, inner diameter (d), outer diameter (D), and width (B).',
     path: '/bearing-search'
   });
+
+  // Load 6,441 KHS-LG finder records once and cache in memory
+  useEffect(() => {
+    let active = true;
+    loadFinderData().then((data) => {
+      if (!active) return;
+      setDataset(data);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Consume any incoming URL query parameters once into local state, keeping /bearing-search URL clean
   useEffect(() => {
@@ -122,13 +96,10 @@ export function BearingSearchPage() {
     setParams({}, { replace: true });
   }, [params, setParams]);
 
-  const handleQueryChange = (val: string) => {
-    setQuery(val);
-  };
-
-  const handleCategoryChange = (cat: string) => {
-    setSelectedCategory(cat);
-  };
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [query, selectedCategory, innerDiameter, outerDiameter, width]);
 
   const handleRangeChange = (
     key: 'innerDiameter' | 'outerDiameter' | 'width',
@@ -160,7 +131,6 @@ export function BearingSearchPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Filter and sort results
   const filteredResults = useMemo(() => {
     const filters: BearingFilters = {
       query,
@@ -170,15 +140,24 @@ export function BearingSearchPage() {
       category: selectedCategory
     };
 
-    const list = filterProducts(filters, bearingRecords);
+    const grouped = searchFinderIndex(dataset.records, filters);
+    if (sortBy === 'relevance') return grouped;
 
-    return [...list].sort((a, b) => {
-      if (sortBy === 'innerDiameter') return a.innerDiameter - b.innerDiameter;
-      if (sortBy === 'outerDiameter') return a.outerDiameter - b.outerDiameter;
-      if (sortBy === 'load') return b.dynamicLoadRating - a.dynamicLoadRating;
-      return a.partNumber.localeCompare(b.partNumber);
+    return [...grouped].sort((a, b) => {
+      if (sortBy === 'innerDiameter') {
+        return (a.d ?? Number.MAX_SAFE_INTEGER) - (b.d ?? Number.MAX_SAFE_INTEGER);
+      }
+      if (sortBy === 'outerDiameter') {
+        return (a.D ?? Number.MAX_SAFE_INTEGER) - (b.D ?? Number.MAX_SAFE_INTEGER);
+      }
+      return a.displayTitle.localeCompare(b.displayTitle);
     });
-  }, [query, selectedCategory, innerDiameter, outerDiameter, width, sortBy]);
+  }, [dataset.records, query, selectedCategory, innerDiameter, outerDiameter, width, sortBy]);
+
+  const visibleResults = useMemo(
+    () => filteredResults.slice(0, visibleLimit),
+    [filteredResults, visibleLimit]
+  );
 
   const hasActiveFilters = Boolean(
     query.trim() ||
@@ -191,13 +170,39 @@ export function BearingSearchPage() {
       width.max
   );
 
+  const formatDimensionsSummary = (item: GroupedFinderResult) => {
+    if (item.isShaft && item.d !== null) {
+      return `Shaft Ø${item.d} mm`;
+    }
+    if (item.isBelt) {
+      return `${item.beltSection ? `${item.beltSection} · ` : ''}${item.lengths.join(', ')}`;
+    }
+    if (item.d !== null && item.D !== null && item.B !== null) {
+      return `${item.d} × ${item.D} × ${item.B} mm`;
+    }
+    if (item.d !== null && item.B !== null) {
+      return `d ${item.d} × B ${item.B} mm`;
+    }
+    if (item.d !== null) {
+      return `Shaft / Bore Ø${item.d} mm`;
+    }
+    return 'Standard Specification';
+  };
+
+  const buildWhatsappUrl = (item: GroupedFinderResult) => {
+    const firstPart = item.variants[0]?.partNumber || item.displayTitle;
+    const sizeText = formatDimensionsSummary(item);
+    const msg = `Hello KHS-LG, I need a quotation for KHS-LG Part Number: ${firstPart} (${item.productPage}, ${sizeText}).`;
+    return `https://wa.me/919175275964?text=${encodeURIComponent(msg)}`;
+  };
+
   return (
     <main className="bg-ink-950 min-h-screen">
       <PageHero
-        code="Bearing Finder"
-        eyebrow="Precision Motion Lookup · Dimensional Search Engine"
+        code="KHS-LG Product Finder · KHS-LG Brand Only"
+        eyebrow="Search 14,000+ SKUs · Dimensional Search Engine"
         lines={['Search by Dimensions,', 'Part Number or Series']}
-        body="Find the exact bearing specification for your assembly. Search by bore diameter (d), outer diameter (D), width (B), or manufacturer part number with technical load ratings and downloadable CAD catalogues."
+        body="Search KHS-LG bearings, linear shafts, pillow blocks, rod ends, one-way clutches and belts by part number, designation, or metric dimensions (d, D, B)."
       />
 
       <section className="relative border-b border-ink-800 bg-ink-900 py-10 lg:py-14">
@@ -208,23 +213,31 @@ export function BearingSearchPage() {
           <div className="matte-glass-card rounded-2xl p-5 md:p-8">
             {/* Top Search Input */}
             <div className="relative">
-              <label htmlFor="search-input" className="font-mono text-xs uppercase tracking-tech text-steel-400 font-semibold mb-2 block">
-                Bearing Designation / Part Number / Series
-              </label>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <label
+                  htmlFor="search-input"
+                  className="font-mono text-xs uppercase tracking-tech text-steel-300 font-semibold"
+                >
+                  Part Number / Designation / Product Name (KHS-LG Only)
+                </label>
+                <span className="rounded-full border border-signal/35 bg-signal/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-signal">
+                  {dataset.records.length.toLocaleString()} Indexed KHS-LG SKUs
+                </span>
+              </div>
               <div className="relative flex items-center">
                 <SearchIcon className="pointer-events-none absolute left-4 h-5 w-5 text-signal" />
                 <input
                   id="search-input"
                   type="text"
                   value={query}
-                  onChange={(e) => handleQueryChange(e.target.value)}
-                  placeholder="e.g. 6204, NJ 205, 30205, GE 20 ES, SI 12, UCP 205, LM 20..."
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="e.g. 6205 2RS, 6205-2rs skf, NJ 205, KCS 25, hollow shaft 25, SPB 1600, pillow block..."
                   className="w-full rounded-lg border border-ink-700 bg-ink-900 px-12 py-3.5 font-mono text-sm text-steel-50 placeholder:text-steel-500 focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal/40"
                 />
                 {query && (
                   <button
                     type="button"
-                    onClick={() => handleQueryChange('')}
+                    onClick={() => setQuery('')}
                     className="absolute right-4 text-steel-400 hover:text-signal p-1"
                     aria-label="Clear query"
                   >
@@ -246,7 +259,7 @@ export function BearingSearchPage() {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => handleCategoryChange(cat)}
+                      onClick={() => setSelectedCategory(cat)}
                       className={`rounded-md border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wide transition-all ${
                         isSelected
                           ? 'border-signal bg-signal text-ink-950 font-bold shadow-[0_0_12px_rgba(245,196,0,0.3)]'
@@ -268,7 +281,7 @@ export function BearingSearchPage() {
                     Dimensional Filter (Metric mm)
                   </h3>
                   <p className="font-mono text-xs text-steel-400 mt-0.5">
-                    Specify acceptable size boundaries. Leave empty to ignore any limit.
+                    Enter Min &amp; Max, or enter a single Min or Max value for ±0.5 mm tolerance. Leave empty to ignore.
                   </p>
                 </div>
                 {hasActiveFilters && (
@@ -336,30 +349,6 @@ export function BearingSearchPage() {
                   );
                 })}
               </div>
-
-              {/* Quick Bore Dimension Presets */}
-              <div className="mt-4 flex flex-wrap items-center gap-2 pt-2">
-                <span className="font-mono text-[10px] uppercase tracking-tech text-steel-500 mr-1">
-                  Common Bore (d):
-                </span>
-                {[10, 12, 15, 17, 20, 25, 30, 35, 40, 50].map((bore) => (
-                  <button
-                    key={bore}
-                    type="button"
-                    onClick={() => {
-                      const next = { min: String(bore), max: String(bore) };
-                      setInnerDiameter(next);
-                    }}
-                    className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                      innerDiameter.min === String(bore) && innerDiameter.max === String(bore)
-                        ? 'border-signal bg-signal/20 text-signal font-bold'
-                        : 'border-ink-700 bg-ink-950 text-steel-400 hover:border-signal hover:text-signal'
-                    }`}
-                  >
-                    {bore} mm
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 
@@ -367,44 +356,34 @@ export function BearingSearchPage() {
           <div className="matte-glass-bar mt-10 flex flex-col gap-4 rounded-2xl px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-display text-lg font-bold uppercase tracking-wider text-steel-100">
-                Specifications Result{' '}
-                <span className="text-signal">({filteredResults.length})</span>
+                KHS-LG Results{' '}
+                <span className="text-signal">({filteredResults.length.toLocaleString()})</span>
               </p>
               <p className="font-mono text-xs text-steel-400">
-                {hasActiveFilters
-                  ? `Showing filtered bearings matching your criteria out of ${bearingRecords.length} records.`
-                  : `Showing all standard industrial bearing specifications.`}
+                {loading
+                  ? 'Loading KHS-LG finder index...'
+                  : hasActiveFilters
+                  ? `Showing ${visibleResults.length} of ${filteredResults.length} grouped matches across ${dataset.records.length.toLocaleString()} KHS-LG SKUs.`
+                  : `Showing ${visibleResults.length} of ${filteredResults.length} grouped product families (${dataset.records.length.toLocaleString()} KHS-LG SKUs).`}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              {/* Sort By */}
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs text-steel-400">Sort:</span>
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
+                  onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                   className="rounded border border-ink-700 bg-ink-950 px-2.5 py-1.5 font-mono text-xs text-steel-200 focus:border-signal focus:outline-none"
                 >
-                  <option value="innerDiameter">Bore (d) Min → Max</option>
+                  <option value="relevance">Best Match / Dimension</option>
+                  <option value="innerDiameter">Bore / Shaft (d) Min → Max</option>
                   <option value="outerDiameter">Outer Dia (D)</option>
                   <option value="partNumber">Part Number (A-Z)</option>
-                  <option value="load">Dynamic Load (Cr)</option>
                 </select>
               </div>
 
-              {/* View Mode Toggle */}
               <div className="flex rounded border border-ink-700 bg-ink-950 p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('table')}
-                  aria-label="Table view"
-                  className={`p-1.5 rounded transition-colors ${
-                    viewMode === 'table' ? 'bg-signal text-ink-950' : 'text-steel-400 hover:text-steel-100'
-                  }`}
-                >
-                  <TableIcon className="h-4 w-4" />
-                </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
@@ -415,220 +394,338 @@ export function BearingSearchPage() {
                 >
                   <LayoutGridIcon className="h-4 w-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('table')}
+                  aria-label="Table view"
+                  className={`p-1.5 rounded transition-colors ${
+                    viewMode === 'table' ? 'bg-signal text-ink-950' : 'text-steel-400 hover:text-steel-100'
+                  }`}
+                >
+                  <TableIcon className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </div>
 
           {/* Results Display */}
-          {filteredResults.length > 0 ? (
-            viewMode === 'table' ? (
-              /* ENGINEERING TABLE VIEW */
-              <div className="matte-glass-panel mt-6 overflow-x-auto rounded-2xl">
-                <table className="w-full text-left font-mono text-xs">
-                  <thead className="border-b border-white/10 bg-white/[0.04] text-[10px] uppercase tracking-tech text-steel-300">
-                    <tr>
-                      <th className="py-3.5 pl-5 pr-3">Part Number</th>
-                      <th className="py-3.5 px-3">Product Family</th>
-                      <th className="py-3.5 px-3 text-center">Bore d (mm)</th>
-                      <th className="py-3.5 px-3 text-center">Outer D (mm)</th>
-                      <th className="py-3.5 px-3 text-center">Width B (mm)</th>
-                      <th className="py-3.5 px-3 text-right">Cr (kN)</th>
-                      <th className="py-3.5 px-3 text-right">C0r (kN)</th>
-                      <th className="py-3.5 px-3 text-center">Brochure</th>
-                      <th className="py-3.5 pl-3 pr-5 text-right">Inquiry / Quote</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-ink-800">
-                    {filteredResults.map((item) => (
-                      <tr
-                        key={item.id}
-                        className="transition-colors hover:bg-ink-900/80 group"
-                      >
-                        {/* Part Number */}
-                        <td className="py-3.5 pl-5 pr-3 font-semibold text-steel-50">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-sm text-signal group-hover:underline">
-                              {item.partNumber}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => copyToClipboard(item.partNumber, item.id)}
-                              title="Copy Part Number"
-                              className="text-steel-600 hover:text-steel-200 p-1"
-                            >
-                              {copiedId === item.id ? (
-                                <CheckCheckIcon className="h-3.5 w-3.5 text-emerald-400" />
-                              ) : (
-                                <CopyIcon className="h-3.5 w-3.5" />
+          {loading ? (
+            <div className="matte-glass-panel mt-6 rounded-2xl p-12 text-center font-mono text-sm text-steel-300">
+              Loading 6,441 KHS-LG specifications...
+            </div>
+          ) : visibleResults.length > 0 ? (
+            <>
+              {viewMode === 'table' ? (
+                <div className="matte-glass-panel mt-6 overflow-x-auto rounded-2xl">
+                  <table className="w-full text-left font-mono text-xs">
+                    <thead className="border-b border-white/10 bg-white/[0.04] text-[10px] uppercase tracking-tech text-steel-300">
+                      <tr>
+                        <th className="py-3.5 pl-5 pr-3">Designation / Part</th>
+                        <th className="py-3.5 px-3">Product Page</th>
+                        <th className="py-3.5 px-3">Variants / Lengths</th>
+                        <th className="py-3.5 px-3 text-center">d (mm)</th>
+                        <th className="py-3.5 px-3 text-center">D (mm)</th>
+                        <th className="py-3.5 px-3 text-center">B (mm)</th>
+                        <th className="py-3.5 pl-3 pr-5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-ink-800">
+                      {visibleResults.map((item) => (
+                        <tr key={item.id} className="transition-colors hover:bg-ink-900/80 group">
+                          <td className="py-3.5 pl-5 pr-3 font-semibold text-steel-50">
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono text-sm text-signal">
+                                {item.displayTitle}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  copyToClipboard(item.variants[0]?.partNumber || item.displayTitle, item.id)
+                                }
+                                title="Copy Part Number"
+                                className="text-steel-600 hover:text-steel-200 p-1"
+                              >
+                                {copiedId === item.id ? (
+                                  <CheckCheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                                ) : (
+                                  <CopyIcon className="h-3.5 w-3.5" />
+                                )}
+                              </button>
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 font-sans text-[11px] text-steel-400">
+                              <span>{item.series || item.category}</span>
+                              {item.hasOldStock && !item.hasActiveStock && (
+                                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[9px] text-amber-300">
+                                  Old stock only
+                                </span>
                               )}
-                            </button>
-                          </div>
-                          <span className="text-[10px] text-steel-500 font-sans">{item.series}</span>
-                        </td>
+                            </div>
+                          </td>
 
-                        {/* Product Family */}
-                        <td className="py-3.5 px-3 text-steel-300 font-sans">
-                          <Link
-                            to={`/products?product=${item.slug}`}
-                            className="hover:text-signal transition-colors"
-                          >
-                            {item.name}
-                          </Link>
-                        </td>
-
-                        {/* Dimensions: d, D, B */}
-                        <td className="py-3.5 px-3 text-center">
-                          <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-signal font-bold">
-                            {item.innerDiameter}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-3 text-center">
-                          <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-steel-200">
-                            {item.outerDiameter}
-                          </span>
-                        </td>
-                        <td className="py-3.5 px-3 text-center">
-                          <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-steel-300">
-                            {item.width}
-                          </span>
-                        </td>
-
-                        {/* Load Ratings */}
-                        <td className="py-3.5 px-3 text-right text-steel-300">
-                          {item.dynamicLoadRating.toFixed(1)}
-                        </td>
-                        <td className="py-3.5 px-3 text-right text-steel-400">
-                          {item.staticLoadRating.toFixed(1)}
-                        </td>
-
-                        {/* Brochure PDF */}
-                        <td className="py-3.5 px-3 text-center">
-                          {item.pdfUrl ? (
-                            <button
-                              type="button"
-                              onClick={() => setDownloadingProduct(toBrochureProduct(item))}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-steel-400 hover:text-signal transition-colors"
-                              title="Download PDF Catalogue (Form Required)"
+                          <td className="py-3.5 px-3 text-steel-200 font-sans">
+                            <Link
+                              to={`/products/${item.slug}`}
+                              className="hover:text-signal transition-colors font-medium"
                             >
-                              <DownloadIcon className="h-3.5 w-3.5" />
-                              <span>PDF</span>
-                            </button>
-                          ) : (
-                            <span className="text-steel-600">-</span>
-                          )}
-                        </td>
+                              {item.productPage}
+                            </Link>
+                          </td>
 
-                        {/* Quote Action */}
-                        <td className="py-3.5 pl-3 pr-5 text-right">
-                          <div className="flex items-center justify-end gap-2">
+                          <td className="py-3.5 px-3 max-w-[260px]">
+                            {item.isShaft ? (
+                              <span className="font-sans text-[11px] text-steel-300">
+                                {item.lengths.length > 0
+                                  ? `Lengths: ${item.lengths.join(', ')} mm, cut to any length`
+                                  : 'Cut to any length'}
+                              </span>
+                            ) : item.isBelt ? (
+                              <span className="font-sans text-[11px] text-steel-300">
+                                {item.beltSection ? `Section ${item.beltSection} · ` : ''}
+                                {item.lengths.join(', ')}
+                              </span>
+                            ) : (
+                              <div className="flex flex-wrap gap-1">
+                                {item.variants.slice(0, 6).map((v) => (
+                                  <span
+                                    key={v.partNumber}
+                                    className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-steel-200"
+                                  >
+                                    {v.partNumber}
+                                  </span>
+                                ))}
+                                {item.variants.length > 6 && (
+                                  <span className="text-[10px] text-steel-400">
+                                    +{item.variants.length - 6} more
+                                  </span>
+                                )}
+                              </div>
+                            )}
+                          </td>
+
+                          <td className="py-3.5 px-3 text-center">
+                            {item.d !== null ? (
+                              <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-signal font-bold">
+                                {item.d}
+                              </span>
+                            ) : (
+                              <span className="text-steel-600">—</span>
+                            )}
+                          </td>
+                          <td className="py-3.5 px-3 text-center">
+                            {item.D !== null ? (
+                              <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-steel-200">
+                                {item.D}
+                              </span>
+                            ) : (
+                              <span className="text-steel-600">—</span>
+                            )}
+                          </td>
+                          <td className="py-3.5 px-3 text-center">
+                            {item.B !== null ? (
+                              <span className="inline-block rounded bg-ink-900 px-2 py-0.5 text-steel-300">
+                                {item.B}
+                              </span>
+                            ) : (
+                              <span className="text-steel-600">—</span>
+                            )}
+                          </td>
+
+                          <td className="py-3.5 pl-3 pr-5 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                              <Link
+                                to={`/products/${item.slug}`}
+                                className="rounded border border-white/15 px-2 py-1 text-[11px] font-semibold text-steel-200 hover:border-signal hover:text-signal transition-colors"
+                              >
+                                View product
+                              </Link>
+                              <a
+                                href={buildWhatsappUrl(item)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded bg-[#25D366]/15 px-2 py-1 text-[11px] font-semibold text-[#25D366] hover:bg-[#25D366] hover:text-ink-950 transition-colors"
+                              >
+                                <WhatsAppIcon className="h-3 w-3" />
+                                <span>Enquire</span>
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {visibleResults.map((item) => {
+                    const firstPart = item.variants[0]?.partNumber || item.displayTitle;
+                    return (
+                      <div
+                        key={item.id}
+                        className="matte-glass-card flex flex-col rounded-2xl p-5 transition-all hover:-translate-y-0.5"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono text-base font-bold text-signal truncate">
+                                {item.displayTitle}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => copyToClipboard(firstPart, item.id)}
+                                title="Copy Part Number"
+                                className="text-steel-500 hover:text-signal shrink-0"
+                              >
+                                {copiedId === item.id ? (
+                                  <CheckCheckIcon className="h-3.5 w-3.5 text-emerald-400" />
+                                ) : (
+                                  <CopyIcon className="h-3.5 w-3.5" />
+                                )}
+                              </button>
+                            </div>
+                            <p className="mt-0.5 text-xs font-medium text-steel-200 font-sans">
+                              {item.productPage}
+                            </p>
+                          </div>
+                          <span className="shrink-0 rounded bg-ink-900 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wide text-steel-400">
+                            {item.series || 'KHS-LG'}
+                          </span>
+                        </div>
+
+                        {/* Dimensions or Shaft / Belt Info */}
+                        {item.isShaft ? (
+                          <div className="mt-4 rounded-lg border border-ink-800 bg-ink-900/80 p-3 font-mono text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="text-steel-400 uppercase text-[10px]">Shaft Diameter</span>
+                              <span className="font-bold text-signal">Ø {item.d ?? '—'} mm</span>
+                            </div>
+                            <p className="mt-2 font-sans text-[11px] text-steel-300 leading-relaxed">
+                              {item.lengths.length > 0
+                                ? `Lengths: ${item.lengths.join(', ')} mm, cut to any length`
+                                : 'Standard lengths, cut to any length'}
+                            </p>
+                          </div>
+                        ) : item.isBelt ? (
+                          <div className="mt-4 rounded-lg border border-ink-800 bg-ink-900/80 p-3 font-mono text-xs">
+                            <div className="flex items-center justify-between">
+                              <span className="text-steel-400 uppercase text-[10px]">Section / Profile</span>
+                              <span className="font-bold text-signal">{item.beltSection || 'Standard'}</span>
+                            </div>
+                            <div className="mt-1.5 flex items-center justify-between">
+                              <span className="text-steel-400 uppercase text-[10px]">Belt Size / Length</span>
+                              <span className="font-bold text-steel-100">{item.lengths.join(', ') || '—'}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-ink-800 bg-ink-900/80 p-2.5 text-center font-mono">
+                            <div>
+                              <span className="text-[10px] text-steel-500 uppercase block">d (bore)</span>
+                              <span className="text-sm font-bold text-signal">
+                                {item.d !== null ? `${item.d} mm` : '—'}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-[10px] text-steel-500 uppercase block">D (outer)</span>
+                              <span className="text-sm font-bold text-steel-200">
+                                {item.D !== null ? `${item.D} mm` : '—'}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="text-[10px] text-steel-500 uppercase block">B (width)</span>
+                              <span className="text-sm font-bold text-steel-300">
+                                {item.B !== null ? `${item.B} mm` : '—'}
+                              </span>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Grouped Variants */}
+                        {!item.isShaft && item.variants.length > 0 && (
+                          <div className="mt-3">
+                            <span className="block font-mono text-[10px] uppercase tracking-wider text-steel-500 mb-1.5">
+                              Available Variants ({item.variants.length})
+                            </span>
+                            <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto pr-1">
+                              {item.variants.slice(0, 12).map((v) => (
+                                <span
+                                  key={v.partNumber}
+                                  className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
+                                    v.oldStockOnly
+                                      ? 'border-amber-500/30 bg-amber-500/10 text-amber-200'
+                                      : 'border-white/10 bg-white/[0.04] text-steel-200'
+                                  }`}
+                                  title={v.oldStockOnly ? 'Old stock only' : 'Active stock'}
+                                >
+                                  {v.partNumber}
+                                </span>
+                              ))}
+                              {item.variants.length > 12 && (
+                                <span className="font-mono text-[10px] text-steel-400 self-center">
+                                  +{item.variants.length - 12} more
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        )}
+
+                        {item.hasOldStock && (
+                          <div className="mt-2.5">
+                            <span className="inline-block rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                              {item.hasActiveStock ? 'Includes old stock variants' : 'Old stock only'}
+                            </span>
+                          </div>
+                        )}
+
+                        {/* Action Buttons */}
+                        <div className="mt-auto pt-4 border-t border-ink-800/80 flex items-center justify-between gap-2">
+                          <Link
+                            to={`/products/${item.slug}`}
+                            className="inline-flex items-center gap-1 font-mono text-xs text-steel-300 hover:text-signal transition-colors"
+                          >
+                            <span>View product</span>
+                            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                          </Link>
+
+                          <div className="flex items-center gap-1.5">
+                            <Link
+                              to={`/contact?subject=${encodeURIComponent(`Inquiry for KHS-LG ${firstPart}`)}`}
+                              className="rounded border border-white/15 px-2.5 py-1.5 font-mono text-[11px] text-steel-200 hover:border-signal hover:text-signal transition-colors"
+                            >
+                              Enquire
+                            </Link>
                             <a
-                              href={`https://wa.me/919175275964?text=${encodeURIComponent(
-                                `Hello KHS-LG, I need a quotation for bearing Part Number: ${item.partNumber} (${item.name}, Size: ${item.innerDiameter}x${item.outerDiameter}x${item.width}mm).`
-                              )}`}
+                              href={buildWhatsappUrl(item)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded bg-[#25D366]/10 px-2 py-1 text-[11px] font-semibold text-[#25D366] hover:bg-[#25D366] hover:text-ink-950 transition-colors"
-                              title="Inquire via WhatsApp"
+                              className="inline-flex items-center gap-1 rounded-md bg-signal px-2.5 py-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-ink-950 transition-all hover:bg-signal-bright"
                             >
                               <WhatsAppIcon className="h-3 w-3" />
-                              <span>Quote</span>
+                              WhatsApp
                             </a>
-                            <Link
-                              to={`/contact?subject=Inquiry%20for%20${encodeURIComponent(item.partNumber)}`}
-                              className="text-steel-400 hover:text-signal p-1"
-                              title="Email Inquiry"
-                            >
-                              <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                            </Link>
                           </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              /* CARD GRID VIEW */
-              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredResults.map((item) => (
-                  <div
-                    key={item.id}
-                    className="matte-glass-card flex flex-col rounded-2xl p-5 transition-all hover:-translate-y-0.5"
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
+              {visibleLimit < filteredResults.length && (
+                <div className="mt-8 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
+                    className="rounded-xl border border-signal/50 bg-signal/10 px-6 py-3 font-display text-xs font-bold uppercase tracking-wider text-signal transition-all hover:bg-signal hover:text-ink-950"
                   >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <span className="font-mono text-base font-bold text-signal">
-                          {item.partNumber}
-                        </span>
-                        <p className="mt-0.5 text-xs text-steel-400 font-sans">{item.name}</p>
-                      </div>
-                      <span className="rounded bg-ink-900 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wide text-steel-400">
-                        {item.series}
-                      </span>
-                    </div>
-
-                    {/* Dimensions Pill Matrix */}
-                    <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg border border-ink-800 bg-ink-900/80 p-2.5 text-center font-mono">
-                      <div>
-                        <span className="text-[10px] text-steel-500 uppercase block">d (bore)</span>
-                        <span className="text-sm font-bold text-signal">{item.innerDiameter} mm</span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-steel-500 uppercase block">D (outer)</span>
-                        <span className="text-sm font-bold text-steel-200">{item.outerDiameter} mm</span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] text-steel-500 uppercase block">B (width)</span>
-                        <span className="text-sm font-bold text-steel-300">{item.width} mm</span>
-                      </div>
-                    </div>
-
-                    {/* Load Ratings */}
-                    <div className="mt-3 flex items-center justify-between font-mono text-xs text-steel-400 px-1">
-                      <span>Cr: <strong className="text-steel-200">{item.dynamicLoadRating} kN</strong></span>
-                      <span>C0r: <strong className="text-steel-200">{item.staticLoadRating} kN</strong></span>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="mt-5 pt-4 border-t border-ink-800/80 flex items-center justify-between gap-2">
-                      {item.pdfUrl ? (
-                        <button
-                          type="button"
-                          onClick={() => setDownloadingProduct(toBrochureProduct(item))}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-steel-400 hover:text-signal transition-colors"
-                        >
-                          <DownloadIcon className="h-3.5 w-3.5" />
-                          Brochure
-                        </button>
-                      ) : (
-                        <Link
-                          to={`/products?product=${item.slug}`}
-                          className="font-mono text-xs text-steel-500 hover:text-steel-200"
-                        >
-                          Details
-                        </Link>
-                      )}
-
-                      <a
-                        href={`https://wa.me/919175275964?text=${encodeURIComponent(
-                          `Hello KHS-LG, I need a quotation for Part Number: ${item.partNumber} (${item.name}, Size: ${item.innerDiameter}x${item.outerDiameter}x${item.width}mm).`
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-md bg-signal px-3 py-1.5 font-display text-[11px] font-bold uppercase tracking-wider text-ink-950 transition-all hover:bg-signal-bright"
-                      >
-                        <WhatsAppIcon className="h-3 w-3" />
-                        Get Quote
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )
+                    Load More Results ({(filteredResults.length - visibleLimit).toLocaleString()} remaining)
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
-            /* NO RESULTS STATE with Custom Sourcing & Best Price Guarantee */
             <div className="mt-8">
               <NoProductFoundNotice
+                title="Not found online - we stock 14,000+ items. Send us the number"
+                subtitle="Send us the part number or dimensions on WhatsApp or via our enquiry form and our team will respond promptly."
                 query={query}
                 dimensions={
                   innerDiameter.min || innerDiameter.max || outerDiameter.min || outerDiameter.max || width.min || width.max
@@ -641,22 +738,6 @@ export function BearingSearchPage() {
           )}
         </div>
       </section>
-
-      {viewingProduct && (
-        <BrochureViewerModal
-          product={viewingProduct}
-          onClose={() => setViewingProduct(null)}
-          onRequestDownload={(prod) => setDownloadingProduct(prod)}
-        />
-      )}
-
-      {downloadingProduct && (
-        <BrochureDownloadModal
-          product={downloadingProduct}
-          onClose={() => setDownloadingProduct(null)}
-          onRequestView={(prod) => setViewingProduct(prod)}
-        />
-      )}
     </main>
   );
 }

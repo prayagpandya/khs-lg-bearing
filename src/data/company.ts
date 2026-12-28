@@ -128,7 +128,8 @@ export const stats: Stat[] = [
   { value: 50, suffix: '+', label: 'Years of Industry Experience', note: 'Built across generations' },
   { value: 13500, suffix: '+', label: 'KHS-LG SKUs', note: 'Across industrial motion categories' },
   { value: 12000, suffix: '+', label: 'Customers Served', note: 'Across industrial markets' },
-  { value: 25, suffix: '+', label: 'Export Countries', note: 'International market reach' }
+  { value: 25, suffix: '+', label: 'Export Countries', note: 'International market reach' },
+  { value: 99, suffix: '+', label: 'Team Members', note: 'Engineers, specialists & operations staff' }
 ];
 
 export const markets: { country: string; lat: number; lon: number }[] = [
@@ -167,27 +168,27 @@ export const timeline = [
 {
   step: 'Foundation',
   title: 'A one-stop bearing destination',
-  body: 'KHS Innovation & Engineering LLP was built around a single idea — become the one-stop destination for every type of bearing solution.'
+  body: 'KHS Innovation & Engineering LLP was built around a single idea — become the one-stop destination for every type of bearing, linear motion, and power transmission solution.'
 },
 {
   step: 'Experience',
   title: 'Over 50 years in motion',
-  body: 'More than five decades of hands-on bearing experience across manufacturing, industrial and automobile applications.'
+  body: 'More than five decades of hands-on bearing expertise across manufacturing, heavy industrial machinery, automation, and automotive applications.'
 },
 {
   step: 'Engineering',
   title: 'High technology support',
-  body: 'The products and services offered by KHS-LG are high technology, assisting manufacturers in their product design.'
+  body: 'Our application engineers assist OEMs and plant maintenance teams with bearing selection, load/speed matching, dimensional interchangeability, and failure diagnostics.'
 },
 {
   step: 'Expansion',
   title: '12,000+ Customers, 13,500+ SKUs',
-  body: 'A comprehensive range of bearings, linear motion and power transmission components supported by a dependable distribution network.'
+  body: 'A comprehensive range of KHS-LG and global partner brand components backed by ISO 9001:2015 inspection, dedicated Bhiwandi warehousing, and pan-India dispatch.'
 },
 {
   step: 'Global Presence',
   title: 'Exporting to 25+ countries',
-  body: 'Industrial motion solutions shipped to markets across Asia, Europe, Africa, the Middle East and the Americas.'
+  body: 'Precision-verified industrial motion solutions shipped consistently across Asia, Europe, Africa, the Middle East, and the Americas.'
 }];
 
 

@@ -103,10 +103,10 @@ export function DealerNetworkSection() {
   const dealerCount = dealerCities.filter((city) => city.active).length;
 
   return (
-    <section aria-label="Our dealer network" className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-12 lg:py-16">
+    <section aria-label="Our dealer network" className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-6 lg:py-8">
       <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
       <div className="pointer-events-none absolute -left-16 top-20 h-72 w-72 rounded-full border border-signal/10" aria-hidden />
-      <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
+      <div className="relative mx-auto w-full max-w-[1480px] px-3 sm:px-5">
         <TechnicalLabel code="Our network">Strong across India. Closer to every market.</TechnicalLabel>
         <div className="mx-auto mt-8 max-w-4xl text-center">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">Our network</p>
@@ -116,9 +116,9 @@ export function DealerNetworkSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.85fr_0.85fr] lg:items-stretch">
-          <div className="matte-glass-card rounded-[20px] p-2 sm:p-5">
-            <div className="relative overflow-hidden rounded-[14px] border border-ink-700 bg-[#070b10] p-1 sm:p-4">
+        <div className="mx-auto mt-10 grid max-w-[1180px] gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div className="matte-glass-card rounded-[20px] p-2 sm:p-3">
+            <div className="relative overflow-hidden rounded-[14px] border border-ink-700 bg-[#070b10] p-1 sm:p-3">
               <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_42%_48%,rgba(255,245,138,0.1),transparent_32%)]" aria-hidden />
               <svg viewBox={`${-INDIA_VIEWBOX_PADDING} ${-INDIA_VIEWBOX_PADDING} ${INDIA_MAP_WIDTH + INDIA_VIEWBOX_PADDING * 2} ${INDIA_MAP_HEIGHT + INDIA_VIEWBOX_PADDING * 2}`} preserveAspectRatio="xMidYMid meet" className="relative z-10 mx-auto block h-auto w-full max-w-[560px] transition-transform duration-700 ease-out" role="img" aria-label="Accurate India dealer network map">

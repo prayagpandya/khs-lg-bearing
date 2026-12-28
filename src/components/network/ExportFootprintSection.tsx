@@ -38,10 +38,16 @@ const worldLocationIds: Record<string, string> = {
 };
 
 const WORLD_WIDTH = 1010;
-const WORLD_HEIGHT = 666;
-const worldGeoJson = feature(worldTopology as unknown as Topology, 'countries') as any;
+const WORLD_HEIGHT = 470;
+const rawWorldGeoJson = feature(worldTopology as unknown as Topology, 'countries') as any;
+const worldGeoJson = {
+  ...rawWorldGeoJson,
+  features: (rawWorldGeoJson.features ?? []).filter(
+    (loc: any) => Number(loc.id) !== 10 && loc.properties?.name !== 'Antarctica'
+  )
+};
 const projection = geoNaturalEarth1().fitExtent(
-  [[30, 28], [WORLD_WIDTH - 30, WORLD_HEIGHT - 28]],
+  [[10, 10], [WORLD_WIDTH - 10, WORLD_HEIGHT - 10]],
   worldGeoJson
 );
 const pathGenerator = geoPath(projection);
@@ -114,26 +120,26 @@ export function ExportFootprintSection() {
   const origin = projectPoint(78.9629, 20.5937);
 
   return (
-    <section aria-label="Export footprint" className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-12 lg:py-16">
+    <section aria-label="Export footprint" className="relative overflow-hidden border-y border-ink-700 bg-ink-900 py-8 lg:py-10">
       <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />
       <div className="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full border border-signal/10" aria-hidden />
       <div className="pointer-events-none absolute -left-12 bottom-10 h-72 w-72 rounded-full border border-signal/10" aria-hidden />
       <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
         <TechnicalLabel code="Global reach">From India to the world.</TechnicalLabel>
-        <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">Global reach</p>
-            <h2 className="mt-3 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-steel-50">Export footprint</h2>
+            <h2 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.5rem)] font-semibold uppercase leading-[0.95] tracking-[0.03em] text-steel-50">Export footprint</h2>
           </div>
           <p className="max-w-xl text-sm leading-relaxed text-steel-300">
             KHS-LG's international footprint extends across diverse markets, connecting Indian engineering capability with customers and industrial applications around the world.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1.7fr_0.9fr] lg:items-stretch">
-          <div className="matte-glass-card rounded-[22px] p-2 sm:p-5">
-            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#070b10]/70 p-2 sm:p-5">
-              <svg viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`} preserveAspectRatio="xMidYMid meet" className="relative z-10 h-[360px] w-full md:h-[400px] lg:h-[400px] xl:h-[min(560px,40vw)]" role="img" aria-label="World export footprint map">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.85fr_0.85fr] lg:items-center">
+          <div className="matte-glass-card rounded-[22px] p-2 sm:p-3">
+            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#070b10]/70 p-2 sm:p-3">
+              <svg viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`} preserveAspectRatio="xMidYMid meet" className="relative z-10 h-auto w-full" role="img" aria-label="World export footprint map">
                 <defs>
                   <filter id="export-map-glow" x="-100%" y="-100%" width="300%" height="300%">
                     <feGaussianBlur stdDeviation="5" result="blur" />
@@ -230,16 +236,25 @@ export function ExportFootprintSection() {
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="matte-glass-card rounded-[16px] p-6">
-            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{exportCount}</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Export Countries</p>
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{exportCount} Countries</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-300">Active Export Markets</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+              Direct industrial supply across Middle East, Europe, Africa, South Asia, North America, and South America.
+            </p>
           </div>
           <div className="matte-glass-card rounded-[16px] p-6">
             <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">India</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Origin</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-300">Engineering &amp; Supply Origin</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+              Headquartered in Lower Parel, Mumbai with ISO 9001:2015 manufacturing and warehousing in Bhiwandi.
+            </p>
           </div>
           <div className="matte-glass-card rounded-[16px] p-6">
-            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Global</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Supply Reach</p>
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Global Reach</p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-300">Export-Ready Logistics</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
+              Anti-corrosion packaging, laser batch traceability, and pre-dispatch inspection reports for every shipment.
+            </p>
           </div>
         </div>
 

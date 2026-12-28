@@ -27,295 +27,420 @@ export interface BearingFilters {
   category?: string;
 }
 
-export const BEARING_CATEGORIES = [
-  'All Categories',
-  'Deep Groove Ball Bearings',
-  'Cylindrical Roller Bearings',
-  'Taper Roller Bearings',
-  'Spherical Roller Bearings',
-  'Angular Contact Bearings',
-  'Self-Aligning Ball Bearings',
-  'Thrust Ball Bearings',
-  'Needle Roller Bearings',
-  'Rod Ends & Spherical Plain',
-  'Pillow Block Units',
-  'Linear Motion Bushings'
-] as const;
-
-export const bearingRecords: BearingRecord[] = [
-  // -------------------------------------------------------------
-  // DEEP GROOVE BALL BEARINGS (6000, 6200, 6300 Series)
-  // -------------------------------------------------------------
-  { id: '6000-2RS', partNumber: '6000-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 10, outerDiameter: 26, width: 8, dynamicLoadRating: 4.58, staticLoadRating: 1.97, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6001-2RS', partNumber: '6001-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 12, outerDiameter: 28, width: 8, dynamicLoadRating: 5.1, staticLoadRating: 2.37, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6002-2RS', partNumber: '6002-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 15, outerDiameter: 32, width: 9, dynamicLoadRating: 5.6, staticLoadRating: 2.84, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6003-2RS', partNumber: '6003-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 17, outerDiameter: 35, width: 10, dynamicLoadRating: 6.0, staticLoadRating: 3.25, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6004-2RS', partNumber: '6004-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 20, outerDiameter: 42, width: 12, dynamicLoadRating: 9.38, staticLoadRating: 5.0, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6005-2RS', partNumber: '6005-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 25, outerDiameter: 47, width: 12, dynamicLoadRating: 10.1, staticLoadRating: 5.85, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6006-2RS', partNumber: '6006-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 30, outerDiameter: 55, width: 13, dynamicLoadRating: 13.2, staticLoadRating: 8.3, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6008-2RS', partNumber: '6008-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6000 Series', innerDiameter: 40, outerDiameter: 68, width: 15, dynamicLoadRating: 16.8, staticLoadRating: 11.5, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-
-  { id: '6200-2RS', partNumber: '6200-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 10, outerDiameter: 30, width: 9, dynamicLoadRating: 5.1, staticLoadRating: 2.39, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6201-2RS', partNumber: '6201-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 12, outerDiameter: 32, width: 10, dynamicLoadRating: 6.8, staticLoadRating: 3.05, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6202-2RS', partNumber: '6202-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 15, outerDiameter: 35, width: 11, dynamicLoadRating: 7.8, staticLoadRating: 3.75, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6203-2RS', partNumber: '6203-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 17, outerDiameter: 40, width: 12, dynamicLoadRating: 9.58, staticLoadRating: 4.78, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6204-2RS', partNumber: '6204-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 20, outerDiameter: 47, width: 14, dynamicLoadRating: 12.8, staticLoadRating: 6.65, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6205-2RS', partNumber: '6205-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 25, outerDiameter: 52, width: 15, dynamicLoadRating: 14.0, staticLoadRating: 7.88, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6206-2RS', partNumber: '6206-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 30, outerDiameter: 62, width: 16, dynamicLoadRating: 19.5, staticLoadRating: 11.3, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6207-2RS', partNumber: '6207-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 35, outerDiameter: 72, width: 17, dynamicLoadRating: 25.7, staticLoadRating: 15.3, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6208-2RS', partNumber: '6208-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 40, outerDiameter: 80, width: 18, dynamicLoadRating: 29.1, staticLoadRating: 17.8, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6210-2RS', partNumber: '6210-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6200 Series', innerDiameter: 50, outerDiameter: 90, width: 20, dynamicLoadRating: 35.1, staticLoadRating: 23.2, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-
-  { id: '6302-2RS', partNumber: '6302-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 15, outerDiameter: 42, width: 13, dynamicLoadRating: 11.4, staticLoadRating: 5.4, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6303-2RS', partNumber: '6303-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 17, outerDiameter: 47, width: 14, dynamicLoadRating: 13.5, staticLoadRating: 6.55, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6304-2RS', partNumber: '6304-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 20, outerDiameter: 52, width: 15, dynamicLoadRating: 15.9, staticLoadRating: 7.8, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6305-2RS', partNumber: '6305-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 25, outerDiameter: 62, width: 17, dynamicLoadRating: 22.5, staticLoadRating: 11.6, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6306-2RS', partNumber: '6306-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 30, outerDiameter: 72, width: 19, dynamicLoadRating: 28.1, staticLoadRating: 16.0, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '6308-2RS', partNumber: '6308-2RS', name: 'Deep Groove Ball Bearing', category: 'Deep Groove Ball Bearings', series: '6300 Series', innerDiameter: 40, outerDiameter: 90, width: 23, dynamicLoadRating: 40.7, staticLoadRating: 24.0, slug: 'deep-groove-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-
-  // -------------------------------------------------------------
-  // CYLINDRICAL ROLLER BEARINGS (NU, NJ, NUP Series)
-  // -------------------------------------------------------------
-  { id: 'NJ204ECP3', partNumber: 'NJ204ECP3', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 20, outerDiameter: 47, width: 14, dynamicLoadRating: 32.0, staticLoadRating: 23.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ304E', partNumber: 'NJ304E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 20, outerDiameter: 52, width: 15, dynamicLoadRating: 34.0, staticLoadRating: 27.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NU205E', partNumber: 'NU205E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NU Series', innerDiameter: 25, outerDiameter: 52, width: 15, dynamicLoadRating: 33.0, staticLoadRating: 28.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ205E', partNumber: 'NJ205E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 25, outerDiameter: 52, width: 15, dynamicLoadRating: 36.0, staticLoadRating: 27.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NUP205E', partNumber: 'NUP205E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NUP Series', innerDiameter: 25, outerDiameter: 52, width: 15, dynamicLoadRating: 33.0, staticLoadRating: 28.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ2205E', partNumber: 'NJ2205E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 25, outerDiameter: 52, width: 18, dynamicLoadRating: 32.0, staticLoadRating: 30.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ305E', partNumber: 'NJ305E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 25, outerDiameter: 62, width: 17, dynamicLoadRating: 46.0, staticLoadRating: 38.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NU305E', partNumber: 'NU305E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NU Series', innerDiameter: 25, outerDiameter: 62, width: 17, dynamicLoadRating: 44.0, staticLoadRating: 36.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ206E', partNumber: 'NJ206E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 30, outerDiameter: 62, width: 16, dynamicLoadRating: 43.5, staticLoadRating: 37.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NU206E', partNumber: 'NU206E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NU Series', innerDiameter: 30, outerDiameter: 62, width: 16, dynamicLoadRating: 43.5, staticLoadRating: 37.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ306E', partNumber: 'NJ306E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 30, outerDiameter: 72, width: 19, dynamicLoadRating: 59.0, staticLoadRating: 50.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ208E', partNumber: 'NJ208E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 40, outerDiameter: 80, width: 18, dynamicLoadRating: 63.0, staticLoadRating: 56.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NU308E', partNumber: 'NU308E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NU Series', innerDiameter: 40, outerDiameter: 90, width: 23, dynamicLoadRating: 88.0, staticLoadRating: 78.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-  { id: 'NJ210E', partNumber: 'NJ210E', name: 'Cylindrical Roller Bearing', category: 'Cylindrical Roller Bearings', series: 'NJ Series', innerDiameter: 50, outerDiameter: 90, width: 20, dynamicLoadRating: 72.0, staticLoadRating: 68.0, slug: 'cylindrical-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/15s1fBLGxJ1lk43Yv--9ldww6RJLUOiCc/view?usp=sharing' },
-
-  // -------------------------------------------------------------
-  // TAPER ROLLER BEARINGS (30200, 32000, 32200 Series)
-  // -------------------------------------------------------------
-  { id: '30204', partNumber: '30204', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 20, outerDiameter: 47, width: 15.25, dynamicLoadRating: 27.5, staticLoadRating: 27.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '30205', partNumber: '30205', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 25, outerDiameter: 52, width: 16.25, dynamicLoadRating: 31.9, staticLoadRating: 33.5, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '32005X', partNumber: '32005X', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '32000 Series', innerDiameter: 25, outerDiameter: 47, width: 15.0, dynamicLoadRating: 26.4, staticLoadRating: 29.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '32205', partNumber: '32205', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '32200 Series', innerDiameter: 25, outerDiameter: 52, width: 19.25, dynamicLoadRating: 38.0, staticLoadRating: 41.5, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '30206', partNumber: '30206', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 30, outerDiameter: 62, width: 17.25, dynamicLoadRating: 43.5, staticLoadRating: 45.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '32006X', partNumber: '32006X', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '32000 Series', innerDiameter: 30, outerDiameter: 55, width: 17.0, dynamicLoadRating: 35.8, staticLoadRating: 42.5, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '32206', partNumber: '32206', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '32200 Series', innerDiameter: 30, outerDiameter: 62, width: 21.25, dynamicLoadRating: 52.8, staticLoadRating: 57.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '30207', partNumber: '30207', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 35, outerDiameter: 72, width: 18.25, dynamicLoadRating: 55.0, staticLoadRating: 58.5, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '30208', partNumber: '30208', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 40, outerDiameter: 80, width: 19.75, dynamicLoadRating: 63.8, staticLoadRating: 71.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '32208', partNumber: '32208', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '32200 Series', innerDiameter: 40, outerDiameter: 80, width: 24.75, dynamicLoadRating: 80.9, staticLoadRating: 93.0, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-  { id: '30210', partNumber: '30210', name: 'Taper Roller Bearing', category: 'Taper Roller Bearings', series: '30200 Series', innerDiameter: 50, outerDiameter: 90, width: 21.75, dynamicLoadRating: 78.1, staticLoadRating: 91.5, slug: 'taper-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1zO1KmbTLrYLaWoWLoegWXpUp3oTLBtH_/view?usp=sharing' },
-
-  // -------------------------------------------------------------
-  // SPHERICAL ROLLER BEARINGS (22200, 22300 Series)
-  // -------------------------------------------------------------
-  { id: '22205E', partNumber: '22205E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 25, outerDiameter: 52, width: 18, dynamicLoadRating: 48.5, staticLoadRating: 44.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22206E', partNumber: '22206E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 30, outerDiameter: 62, width: 20, dynamicLoadRating: 65.5, staticLoadRating: 60.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22207E', partNumber: '22207E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 35, outerDiameter: 72, width: 23, dynamicLoadRating: 86.5, staticLoadRating: 83.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22208E', partNumber: '22208E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 40, outerDiameter: 80, width: 23, dynamicLoadRating: 96.5, staticLoadRating: 90.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22209E', partNumber: '22209E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 45, outerDiameter: 85, width: 23, dynamicLoadRating: 102.0, staticLoadRating: 98.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22210E', partNumber: '22210E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22200 Series', innerDiameter: 50, outerDiameter: 90, width: 23, dynamicLoadRating: 108.0, staticLoadRating: 108.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22308E', partNumber: '22308E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22300 Series', innerDiameter: 40, outerDiameter: 90, width: 33, dynamicLoadRating: 148.0, staticLoadRating: 140.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: '22310E', partNumber: '22310E', name: 'Spherical Roller Bearing', category: 'Spherical Roller Bearings', series: '22300 Series', innerDiameter: 50, outerDiameter: 110, width: 40, dynamicLoadRating: 216.0, staticLoadRating: 212.0, slug: 'spherical-roller-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-
-  // -------------------------------------------------------------
-  // ROD END BEARINGS (SI / SA Female and Male Thread)
-  // -------------------------------------------------------------
-  { id: 'SI-5-TK', partNumber: 'SI 5 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 5, outerDiameter: 18, width: 8, dynamicLoadRating: 3.25, staticLoadRating: 5.7, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-6-TK', partNumber: 'SI 6 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 6, outerDiameter: 20, width: 9, dynamicLoadRating: 4.3, staticLoadRating: 7.2, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-8-TK', partNumber: 'SI 8 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 8, outerDiameter: 24, width: 12, dynamicLoadRating: 7.2, staticLoadRating: 11.6, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-10-TK', partNumber: 'SI 10 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 10, outerDiameter: 28, width: 14, dynamicLoadRating: 10.0, staticLoadRating: 14.5, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-12-TK', partNumber: 'SI 12 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 12, outerDiameter: 32, width: 16, dynamicLoadRating: 13.5, staticLoadRating: 17.0, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-16-TK', partNumber: 'SI 16 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 16, outerDiameter: 42, width: 21, dynamicLoadRating: 21.5, staticLoadRating: 28.5, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SI-20-TK', partNumber: 'SI 20 T/K', name: 'Rod End Bearing (Female Thread)', category: 'Rod Ends & Spherical Plain', series: 'SI Series', innerDiameter: 20, outerDiameter: 50, width: 25, dynamicLoadRating: 31.5, staticLoadRating: 42.5, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-
-  { id: 'SA-6-TK', partNumber: 'SA 6 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 6, outerDiameter: 20, width: 9, dynamicLoadRating: 4.3, staticLoadRating: 6.0, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SA-8-TK', partNumber: 'SA 8 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 8, outerDiameter: 24, width: 12, dynamicLoadRating: 7.2, staticLoadRating: 9.8, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SA-10-TK', partNumber: 'SA 10 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 10, outerDiameter: 28, width: 14, dynamicLoadRating: 10.0, staticLoadRating: 13.0, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SA-12-TK', partNumber: 'SA 12 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 12, outerDiameter: 32, width: 16, dynamicLoadRating: 13.5, staticLoadRating: 17.0, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SA-16-TK', partNumber: 'SA 16 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 16, outerDiameter: 42, width: 21, dynamicLoadRating: 21.5, staticLoadRating: 28.5, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-  { id: 'SA-20-TK', partNumber: 'SA 20 T/K', name: 'Rod End Bearing (Male Thread)', category: 'Rod Ends & Spherical Plain', series: 'SA Series', innerDiameter: 20, outerDiameter: 50, width: 25, dynamicLoadRating: 31.5, staticLoadRating: 42.5, slug: 'rod-end-bearings', pdfUrl: '/assets/iko-rod-ends-l-balls-catalogue.pdf' },
-
-  // -------------------------------------------------------------
-  // RADIAL SPHERICAL PLAIN BEARINGS (GE Series)
-  // -------------------------------------------------------------
-  { id: 'GE-10-ES', partNumber: 'GE 10 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 10, outerDiameter: 19, width: 9, dynamicLoadRating: 10.6, staticLoadRating: 53.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-12-ES', partNumber: 'GE 12 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 12, outerDiameter: 22, width: 10, dynamicLoadRating: 14.0, staticLoadRating: 70.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-15-ES', partNumber: 'GE 15 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 15, outerDiameter: 26, width: 12, dynamicLoadRating: 22.4, staticLoadRating: 112.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-17-ES', partNumber: 'GE 17 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 17, outerDiameter: 30, width: 14, dynamicLoadRating: 30.0, staticLoadRating: 146.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-20-ES', partNumber: 'GE 20 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 20, outerDiameter: 35, width: 16, dynamicLoadRating: 48.0, staticLoadRating: 240.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-25-ES', partNumber: 'GE 25 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 25, outerDiameter: 42, width: 20, dynamicLoadRating: 62.0, staticLoadRating: 310.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-30-ES', partNumber: 'GE 30 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 30, outerDiameter: 47, width: 22, dynamicLoadRating: 80.0, staticLoadRating: 400.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-35-ES', partNumber: 'GE 35 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 35, outerDiameter: 55, width: 25, dynamicLoadRating: 100.0, staticLoadRating: 500.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-40-ES', partNumber: 'GE 40 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 40, outerDiameter: 62, width: 28, dynamicLoadRating: 125.0, staticLoadRating: 620.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-  { id: 'GE-50-ES', partNumber: 'GE 50 ES', name: 'Radial Spherical Plain Bearing', category: 'Rod Ends & Spherical Plain', series: 'GE Series', innerDiameter: 50, outerDiameter: 75, width: 35, dynamicLoadRating: 200.0, staticLoadRating: 1000.0, slug: 'radial-spherical-plain-bearings', pdfUrl: '/assets/iko-spherical-bushings-catalogue.pdf' },
-
-  // -------------------------------------------------------------
-  // PILLOW BLOCK UNITS (UCP, UCF, UCFL Series)
-  // -------------------------------------------------------------
-  { id: 'UCP204', partNumber: 'UCP 204', name: 'Pillow Block Unit (Pedestal Housing)', category: 'Pillow Block Units', series: 'UCP Series', innerDiameter: 20, outerDiameter: 127, width: 31, dynamicLoadRating: 12.8, staticLoadRating: 6.65, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCP205', partNumber: 'UCP 205', name: 'Pillow Block Unit (Pedestal Housing)', category: 'Pillow Block Units', series: 'UCP Series', innerDiameter: 25, outerDiameter: 140, width: 34, dynamicLoadRating: 14.0, staticLoadRating: 7.88, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCP206', partNumber: 'UCP 206', name: 'Pillow Block Unit (Pedestal Housing)', category: 'Pillow Block Units', series: 'UCP Series', innerDiameter: 30, outerDiameter: 165, width: 38, dynamicLoadRating: 19.5, staticLoadRating: 11.3, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCP207', partNumber: 'UCP 207', name: 'Pillow Block Unit (Pedestal Housing)', category: 'Pillow Block Units', series: 'UCP Series', innerDiameter: 35, outerDiameter: 167, width: 43, dynamicLoadRating: 25.7, staticLoadRating: 15.3, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCP208', partNumber: 'UCP 208', name: 'Pillow Block Unit (Pedestal Housing)', category: 'Pillow Block Units', series: 'UCP Series', innerDiameter: 40, outerDiameter: 184, width: 49, dynamicLoadRating: 29.1, staticLoadRating: 17.8, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCF204', partNumber: 'UCF 204', name: 'Square Flanged Bearing Unit', category: 'Pillow Block Units', series: 'UCF Series', innerDiameter: 20, outerDiameter: 86, width: 33, dynamicLoadRating: 12.8, staticLoadRating: 6.65, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCF205', partNumber: 'UCF 205', name: 'Square Flanged Bearing Unit', category: 'Pillow Block Units', series: 'UCF Series', innerDiameter: 25, outerDiameter: 95, width: 36, dynamicLoadRating: 14.0, staticLoadRating: 7.88, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-  { id: 'UCFL205', partNumber: 'UCFL 205', name: 'Oval 2-Bolt Flanged Unit', category: 'Pillow Block Units', series: 'UCFL Series', innerDiameter: 25, outerDiameter: 130, width: 36, dynamicLoadRating: 14.0, staticLoadRating: 7.88, slug: 'pillow-block-bearings', pdfUrl: 'https://www.khslg.com/wp-content/uploads/2022/04/Pillow-block-bearing_V1_CORRECTIONS_MARKED-2_compressed.pdf' },
-
-  // -------------------------------------------------------------
-  // LINEAR MOTION BUSHINGS (LM Series)
-  // -------------------------------------------------------------
-  { id: 'LM-8-UU', partNumber: 'LM 8 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 8, outerDiameter: 15, width: 24, dynamicLoadRating: 0.27, staticLoadRating: 0.40, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-10-UU', partNumber: 'LM 10 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 10, outerDiameter: 19, width: 29, dynamicLoadRating: 0.38, staticLoadRating: 0.56, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-12-UU', partNumber: 'LM 12 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 12, outerDiameter: 21, width: 30, dynamicLoadRating: 0.52, staticLoadRating: 0.80, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-16-UU', partNumber: 'LM 16 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 16, outerDiameter: 28, width: 37, dynamicLoadRating: 0.79, staticLoadRating: 1.20, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-20-UU', partNumber: 'LM 20 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 20, outerDiameter: 32, width: 42, dynamicLoadRating: 0.88, staticLoadRating: 1.40, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-25-UU', partNumber: 'LM 25 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 25, outerDiameter: 40, width: 59, dynamicLoadRating: 1.00, staticLoadRating: 1.60, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-  { id: 'LM-30-UU', partNumber: 'LM 30 UU', name: 'Linear Motion Ball Bushing', category: 'Linear Motion Bushings', series: 'LM Series', innerDiameter: 30, outerDiameter: 45, width: 64, dynamicLoadRating: 1.60, staticLoadRating: 2.80, slug: 'linear-motion-bearings', pdfUrl: '/assets/won-st-linear-motion-guide-catalogue.pdf' },
-
-  // -------------------------------------------------------------
-  // NEEDLE ROLLER BEARINGS (HK, NA, RNA, AXK Series)
-  // -------------------------------------------------------------
-  { id: 'HK-1010', partNumber: 'HK 1010', name: 'Drawn Cup Needle Roller Bearing', category: 'Needle Roller Bearings', series: 'HK Series', innerDiameter: 10, outerDiameter: 14, width: 10, dynamicLoadRating: 4.3, staticLoadRating: 4.9, slug: 'drawn-cup-needle-roller-bearings', pdfUrl: '/assets/iko-needle-roller-cages-catalogue.pdf' },
-  { id: 'HK-1212', partNumber: 'HK 1212', name: 'Drawn Cup Needle Roller Bearing', category: 'Needle Roller Bearings', series: 'HK Series', innerDiameter: 12, outerDiameter: 18, width: 12, dynamicLoadRating: 6.8, staticLoadRating: 8.6, slug: 'drawn-cup-needle-roller-bearings', pdfUrl: '/assets/iko-needle-roller-cages-catalogue.pdf' },
-  { id: 'HK-1512', partNumber: 'HK 1512', name: 'Drawn Cup Needle Roller Bearing', category: 'Needle Roller Bearings', series: 'HK Series', innerDiameter: 15, outerDiameter: 21, width: 12, dynamicLoadRating: 7.9, staticLoadRating: 10.8, slug: 'drawn-cup-needle-roller-bearings', pdfUrl: '/assets/iko-needle-roller-cages-catalogue.pdf' },
-  { id: 'HK-2016', partNumber: 'HK 2016', name: 'Drawn Cup Needle Roller Bearing', category: 'Needle Roller Bearings', series: 'HK Series', innerDiameter: 20, outerDiameter: 26, width: 16, dynamicLoadRating: 12.8, staticLoadRating: 20.0, slug: 'drawn-cup-needle-roller-bearings', pdfUrl: '/assets/iko-needle-roller-cages-catalogue.pdf' },
-  { id: 'HK-2520', partNumber: 'HK 2520', name: 'Drawn Cup Needle Roller Bearing', category: 'Needle Roller Bearings', series: 'HK Series', innerDiameter: 25, outerDiameter: 32, width: 20, dynamicLoadRating: 17.6, staticLoadRating: 30.5, slug: 'drawn-cup-needle-roller-bearings', pdfUrl: '/assets/iko-needle-roller-cages-catalogue.pdf' },
-  { id: 'AXK-1528', partNumber: 'AXK 1528', name: 'Thrust Needle Roller & Cage Assembly', category: 'Needle Roller Bearings', series: 'AXK Series', innerDiameter: 15, outerDiameter: 28, width: 2, dynamicLoadRating: 11.2, staticLoadRating: 33.5, slug: 'thrust-needle-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1ph9S7mUIvVcCztHV5dfix5Ax4aRZGK4B/view?usp=sharing' },
-  { id: 'AXK-2035', partNumber: 'AXK 2035', name: 'Thrust Needle Roller & Cage Assembly', category: 'Needle Roller Bearings', series: 'AXK Series', innerDiameter: 20, outerDiameter: 35, width: 2, dynamicLoadRating: 12.8, staticLoadRating: 45.0, slug: 'thrust-needle-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1ph9S7mUIvVcCztHV5dfix5Ax4aRZGK4B/view?usp=sharing' },
-  { id: 'AXK-2542', partNumber: 'AXK 2542', name: 'Thrust Needle Roller & Cage Assembly', category: 'Needle Roller Bearings', series: 'AXK Series', innerDiameter: 25, outerDiameter: 42, width: 2, dynamicLoadRating: 14.3, staticLoadRating: 57.0, slug: 'thrust-needle-roller-bearings', pdfUrl: 'https://drive.google.com/file/d/1ph9S7mUIvVcCztHV5dfix5Ax4aRZGK4B/view?usp=sharing' },
-
-  // -------------------------------------------------------------
-  // THRUST BALL BEARINGS (51100 Series)
-  // -------------------------------------------------------------
-  { id: '51104', partNumber: '51104', name: 'Thrust Ball Bearing', category: 'Thrust Ball Bearings', series: '51100 Series', innerDiameter: 20, outerDiameter: 35, width: 10, dynamicLoadRating: 14.3, staticLoadRating: 24.5, slug: 'thrust-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '51105', partNumber: '51105', name: 'Thrust Ball Bearing', category: 'Thrust Ball Bearings', series: '51100 Series', innerDiameter: 25, outerDiameter: 42, width: 11, dynamicLoadRating: 18.2, staticLoadRating: 35.5, slug: 'thrust-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '51106', partNumber: '51106', name: 'Thrust Ball Bearing', category: 'Thrust Ball Bearings', series: '51100 Series', innerDiameter: 30, outerDiameter: 47, width: 11, dynamicLoadRating: 19.5, staticLoadRating: 42.0, slug: 'thrust-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-  { id: '51108', partNumber: '51108', name: 'Thrust Ball Bearing', category: 'Thrust Ball Bearings', series: '51100 Series', innerDiameter: 40, outerDiameter: 60, width: 13, dynamicLoadRating: 26.5, staticLoadRating: 63.0, slug: 'thrust-ball-bearings', pdfUrl: 'https://drive.google.com/file/d/19wkE7Inu8U93486AShFwXdRTiTvUc-XJ/view?usp=sharing' },
-
-  // -------------------------------------------------------------
-  // ANGULAR CONTACT BALL BEARINGS (7200, 7300 Series)
-  // -------------------------------------------------------------
-  { id: '7204B', partNumber: '7204 B', name: 'Angular Contact Ball Bearing', category: 'Angular Contact Bearings', series: '7200 Series', innerDiameter: 20, outerDiameter: 47, width: 14, dynamicLoadRating: 13.8, staticLoadRating: 8.3, slug: 'precision-angular-contact-bearings', pdfUrl: 'https://drive.google.com/file/d/11kvK6ozenEHBHCf4xlO-Wvyt8QXKqU0B/view' },
-  { id: '7205B', partNumber: '7205 B', name: 'Angular Contact Ball Bearing', category: 'Angular Contact Bearings', series: '7200 Series', innerDiameter: 25, outerDiameter: 52, width: 15, dynamicLoadRating: 16.5, staticLoadRating: 10.8, slug: 'precision-angular-contact-bearings', pdfUrl: 'https://drive.google.com/file/d/11kvK6ozenEHBHCf4xlO-Wvyt8QXKqU0B/view' },
-  { id: '7206B', partNumber: '7206 B', name: 'Angular Contact Ball Bearing', category: 'Angular Contact Bearings', series: '7200 Series', innerDiameter: 30, outerDiameter: 62, width: 16, dynamicLoadRating: 22.0, staticLoadRating: 15.0, slug: 'precision-angular-contact-bearings', pdfUrl: 'https://drive.google.com/file/d/11kvK6ozenEHBHCf4xlO-Wvyt8QXKqU0B/view' },
-  { id: '7305B', partNumber: '7305 B', name: 'Angular Contact Ball Bearing', category: 'Angular Contact Bearings', series: '7300 Series', innerDiameter: 25, outerDiameter: 62, width: 17, dynamicLoadRating: 26.0, staticLoadRating: 16.6, slug: 'precision-angular-contact-bearings', pdfUrl: 'https://drive.google.com/file/d/11kvK6ozenEHBHCf4xlO-Wvyt8QXKqU0B/view' },
-  { id: '7306B', partNumber: '7306 B', name: 'Angular Contact Ball Bearing', category: 'Angular Contact Bearings', series: '7300 Series', innerDiameter: 30, outerDiameter: 72, width: 19, dynamicLoadRating: 35.0, staticLoadRating: 22.8, slug: 'precision-angular-contact-bearings', pdfUrl: 'https://drive.google.com/file/d/11kvK6ozenEHBHCf4xlO-Wvyt8QXKqU0B/view' }
-];
-
-function normalise(value: string) {
-  return value.trim().toLowerCase();
+export interface FinderPageMeta {
+  category: string;
+  productPage: string;
+  url: string;
+  slug: string;
+  dMeans: string;
+  d2Means: string;
+  bMeans: string;
+  lengthMeans: string;
+  dimensionalSearch: string;
+  filtersToShow: string;
+  partCount: number;
+  sizeSearchCount: number;
 }
 
-function tokenize(value: string) {
-  return normalise(value)
+export interface FinderRecord {
+  sb: 'ddb' | 'd' | 'name'; // Search by mode
+  pn: string;  // Part number (display)
+  sk: string;  // Search key
+  bd: string;  // Base designation
+  bk: string;  // Base key
+  cat: string; // Category
+  pg: string;  // Product page
+  slug: string;
+  ser: string; // Series / type
+  seal: string;
+  clr: string; // Clearance
+  oth: string; // Other codes
+  d: number | null;
+  D: number | null;
+  B: number | null;
+  len: string; // Length (mm / belt size)
+  belt: string; // Belt section / profile
+  grp: string; // Result group
+  alt: string; // Alternate searches
+  old: 0 | 1;  // 1 = Old stock only, 0 = Active
+}
+
+export interface FinderVariant {
+  partNumber: string;
+  searchKey: string;
+  seal: string;
+  clearance: string;
+  otherCodes: string;
+  length: string;
+  beltSection: string;
+  oldStockOnly: boolean;
+}
+
+export interface GroupedFinderResult {
+  id: string;
+  groupKey: string;
+  displayTitle: string;
+  baseDesignation: string;
+  category: string;
+  productPage: string;
+  slug: string;
+  series: string;
+  searchBy: 'ddb' | 'd' | 'name';
+  d: number | null;
+  D: number | null;
+  B: number | null;
+  lengths: string[];
+  beltSection: string;
+  isShaft: boolean;
+  isBelt: boolean;
+  hasActiveStock: boolean;
+  hasOldStock: boolean;
+  variants: FinderVariant[];
+  matchScore: number;
+}
+
+export interface FinderDataset {
+  pages: FinderPageMeta[];
+  records: FinderRecord[];
+}
+
+export const BEARING_CATEGORIES = [
+  'All Categories',
+  'Ball Bearings',
+  'Roller Bearings',
+  'Needle Bearings',
+  'Track Rollers & Cam Followers',
+  'Pillow Blocks & Housings',
+  'Linear Bushings & Guides',
+  'Linear Shafts & Supports',
+  'Rod Ends & Spherical Bearings',
+  'Dry & Bronze Bushes',
+  'One Way Clutches',
+  'V-Belts & Timing Belts'
+] as const;
+
+let cachedDataset: FinderDataset | null = null;
+let loadPromise: Promise<FinderDataset> | null = null;
+
+export function getCachedFinderData(): FinderDataset | null {
+  return cachedDataset;
+}
+
+export async function loadFinderData(): Promise<FinderDataset> {
+  if (cachedDataset) return cachedDataset;
+  if (loadPromise) return loadPromise;
+
+  loadPromise = fetch('/data/finder-index.json')
+    .then((res) => {
+      if (!res.ok) throw new Error('Failed to load KHS-LG finder index');
+      return res.json();
+    })
+    .then((data: FinderDataset) => {
+      cachedDataset = {
+        pages: Array.isArray(data?.pages) ? data.pages : [],
+        records: Array.isArray(data?.records) ? data.records : []
+      };
+      return cachedDataset;
+    })
+    .catch(() => ({ pages: [], records: [] }));
+
+  return loadPromise;
+}
+
+const BRAND_WORDS_REGEX = /\b(KHS-LG|KHS|LG|SKF|FAG|NSK|NTN|KOYO|TIMKEN|INA|IKO)\b/gi;
+
+/**
+ * Rule 1: Upper-case, remove brand words, strip spaces, dashes, dots, slashes, brackets.
+ */
+export function normaliseFinderQuery(raw: string): string {
+  return raw
+    .toUpperCase()
+    .replace(BRAND_WORDS_REGEX, ' ')
+    .replace(/[\s\-./()[\]]+/g, '')
+    .trim();
+}
+
+/**
+ * Rules 5 & 6: Apply seal/shield and other bearing suffix equivalents for matching.
+ */
+function canonicaliseCode(code: string): string {
+  let c = code.toUpperCase().replace(/[\s\-./()[\]]+/g, '');
+  // Rule 5: Seal / shield equivalents
+  c = c.replace(/(2RS1|2RSH|2RSR|DDU|LLU|LLB|2LS)/g, '2RS');
+  c = c.replace(/(2ZR|ZZC|2Z)/g, 'ZZ');
+  c = c.replace(/OPEN$/g, '');
+  // Rule 6: Other equivalents
+  c = c.replace(/W33/g, '');
+  c = c.replace(/ECP/g, 'E').replace(/EC/g, 'E');
+  c = c.replace(/CC/g, 'E').replace(/EK/g, 'EK');
+  c = c.replace(/(J2|\/Q|Q)$/g, '');
+  return c;
+}
+
+function tokenizeQuery(raw: string): string[] {
+  return raw
+    .toLowerCase()
+    .replace(BRAND_WORDS_REGEX, ' ')
     .split(/[\s\-_/(),.&]+/)
     .filter(Boolean);
 }
 
-function numericValue(value: string) {
+function numericValue(value: string): number | undefined {
   if (!value || !value.trim()) return undefined;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-export function matchesDimension(value: number, range: DimensionRange) {
+/**
+ * Rules 9 & 10: Dimensional range match.
+ * - If only Min or only Max is provided, treat as exact value ±0.5 mm.
+ * - If both Min and Max are provided, inclusive [min, max].
+ * - Blank dimension values on a row are excluded when that field is filled.
+ */
+export function matchesFinderDimension(value: number | null, range: DimensionRange): boolean {
   const min = numericValue(range.min);
   const max = numericValue(range.max);
-  if (min !== undefined && value < min) return false;
-  if (max !== undefined && value > max) return false;
-  return true;
+  if (min === undefined && max === undefined) return true;
+  if (value === null || !Number.isFinite(value)) return false;
+
+  if (min !== undefined && max !== undefined) {
+    return value >= min && value <= max;
+  }
+  const single = min !== undefined ? min : (max as number);
+  return value >= single - 0.5 && value <= single + 0.5;
 }
 
-function textRank(record: BearingRecord, query: string) {
-  const term = normalise(query);
-  if (!term) return 0;
-  const partNumber = normalise(record.partNumber);
-  const series = normalise(record.series);
-  const name = normalise(record.name);
-  const category = normalise(record.category);
-  if (partNumber === term) return 0;
-  if (partNumber.startsWith(term)) return 1;
-  if (partNumber.includes(term) || series.includes(term)) return 2;
-  if (name.includes(term) || category.includes(term)) return 3;
-  return 4;
+export function matchesDimension(value: number, range: DimensionRange): boolean {
+  return matchesFinderDimension(value, range);
 }
 
-function editDistanceAtMostOne(a: string, b: string): boolean {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  let j = 0;
-  let edits = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) {
-      i++;
-      j++;
+export function searchFinderIndex(
+  records: FinderRecord[],
+  filters: BearingFilters
+): GroupedFinderResult[] {
+  const rawQuery = filters.query.trim();
+  const hasDimFilter = Boolean(
+    numericValue(filters.innerDiameter.min) !== undefined ||
+      numericValue(filters.innerDiameter.max) !== undefined ||
+      numericValue(filters.outerDiameter.min) !== undefined ||
+      numericValue(filters.outerDiameter.max) !== undefined ||
+      numericValue(filters.width.min) !== undefined ||
+      numericValue(filters.width.max) !== undefined
+  );
+
+  // Filter by category first if selected
+  let pool = records;
+  if (filters.category && filters.category !== 'All Categories') {
+    pool = pool.filter((r) => r.cat === filters.category);
+  }
+
+  // Rule 9 & 11: Dimensional search excludes "Part number / name only" rows
+  if (hasDimFilter) {
+    pool = pool.filter((r) => {
+      if (r.sb === 'name') return false;
+      return (
+        matchesFinderDimension(r.d, filters.innerDiameter) &&
+        matchesFinderDimension(r.D, filters.outerDiameter) &&
+        matchesFinderDimension(r.B, filters.width)
+      );
+    });
+  }
+
+  const matchedWithScore: Array<{ record: FinderRecord; score: number }> = [];
+
+  if (!rawQuery) {
+    for (const r of pool) {
+      matchedWithScore.push({ record: r, score: 10 });
+    }
+  } else {
+    const normQuery = normaliseFinderQuery(rawQuery);
+    const canonQuery = canonicaliseCode(normQuery);
+    const tokens = tokenizeQuery(rawQuery);
+    const isWordsOnly = /^[a-z\s\-/()]+$/i.test(rawQuery.replace(BRAND_WORDS_REGEX, '').trim());
+
+    const exactMatches: FinderRecord[] = [];
+    const baseMatches: FinderRecord[] = [];
+    const startsWithMatches: FinderRecord[] = [];
+    const altOrBeltMatches: FinderRecord[] = [];
+    const nameMatches: FinderRecord[] = [];
+
+    for (const r of pool) {
+      const sk = r.sk.toUpperCase();
+      const bk = r.bk.toUpperCase();
+      const canonSk = canonicaliseCode(sk);
+      const canonBk = canonicaliseCode(bk);
+
+      // Rule 2: Exact match
+      if (normQuery && (sk === normQuery || canonSk === canonQuery)) {
+        exactMatches.push(r);
+        continue;
+      }
+
+      // Rule 3: Base match
+      if (normQuery && (bk === normQuery || (canonBk && canonBk === canonQuery))) {
+        baseMatches.push(r);
+        continue;
+      }
+
+      // Rule 4: Starts-with match (when not words-only)
+      if (!isWordsOnly && normQuery && (sk.startsWith(normQuery) || canonSk.startsWith(canonQuery))) {
+        startsWithMatches.push(r);
+        continue;
+      }
+
+      // Rule 7 & 13: Alternate searches + Belt section + length
+      const altText = `${r.alt} ${r.pn} ${r.belt} ${r.len}`.toLowerCase();
+      const altNorm = normaliseFinderQuery(`${r.belt}${r.len}`);
+      if (
+        (normQuery && altNorm && altNorm === normQuery) ||
+        (tokens.length > 0 && r.alt && tokens.every((t) => r.alt.toLowerCase().includes(t))) ||
+        (tokens.length > 0 && (r.belt || r.len) && tokens.every((t) => altText.includes(t)))
+      ) {
+        altOrBeltMatches.push(r);
+        continue;
+      }
+
+      // Rule 8: Product name / series / category search
+      if (tokens.length > 0) {
+        const haystack = `${r.pn} ${r.bd} ${r.pg} ${r.cat} ${r.ser} ${r.alt}`.toLowerCase();
+        if (tokens.every((t) => haystack.includes(t))) {
+          nameMatches.push(r);
+        }
+      }
+    }
+
+    // Rule 4: If no exact or base match, use starts-with (limit 50)
+    for (const r of exactMatches) matchedWithScore.push({ record: r, score: 0 });
+    for (const r of baseMatches) matchedWithScore.push({ record: r, score: 1 });
+    if (exactMatches.length === 0 && baseMatches.length === 0) {
+      for (const r of startsWithMatches.slice(0, 50)) {
+        matchedWithScore.push({ record: r, score: 2 });
+      }
     } else {
-      edits++;
-      if (edits > 1) return false;
-      if (a.length > b.length) i++;
-      else if (b.length > a.length) j++;
-      else {
-        i++;
-        j++;
+      for (const r of startsWithMatches.slice(0, 25)) {
+        matchedWithScore.push({ record: r, score: 3 });
+      }
+    }
+    for (const r of altOrBeltMatches) matchedWithScore.push({ record: r, score: 4 });
+    for (const r of nameMatches) matchedWithScore.push({ record: r, score: 5 });
+  }
+
+  // Group by Result group (Rule: Result group column)
+  const groupMap = new Map<string, GroupedFinderResult>();
+
+  for (const { record: r, score } of matchedWithScore) {
+    const groupKey = `${r.slug}::${r.grp || r.bk || r.pn}`;
+    const isShaft = r.cat === 'Linear Shafts & Supports' && r.pg.toLowerCase().includes('shaft');
+    const isBelt = r.cat === 'V-Belts & Timing Belts';
+
+    const variant: FinderVariant = {
+      partNumber: r.pn,
+      searchKey: r.sk,
+      seal: r.seal,
+      clearance: r.clr,
+      otherCodes: r.oth,
+      length: r.len,
+      beltSection: r.belt,
+      oldStockOnly: r.old === 1
+    };
+
+    const existing = groupMap.get(groupKey);
+    if (!existing) {
+      const displayTitle = isShaft && r.d !== null
+        ? `${r.pg.replace(/s$/, '')} Ø${r.d}`
+        : r.bd || r.pn;
+
+      groupMap.set(groupKey, {
+        id: groupKey,
+        groupKey,
+        displayTitle,
+        baseDesignation: r.bd || r.pn,
+        category: r.cat,
+        productPage: r.pg,
+        slug: r.slug,
+        series: r.ser,
+        searchBy: r.sb,
+        d: r.d,
+        D: r.D,
+        B: r.B,
+        lengths: r.len ? [r.len] : [],
+        beltSection: r.belt,
+        isShaft,
+        isBelt,
+        hasActiveStock: r.old === 0,
+        hasOldStock: r.old === 1,
+        variants: [variant],
+        matchScore: score
+      });
+    } else {
+      if (score < existing.matchScore) existing.matchScore = score;
+      if (r.old === 0) existing.hasActiveStock = true;
+      if (r.old === 1) existing.hasOldStock = true;
+      if (r.len && !existing.lengths.includes(r.len)) {
+        existing.lengths.push(r.len);
+      }
+      if (!existing.variants.some((v) => v.partNumber === variant.partNumber)) {
+        existing.variants.push(variant);
       }
     }
   }
-  if (i < a.length || j < b.length) edits++;
-  return edits <= 1;
+
+  const grouped = Array.from(groupMap.values());
+
+  grouped.sort((a, b) => {
+    if (rawQuery && a.matchScore !== b.matchScore) {
+      return a.matchScore - b.matchScore;
+    }
+    if (hasDimFilter || !rawQuery) {
+      const da = a.d ?? Number.MAX_SAFE_INTEGER;
+      const db = b.d ?? Number.MAX_SAFE_INTEGER;
+      if (da !== db) return da - db;
+      const Da = a.D ?? Number.MAX_SAFE_INTEGER;
+      const Db = b.D ?? Number.MAX_SAFE_INTEGER;
+      if (Da !== Db) return Da - Db;
+      const Ba = a.B ?? Number.MAX_SAFE_INTEGER;
+      const Bb = b.B ?? Number.MAX_SAFE_INTEGER;
+      if (Ba !== Bb) return Ba - Bb;
+    }
+    return a.displayTitle.localeCompare(b.displayTitle);
+  });
+
+  return grouped;
 }
 
-export function searchProducts(query: string, records = bearingRecords) {
-  const term = normalise(query);
-  if (!term) return records;
-  const tokens = tokenize(term);
-  const compactTerm = term.replace(/[\s\-_/(),.&]+/g, '');
+// Legacy compatibility exports for BearingSearch.tsx (Home page quick lookup)
+export const bearingRecords: BearingRecord[] = [];
 
-  return records
-    .filter((record) => {
-      const haystack = normalise(
-        `${record.partNumber} ${record.name} ${record.category} ${record.series} ${record.slug}`
-      );
-      if (haystack.includes(term)) return true;
-      const compactHaystack = haystack.replace(/[\s\-_/(),.&]+/g, '');
-      if (compactTerm && compactHaystack.includes(compactTerm)) return true;
-      const haystackWords = tokenize(haystack);
-      return (
-        tokens.length > 0 &&
-        tokens.every(
-          (tok) =>
-            haystack.includes(tok) ||
-            (tok.length >= 4 &&
-              !/\d/.test(tok) &&
-              haystackWords.some((w) => editDistanceAtMostOne(tok, w)))
-        )
-      );
-    })
-    .sort((a, b) => textRank(a, term) - textRank(b, term));
+function toLegacyRecord(g: GroupedFinderResult): BearingRecord {
+  const first = g.variants[0];
+  return {
+    id: g.id,
+    partNumber: first?.partNumber || g.displayTitle,
+    name: g.productPage,
+    category: g.category,
+    series: g.series || g.category,
+    innerDiameter: g.d ?? 0,
+    outerDiameter: g.D ?? 0,
+    width: g.B ?? 0,
+    dynamicLoadRating: 0,
+    staticLoadRating: 0,
+    slug: g.slug
+  };
 }
 
-export function filterByDimensions(
-  records: BearingRecord[],
-  dimensions: Pick<BearingFilters, 'innerDiameter' | 'outerDiameter' | 'width'>
-) {
-  return records.filter(
-    (record) =>
-      matchesDimension(record.innerDiameter, dimensions.innerDiameter) &&
-      matchesDimension(record.outerDiameter, dimensions.outerDiameter) &&
-      matchesDimension(record.width, dimensions.width)
-  );
+export function filterProducts(filters: BearingFilters): BearingRecord[] {
+  if (!cachedDataset) return [];
+  return searchFinderIndex(cachedDataset.records, filters).slice(0, 60).map(toLegacyRecord);
 }
 
-export function filterProducts(filters: BearingFilters, records = bearingRecords) {
-  let results = searchProducts(filters.query, records);
-
-  if (filters.category && filters.category !== 'All Categories') {
-    results = results.filter((r) => r.category === filters.category);
-  }
-
-  return filterByDimensions(results, filters);
-}
-
-export function getProductSuggestions(query: string, records = bearingRecords) {
-  return searchProducts(query, records).slice(0, 8);
+export function getProductSuggestions(query: string, limit = 8): BearingRecord[] {
+  if (!cachedDataset || !query.trim()) return [];
+  return searchFinderIndex(cachedDataset.records, {
+    query,
+    innerDiameter: { min: '', max: '' },
+    outerDiameter: { min: '', max: '' },
+    width: { min: '', max: '' }
+  })
+    .slice(0, limit)
+    .map(toLegacyRecord);
 }

@@ -6,17 +6,10 @@ import { AmbientLivingArc } from '../ui/AmbientLivingArc';
 export function StatsSection({ combined = false }: { combined?: boolean } = {}) {
   const content = (
     <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8">
-      <div className="matte-glass-card grid divide-y divide-white/10 overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {stats.map((stat, i) => {
-          const isCenter = i === 1 || i === 2;
-          return (
-            <Dial
-              key={stat.label}
-              stat={stat}
-              isCenter={isCenter}
-            />
-          );
-        })}
+      <div className="matte-glass-card grid divide-y divide-white/10 overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-y-0 md:grid-cols-3 lg:grid-cols-5 lg:divide-x">
+        {stats.map((stat) => (
+          <Dial key={stat.label} stat={stat} />
+        ))}
       </div>
     </div>
   );
@@ -44,19 +37,9 @@ export function StatsSection({ combined = false }: { combined?: boolean } = {}) 
   );
 }
 
-function Dial({
-  stat,
-  isCenter
-}: {
-  stat: Stat;
-  isCenter: boolean;
-}) {
+function Dial({ stat }: { stat: Stat }) {
   return (
-    <div
-      className={`group relative overflow-hidden bg-transparent p-5 sm:p-6 lg:p-6 transition-all duration-300 hover:bg-white/[0.04] ${
-        isCenter ? 'bg-white/[0.02]' : ''
-      }`}
-    >
+    <div className="group relative overflow-hidden bg-transparent p-5 sm:p-6 lg:p-6 transition-all duration-300 hover:bg-white/[0.04]">
       <div className="min-w-0">
         {/* Compact Stat Number - Crisp White, Balanced Proportion */}
         <p className="font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-bold leading-none text-white tabular-nums drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
@@ -71,9 +54,7 @@ function Dial({
       </div>
 
       <div
-        className={`absolute inset-x-0 bottom-0 h-0.5 transition-[width] duration-500 ease-precision bg-signal shadow-[0_0_8px_#F5C400] ${
-          isCenter ? 'w-full opacity-70 group-hover:opacity-100' : 'w-0 group-hover:w-full'
-        }`}
+        className="absolute inset-x-0 bottom-0 h-0.5 w-0 transition-[width] duration-500 ease-precision bg-signal shadow-[0_0_8px_#F5C400] group-hover:w-full"
         aria-hidden
       />
     </div>

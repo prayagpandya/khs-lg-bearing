@@ -59,7 +59,46 @@ export function Careers() {
   const openApplication = (job: Job) => setSelectedJob(job);
 
   return <main>
-    <PageHero code="Careers" eyebrow="Build your future in motion" lines={['Build your career', 'with KHS-LG']} body="Join KHS-LG and build your career with a growing organization in the industrial and bearing solutions sector. We are always looking for talented, motivated and ambitious individuals who want to learn, contribute and grow." />
+    <PageHero
+      code="Careers"
+      eyebrow="Build your future in motion · 99+ Team Professionals"
+      lines={['Build your career', 'with KHS-LG']}
+      body="Join KHS Innovation & Engineering LLP and build your career with a growing organization in the industrial bearings and linear-motion sector. Work alongside experienced engineers, technical specialists, and commercial leaders serving 12,000+ customers across 25+ countries."
+      rightContent={
+        <div className="w-full max-w-xl shrink-0 lg:w-[44%]">
+          <div className="matte-glass-card rounded-2xl border border-signal/35 p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="border-b border-white/10 pb-4">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-tech text-signal">
+                Life at KHS-LG
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold uppercase text-white heading-readable-shadow sm:text-3xl">
+                Engineering Growth &amp; Real Ownership
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-steel-100 text-readable-shadow">
+                From application engineering and quality metrology to national sales and export operations, every role directly impacts industrial reliability.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-3.5">
+                <p className="font-display text-xl font-bold text-signal">50+ Years</p>
+                <p className="mt-0.5 text-xs text-steel-200">Industrial heritage &amp; mentorship</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-3.5">
+                <p className="font-display text-xl font-bold text-signal">99+ People</p>
+                <p className="mt-0.5 text-xs text-steel-200">Collaborative cross-functional team</p>
+              </div>
+            </div>
+            <a
+              href="#featured-jobs"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.14em] text-ink-950 transition-colors hover:bg-signal-bright"
+            >
+              View Open Positions
+              <ArrowDownIcon className="h-4 w-4" aria-hidden />
+            </a>
+          </div>
+        </div>
+      }
+    />
     {/* Section 01: Culture & Growth Pillars (Replaces redundant second hero layout) */}
     <section className="relative overflow-hidden border-b border-ink-700 bg-ink-900 py-12 lg:py-16">
       <div className="industrial-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden />

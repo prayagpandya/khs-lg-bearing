@@ -13,6 +13,8 @@ export interface PageHeroProps {
   ctaHref?: string;
   ctaLabel?: string;
   showCatalogueBearing?: boolean;
+  fullHeight?: boolean;
+  leftFooter?: React.ReactNode;
   rightContent?: React.ReactNode;
 }
 
@@ -25,6 +27,8 @@ export function PageHero({
   ctaHref,
   ctaLabel,
   showCatalogueBearing,
+  fullHeight = false,
+  leftFooter,
   rightContent
 }: PageHeroProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -173,7 +177,7 @@ export function PageHero({
   return (
     <header
       className={`relative overflow-visible ${
-        rightContent
+        fullHeight
           ? 'flex min-h-[calc(100svh-16px)] items-center pb-6 pt-24 sm:pb-8 sm:pt-24 lg:pb-8 lg:pt-24'
           : 'pb-6 pt-24 sm:pb-8 sm:pt-28 lg:pb-10 lg:pt-32'
       }`}
@@ -195,6 +199,7 @@ export function PageHero({
                 </p>
               </Reveal>
             )}
+            {leftFooter}
           </div>
 
           {rightContent}

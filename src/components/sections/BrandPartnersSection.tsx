@@ -15,7 +15,7 @@ interface PartnerBrand {
 const PARTNER_BRANDS: PartnerBrand[] = [
   {
     name: 'KHS-LG',
-    country: 'Global OEM',
+    country: 'India',
     specialty: '13,500+ SKUs Proprietary Bearings',
     logo: '/assets/brands/khs-lg-logo.webp',
     href: '/products',

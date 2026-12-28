@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { NextRequest } from 'next/server';
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin@khslgbearing456';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'marketing@khsinnovation898';
 const TOKEN_SECRET = process.env.ADMIN_TOKEN_SECRET || ADMIN_PASSWORD + '_khs_lg_secret';
 
 export function verifyPassword(password: unknown): boolean {

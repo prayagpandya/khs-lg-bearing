@@ -18,19 +18,63 @@ export function OurBrands() {
 
   return (
     <main className="bg-[#05070B]">
-      <section className="relative overflow-hidden pb-6 pt-24 sm:pb-8 sm:pt-26 lg:pb-8 lg:pt-28">
+      <section className="relative flex min-h-[calc(100svh-16px)] items-center overflow-hidden pb-10 pt-24 sm:pb-12 sm:pt-28">
         <div className="industrial-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden />
         <div className="relative mx-auto w-full max-w-[1600px] px-5 sm:px-8">
-          <div className="max-w-5xl">
-            <TechnicalLabel code="Our brands">Global industrial partners</TechnicalLabel>
-            <h1 className="mt-4 max-w-4xl font-display text-[clamp(3rem,8vw,7.5rem)] font-bold uppercase leading-[0.86] text-white">
-              Engineered partners.
-              <br />
-              <span className="text-signal">Global expertise.</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-steel-200">
-              KHS Innovation &amp; Engineering LLP collaborates with premier international engineering manufacturers to supply customers with world-class precision bearings, linear motion systems, and power transmission components for demanding industrial applications.
-            </p>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+            <div>
+              <TechnicalLabel code="Our brands">Global industrial partners</TechnicalLabel>
+              <h1 className="mt-4 max-w-4xl font-display text-[clamp(3rem,7vw,6.5rem)] font-bold uppercase leading-[0.86] text-white heading-readable-shadow">
+                Engineered partners.
+                <br />
+                <span className="text-signal">Global expertise.</span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-steel-100 text-readable-shadow">
+                KHS Innovation &amp; Engineering LLP collaborates with premier international engineering manufacturers to supply customers with world-class precision bearings, linear motion systems, and power transmission components for demanding industrial applications.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+              {brands
+                .filter((b) => b.slug !== 'khs-lg')
+                .map((brand) => (
+                  <Link
+                    key={brand.slug}
+                    to={`/our-brands/${brand.slug}`}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#0B0F18]/90 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-signal/60 hover:bg-[#111723] shadow-xl"
+                    style={{ '--brand-accent': brand.accent } as CSSProperties}
+                  >
+                    <span
+                      className="absolute inset-x-0 top-0 h-0.5 bg-[var(--brand-accent)] opacity-75 transition-opacity group-hover:opacity-100"
+                      aria-hidden
+                    />
+                    <div className="flex h-16 w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-3 transition-colors group-hover:bg-white/[0.08]">
+                      <img
+                        src={brand.logo}
+                        alt={`${brand.name} logo`}
+                        className="max-h-11 max-w-full object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.12)]"
+                      />
+                    </div>
+                    <div className="mt-4 flex items-end justify-between gap-2">
+                      <div>
+                        <p className="font-display text-lg font-bold uppercase tracking-wide text-white group-hover:text-signal transition-colors">
+                          {brand.name}
+                        </p>
+                        <p
+                          className="font-mono text-[10px] font-semibold uppercase tracking-tech"
+                          style={{ color: brand.accent }}
+                        >
+                          {brand.country}
+                        </p>
+                      </div>
+                      <ArrowUpRightIcon
+                        className="h-4 w-4 shrink-0 text-steel-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal"
+                        aria-hidden
+                      />
+                    </div>
+                  </Link>
+                ))}
+            </div>
           </div>
         </div>
       </section>

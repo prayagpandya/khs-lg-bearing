@@ -137,10 +137,24 @@ export function Quality() {
               accentLast
               className="mt-3 text-[clamp(2.6rem,5.5vw,4.8rem)] font-bold leading-[0.9] text-white heading-readable-shadow"
             />
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-steel-100 text-readable-shadow">
+            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-steel-100 text-readable-shadow">
               Certified under {company.certification}, KHS-LG builds quality through engineering review, calibrated metrology, pre-dispatch inspection, and permanent laser traceability.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-100">
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-white/10 bg-[#0B0F18]/80 p-3.5">
+                <p className="font-display text-sm font-bold uppercase text-signal">Calibrated Metrology</p>
+                <p className="mt-1 text-xs leading-snug text-steel-200">Contour, roundness, hardness &amp; vibration checks.</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0B0F18]/80 p-3.5">
+                <p className="font-display text-sm font-bold uppercase text-signal">Laser Traceability</p>
+                <p className="mt-1 text-xs leading-snug text-steel-200">Permanent part number &amp; batch marking.</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0B0F18]/80 p-3.5">
+                <p className="font-display text-sm font-bold uppercase text-signal">PDI Verification</p>
+                <p className="mt-1 text-xs leading-snug text-steel-200">Documented pre-dispatch inspection reports.</p>
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-tech text-steel-100">
               <span className="matte-glass-pill rounded-xl px-3.5 py-2">{company.certification} Certified</span>
               <span className="matte-glass-pill rounded-xl px-3.5 py-2">Evidence-based</span>
               <span className="matte-glass-pill rounded-xl px-3.5 py-2">100% Batch Traceable</span>
