@@ -1,19 +1,6 @@
 {
-  "updatedAt": "2026-12-25T10:40:40.111Z",
+  "updatedAt": "2026-12-28T10:56:10.256Z",
   "categories": [
-    {
-      "id": "ball-bearings",
-      "name": "Ball Bearings",
-      "code": "01",
-      "subcategories": [
-        {
-          "id": "ball-bearings-sub",
-          "name": "Ball Bearings"
-        }
-      ],
-      "brand": "KHS-LG",
-      "description": "Deep groove, miniature, angular contact, self-aligning, and thrust ball bearings for smooth, low-friction indu"
-    },
     {
       "id": "hiwin-linear-guideways",
       "brand": "HIWIN",
@@ -45,6 +32,19 @@
       ]
     },
     {
+      "id": "ball-bearings",
+      "name": "Ball Bearings",
+      "code": "01",
+      "subcategories": [
+        {
+          "id": "ball-bearings-sub",
+          "name": "Ball Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Deep groove, miniature, angular contact, self-aligning, and thrust ball bearings for smooth, low-friction indu"
+    },
+    {
       "id": "stieber-overrunning-clutches",
       "brand": "STIEBER",
       "code": "01",
@@ -54,19 +54,6 @@
         {
           "id": "stieber-overrunning-sub",
           "name": "Standard & Keyway Freewheels"
-        }
-      ]
-    },
-    {
-      "id": "won-linear-ball-bushings",
-      "brand": "WON ST",
-      "code": "01",
-      "description": "Self-aligning super ball bushes, standard linear bushings and housed bearing blocks.",
-      "name": "Linear Ball Bushings & Units",
-      "subcategories": [
-        {
-          "id": "won-ball-bushings-sub",
-          "name": "Recirculating Bushing Units"
         }
       ]
     },
@@ -88,17 +75,17 @@
       ]
     },
     {
-      "id": "roller-bearings",
-      "name": "Roller Bearings",
-      "code": "02",
+      "id": "won-linear-ball-bushings",
+      "brand": "WON ST",
+      "code": "01",
+      "description": "Self-aligning super ball bushes, standard linear bushings and housed bearing blocks.",
+      "name": "Linear Ball Bushings & Units",
       "subcategories": [
         {
-          "id": "roller-bearings-sub",
-          "name": "Roller Bearings"
+          "id": "won-ball-bushings-sub",
+          "name": "Recirculating Bushing Units"
         }
-      ],
-      "brand": "KHS-LG",
-      "description": "Taper, spherical, cylindrical, and roller thrust bearings engineered for heavy radial, shock, and axial forces"
+      ]
     },
     {
       "id": "hiwin-ballscrews",
@@ -125,6 +112,19 @@
           "name": "Miniature Precision Bearings"
         }
       ]
+    },
+    {
+      "id": "roller-bearings",
+      "name": "Roller Bearings",
+      "code": "02",
+      "subcategories": [
+        {
+          "id": "roller-bearings-sub",
+          "name": "Roller Bearings"
+        }
+      ],
+      "brand": "KHS-LG",
+      "description": "Taper, spherical, cylindrical, and roller thrust bearings engineered for heavy radial, shock, and axial forces"
     },
     {
       "id": "stieber-integrated-clutches",
@@ -183,19 +183,6 @@
       ]
     },
     {
-      "id": "won-linear-motion-guides",
-      "brand": "WON ST",
-      "code": "03",
-      "description": "WON WRG crossed roller guides for high-rigidity, high-precision short-stroke motion.",
-      "name": "Crossed Roller Guides",
-      "subcategories": [
-        {
-          "id": "won-lm-guides-sub",
-          "name": "Profile Rail Guideways"
-        }
-      ]
-    },
-    {
       "id": "stieber-industrial-backstops",
       "brand": "STIEBER",
       "code": "03",
@@ -205,6 +192,19 @@
         {
           "id": "stieber-backstops-sub",
           "name": "Heavy Duty Backstops & Sprag Elements"
+        }
+      ]
+    },
+    {
+      "id": "won-linear-motion-guides",
+      "brand": "WON ST",
+      "code": "03",
+      "description": "WON WRG crossed roller guides for high-rigidity, high-precision short-stroke motion.",
+      "name": "Crossed Roller Guides",
+      "subcategories": [
+        {
+          "id": "won-lm-guides-sub",
+          "name": "Profile Rail Guideways"
         }
       ]
     },
@@ -1946,33 +1946,37 @@
     {
       "id": "oilless-linear-bushings",
       "applications": [
-        "Injection mold & press die guide pins",
-        "High-temperature oven conveyors",
-        "Heavy oscillatory linear guides"
+        "Packaging machines",
+        "Food and pharma machinery",
+        "3D printers and light automation",
+        "Textile machines",
+        "Slow, short-stroke or oscillating slides"
       ],
       "availability": "Ready Stock & OEM Schedules",
       "categoryId": "linear-bushings-guides",
       "categoryName": "Linear Bushings & Guides",
       "code": "OLB",
-      "description": "High-strength brass/bronze linear sleeve bushings embedded with solid graphite lubricant plugs, engineered for high-load, high-temperature, and oscillatory linear strokes.",
+      "description": "KHS-LG oilless linear bushings have a self-lubricating PTFE-lined bore that slides directly on the shaft, so they need no grease or oil. Unlike ball bushings, there are no recirculating balls. That means quieter running, no shaft marking, and better handling of shock loads and short strokes. KOB is the standalone aluminium-body bush. OBSC is the same oilless bush fitted in an aluminium housing for direct bolt-on mounting.",
       "features": [
-        "Solid graphite plugs eliminate external greasing",
-        "High shock load and temperature resistance",
-        "Long wear life on hardened shafts"
+        "Self-lubricating PTFE-coated bore, so no grease or oil is needed.",
+        "Lightweight aluminium alloy body.",
+        "Plain sliding contact with no recirculating balls, so it runs quietly and gives no ball marks on the shaft.",
+        "Works in dusty, dirty or washdown areas where grease would collect dirt.",
+        "Same outer size as standard LM bushings, so it fits existing LM housings and shafts."
       ],
-      "image": "/assets/products/permaglide-dry-bush.webp",
+      "image": "https://lh3.googleusercontent.com/d/1TNbOhBFqj9bOsu9DtnpeGb_2Gw1-D--i",
       "isActive": true,
-      "motion": "Oilless Heavy Sliding",
-      "name": "Oilless Linear Bushings",
+      "motion": "PTFE-Lined Linear Sliding",
+      "name": "PTFE Plain Linear Bushings",
       "pdfFileName": "Linear-Motion-Bearings_V2.pdf",
       "pdfTitle": "KHS-LG Oilless Linear Bushings Catalogue",
       "pdfUrl": "https://drive.google.com/file/d/1H4Li6i2sWsLAlNg87CMTzgFb-JxZfANp/view?usp=sharing",
       "qualityStandard": "ISO 9001:2015 Certified",
       "series": [
-        "KOB (10, 12, 16, 20, 25, 30, 40, 50)",
-        "OB (oilless bush)"
+        "KOB series 10, 12, 16, 20, 25, 30, 40 and 50",
+        "OBSC series 10, 12, 16, 20, 25, 30, 40 and 50"
       ],
-      "short": "Self-lubricating solid bronze graphite-plugged linear bushings.",
+      "short": "Self-lubricating linear bushings that run without grease or balls.",
       "subcategoryId": "linear-bushings-guides-sub",
       "subcategoryName": "Linear Bushings & Guides",
       "variants": [],
@@ -4661,6 +4665,25 @@
       "isActive": true
     },
     {
+      "id": "telecaller",
+      "title": "Telecaller",
+      "location": "Mumbai HO",
+      "department": "Sales / Telecalling",
+      "type": "Full Time",
+      "overview": "Build the first connection with customers and support a responsive sales process.",
+      "responsibilities": [
+        "Outbound customer calls",
+        "Lead qualification",
+        "Requirement follow-up"
+      ],
+      "requirements": [
+        "Confident communication",
+        "Professional phone manner",
+        "Customer-oriented approach"
+      ],
+      "isActive": true
+    },
+    {
       "id": "sales-coordinator",
       "title": "Sales Co-ordinator",
       "location": "Mumbai HO",
@@ -4695,25 +4718,6 @@
         "Engineering or technical qualification",
         "Interest in industrial products",
         "Clear technical communication"
-      ],
-      "isActive": true
-    },
-    {
-      "id": "telecaller",
-      "title": "Telecaller",
-      "location": "Mumbai HO",
-      "department": "Sales / Telecalling",
-      "type": "Full Time",
-      "overview": "Build the first connection with customers and support a responsive sales process.",
-      "responsibilities": [
-        "Outbound customer calls",
-        "Lead qualification",
-        "Requirement follow-up"
-      ],
-      "requirements": [
-        "Confident communication",
-        "Professional phone manner",
-        "Customer-oriented approach"
       ],
       "isActive": true
     },

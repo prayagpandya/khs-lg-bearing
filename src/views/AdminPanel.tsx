@@ -678,6 +678,64 @@ export function AdminPanel() {
     }));
   };
 
+  const [uploadingPdf, setUploadingPdf] = useState(false);
+
+  const handleProductPdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const isPdf =
+      file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      e.target.value = '';
+      setStatusMessage({ type: 'err', text: 'Only .pdf files are allowed for brochures.' });
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      e.target.value = '';
+      setStatusMessage({ type: 'err', text: 'PDF file must be 25 MB or smaller.' });
+      return;
+    }
+
+    setUploadingPdf(true);
+    setStatusMessage(null);
+    try {
+      const body = new FormData();
+      body.append('file', file);
+      const res = await fetch('/api/admin/upload-pdf', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`
+        },
+        body
+      });
+      const data = await res.json();
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || 'Failed to upload PDF');
+
+      setForm((prev) => ({
+        ...prev,
+        pdfUrl: data.pdfUrl || '',
+        pdfFileName: data.pdfFileName || file.name,
+        pdfTitle: prev.pdfTitle.trim() || data.pdfTitle || file.name.replace(/\.pdf$/i, '')
+      }));
+      setStatusMessage({
+        type: 'ok',
+        text: `Uploaded brochure "${file.name}". Click Save to persist changes.`
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'PDF upload failed'
+      });
+    } finally {
+      setUploadingPdf(false);
+      e.target.value = '';
+    }
+  };
+
   const handleSaveProduct = async (e: FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -2135,17 +2193,53 @@ export function AdminPanel() {
                   </div>
                 </div>
 
-                <div>
-                  <label className="mb-1.5 block text-xs font-medium text-steel-200">
-                    Brochure PDF URL
-                  </label>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="block text-xs font-medium text-steel-200">
+                      Brochure PDF URL or Upload Local PDF
+                    </label>
+                    {form.pdfUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setForm((prev) => ({
+                            ...prev,
+                            pdfUrl: '',
+                            pdfFileName: '',
+                            pdfTitle: ''
+                          }))
+                        }
+                        className="text-[11px] font-medium text-steel-400 hover:text-red-400"
+                      >
+                        Clear PDF
+                      </button>
+                    )}
+                  </div>
                   <input
                     type="text"
-                    placeholder="https://drive.google.com/..."
+                    placeholder="https://drive.google.com/... or /assets/brochures/..."
                     value={form.pdfUrl}
                     onChange={(e) => setForm((prev) => ({ ...prev, pdfUrl: e.target.value }))}
                     className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
                   />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-signal/50 bg-signal/10 px-3.5 py-2 text-xs font-semibold text-signal transition-colors hover:bg-signal hover:text-ink-950">
+                      <FileTextIcon className="h-3.5 w-3.5" aria-hidden />
+                      <span>{uploadingPdf ? 'Uploading PDF...' : 'Upload Local PDF'}</span>
+                      <input
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        onChange={handleProductPdfUpload}
+                        disabled={uploadingPdf}
+                        className="hidden"
+                      />
+                    </label>
+                    {form.pdfFileName && (
+                      <span className="truncate max-w-[240px] text-xs text-steel-300">
+                        File: {form.pdfFileName}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
