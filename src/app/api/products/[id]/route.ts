@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> | { id: string } }
 ) {
   if (!isAdminRequest(req)) {
     return NextResponse.json(
@@ -19,9 +19,10 @@ export async function PUT(
 
   try {
     await connectDB();
+    const { id } = await Promise.resolve(context.params);
     const updates = await req.json().catch(() => ({}));
     delete updates._id;
-    const updated = await Product.findOneAndUpdate({ id: params.id }, updates, {
+    const updated = await Product.findOneAndUpdate({ id }, updates, {
       new: true,
       runValidators: true
     }).lean();
@@ -40,7 +41,7 @@ export async function PUT(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> | { id: string } }
 ) {
   if (!isAdminRequest(req)) {
     return NextResponse.json(
@@ -51,12 +52,13 @@ export async function DELETE(
 
   try {
     await connectDB();
-    const deleted = await Product.findOneAndDelete({ id: params.id }).lean();
+    const { id } = await Promise.resolve(context.params);
+    const deleted = await Product.findOneAndDelete({ id }).lean();
     if (!deleted) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     }
     await syncCatalogSnapshot();
-    return NextResponse.json({ deleted: true, id: params.id });
+    return NextResponse.json({ deleted: true, id });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Failed to delete product' },

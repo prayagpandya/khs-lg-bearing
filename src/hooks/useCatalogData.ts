@@ -31,8 +31,8 @@ async function fetchCatalogOnce(): Promise<CatalogCache> {
   inflightPromise = (async () => {
     try {
       const [prodRes, catRes] = await Promise.all([
-        fetch('/api/products'),
-        fetch('/api/categories')
+        fetch('/api/products', { cache: 'no-store' }),
+        fetch('/api/categories', { cache: 'no-store' })
       ]);
       if (!prodRes.ok || !catRes.ok) {
         return { allProducts: [], allCategories: [], loadedFromDb: true };

@@ -20,7 +20,7 @@ async function fetchBlogsOnce(): Promise<BlogsCache> {
 
   inflightBlogsPromise = (async () => {
     try {
-      const res = await fetch('/api/blogs?published=true');
+      const res = await fetch('/api/blogs?published=true', { cache: 'no-store' });
       if (!res.ok) {
         return { posts: initialBlogPosts, loaded: true };
       }

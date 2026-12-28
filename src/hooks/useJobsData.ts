@@ -20,7 +20,7 @@ async function fetchJobsOnce(): Promise<JobsCache> {
 
   inflightJobsPromise = (async () => {
     try {
-      const res = await fetch('/api/jobs?active=true');
+      const res = await fetch('/api/jobs?active=true', { cache: 'no-store' });
       if (!res.ok) {
         return { jobs: [], loaded: true };
       }

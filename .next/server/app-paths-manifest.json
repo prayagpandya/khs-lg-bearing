@@ -1,11 +1,11 @@
 {
   "/[[...slug]]/page": "app/[[...slug]]/page.js",
-  "/api/admin/login/route": "app/api/admin/login/route.js",
-  "/api/products/route": "app/api/products/route.js",
+  "/api/admin/verify/route": "app/api/admin/verify/route.js",
   "/api/categories/route": "app/api/categories/route.js",
-  "/api/jobs/route": "app/api/jobs/route.js",
-  "/api/blogs/route": "app/api/blogs/route.js",
-  "/api/departments/route": "app/api/departments/route.js",
+  "/api/leads/route": "app/api/leads/route.js",
+  "/api/products/route": "app/api/products/route.js",
   "/api/candidates/route": "app/api/candidates/route.js",
-  "/api/leads/route": "app/api/leads/route.js"
+  "/api/jobs/route": "app/api/jobs/route.js",
+  "/api/departments/route": "app/api/departments/route.js",
+  "/api/blogs/route": "app/api/blogs/route.js"
 }

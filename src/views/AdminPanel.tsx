@@ -410,29 +410,47 @@ export function AdminPanel() {
   const [newSubName, setNewSubName] = useState('');
   const [savingCat, setSavingCat] = useState(false);
 
+  const handleSessionExpired = useCallback(() => {
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    setToken('');
+    setAuthError('Session expired or admin password changed. Please sign in again.');
+  }, []);
+
   const fetchProducts = useCallback(async () => {
     invalidateCatalogCache();
     invalidateBlogsCache();
     invalidateJobsCache();
     setLoading(true);
     try {
-      const [prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
-        fetch('/api/products'),
-        fetch('/api/categories'),
+      const [verifyRes, prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
+        token
+          ? fetch('/api/admin/verify', {
+              headers: { Authorization: `Bearer ${token}` },
+              cache: 'no-store'
+            })
+          : Promise.resolve(null),
+        fetch('/api/products', { cache: 'no-store' }),
+        fetch('/api/categories', { cache: 'no-store' }),
         token
           ? fetch('/api/leads', {
-              headers: { Authorization: `Bearer ${token}` }
+              headers: { Authorization: `Bearer ${token}` },
+              cache: 'no-store'
             })
           : Promise.resolve(null),
         token
           ? fetch('/api/candidates', {
-              headers: { Authorization: `Bearer ${token}` }
+              headers: { Authorization: `Bearer ${token}` },
+              cache: 'no-store'
             })
           : Promise.resolve(null),
-        fetch('/api/jobs'),
-        fetch('/api/departments'),
-        fetch('/api/blogs')
+        fetch('/api/jobs', { cache: 'no-store' }),
+        fetch('/api/departments', { cache: 'no-store' }),
+        fetch('/api/blogs', { cache: 'no-store' })
       ]);
+      if (verifyRes && verifyRes.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       const prodData = await prodRes.json();
       const catData = await catRes.json();
       if (!prodRes.ok) throw new Error(prodData.error || 'Failed to load products');
@@ -482,7 +500,7 @@ export function AdminPanel() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, handleSessionExpired]);
 
   useEffect(() => {
     if (!token) return;
@@ -703,6 +721,10 @@ export function AdminPanel() {
         body: JSON.stringify(payload)
       });
       const data = await res.json();
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (!res.ok) throw new Error(data.error || 'Failed to save product');
 
       setActiveTab('products');
@@ -733,6 +755,10 @@ export function AdminPanel() {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
       if (!res.ok) throw new Error(data.error || 'Failed to delete product');
       setStatusMessage({ type: 'ok', text: `Deleted "${product.name}".` });
       await fetchProducts();
