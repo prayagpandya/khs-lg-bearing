@@ -180,17 +180,26 @@ export function DealerNetworkSection() {
         </nav>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="matte-glass-card rounded-[16px] p-6">
-            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{dealerCount}</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Dealer Cities</p>
+          <div className="matte-glass-card rounded-[16px] p-6 sm:p-7">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">{dealerCount} Cities</p>
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-steel-200">Authorized Dealer Network</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-300 text-readable-shadow">
+              Stockists and channel partners spanning major manufacturing corridors across North, West, South, and East India for rapid local availability.
+            </p>
           </div>
-          <div className="matte-glass-card rounded-[16px] p-6">
+          <div className="matte-glass-card rounded-[16px] p-6 sm:p-7">
             <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Pan-India</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Distribution Network</p>
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-steel-200">Centralized Warehouse Dispatch</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-300 text-readable-shadow">
+              Backed by our Mumbai Head Office, Bhiwandi works and warehousing hub, and Delhi &amp; Mumbai branches for same-day and next-day dispatch.
+            </p>
           </div>
-          <div className="matte-glass-card rounded-[16px] p-6">
-            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">Key</p>
-            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-400">Industrial Locations</p>
+          <div className="matte-glass-card rounded-[16px] p-6 sm:p-7">
+            <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">4 Zonal Hubs</p>
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-steel-200">Technical &amp; OEM Support</p>
+            <p className="mt-3 text-sm leading-relaxed text-steel-300 text-readable-shadow">
+              Dedicated regional presence in Ahmedabad, Bangalore, Delhi, and Pune supporting OEM assembly lines, steel, cement, and automation plants.
+            </p>
           </div>
         </div>
       </div>
