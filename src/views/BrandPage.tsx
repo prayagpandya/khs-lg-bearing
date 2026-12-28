@@ -504,7 +504,7 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                 </div>
               )}
               <TechnicalLabel code={brand.tag}>{brand.company}</TechnicalLabel>
-              <div className="mt-3 flex items-center gap-3">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
                 <span
                   className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: brand.accent, boxShadow: `0 0 24px ${brand.accent}` }}
@@ -513,15 +513,33 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
                 <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-widest text-steel-200 text-readable-shadow">
                   {brand.company} · {brand.country}
                 </span>
+                {brand.partnershipRole && (
+                  <span
+                    className="rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-white"
+                    style={{ borderColor: brand.accentSoft, backgroundColor: brand.accentSoft }}
+                  >
+                    {brand.partnershipRole}
+                  </span>
+                )}
               </div>
-              <h1 className="mt-3.5 font-display text-[clamp(2.75rem,5.2vw,5.25rem)] font-bold uppercase leading-[0.88] text-white heading-readable-shadow">
-                {brand.heroHeading[0]}
-                <br />
-                <span style={{ color: brand.accent }}>{brand.heroHeading[1]}</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-steel-200 text-readable-shadow">
-                {brand.heroDescription}
-              </p>
+              <div className="mt-5 max-w-2xl space-y-3 text-sm sm:text-base leading-relaxed text-steel-200 text-readable-shadow">
+                {brand.about.map((paragraph) => {
+                  const isSpeciality = paragraph.startsWith('Speciality:');
+                  return isSpeciality ? (
+                    <p
+                      key={paragraph}
+                      className="rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm sm:text-[15px] font-medium text-white"
+                    >
+                      <span className="font-bold uppercase tracking-wider" style={{ color: brand.accent }}>
+                        Speciality:{' '}
+                      </span>
+                      {paragraph.replace(/^Speciality:\s*/, '')}
+                    </p>
+                  ) : (
+                    <p key={paragraph}>{paragraph}</p>
+                  );
+                })}
+              </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <MagneticButton to={quoteHref} variant="yellow">
                   Request a Quote
@@ -1027,6 +1045,14 @@ function BrandPageContent({ brand }: { brand: (typeof brands)[number] }) {
             <h2 className="mt-4 max-w-md font-display text-4xl font-bold uppercase leading-none text-white sm:text-5xl">
               {brand.aboutHeading}
             </h2>
+            {brand.partnershipRole && (
+              <p
+                className="mt-4 inline-block rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white"
+                style={{ borderColor: brand.accentSoft, backgroundColor: brand.accentSoft }}
+              >
+                {brand.partnershipRole}
+              </p>
+            )}
           </div>
           <div className="max-w-3xl space-y-5 text-base leading-relaxed text-steel-300">
             {brand.about.map((paragraph) => (
