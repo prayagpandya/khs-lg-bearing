@@ -77,7 +77,11 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
-    const created = await Product.create(data);
+    const created = await Product.create({
+      ...data,
+      subcategoryId: typeof data.subcategoryId === 'string' ? data.subcategoryId : '',
+      subcategoryName: typeof data.subcategoryName === 'string' ? data.subcategoryName : ''
+    });
     await syncCatalogSnapshot();
     return NextResponse.json({ product: created }, { status: 201 });
   } catch (err) {

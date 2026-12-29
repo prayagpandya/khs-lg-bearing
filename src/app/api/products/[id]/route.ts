@@ -22,6 +22,12 @@ export async function PUT(
     const { id } = await Promise.resolve(context.params);
     const updates = await req.json().catch(() => ({}));
     delete updates._id;
+    if (updates.subcategoryId === undefined || updates.subcategoryId === null) {
+      updates.subcategoryId = '';
+    }
+    if (updates.subcategoryName === undefined || updates.subcategoryName === null) {
+      updates.subcategoryName = '';
+    }
     const updated = await Product.findOneAndUpdate({ id }, updates, {
       new: true,
       runValidators: true

@@ -187,12 +187,11 @@ export function BrochureViewerModal({
         onRequestDownload(product);
       }
     };
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown, { capture: true });
     return () => {
       startSmoothScroll();
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown, { capture: true });
     };
   }, [onClose, onRequestDownload, product]);
@@ -284,9 +283,12 @@ export function BrochureViewerModal({
 
             <button
               type="button"
-              onClick={onClose}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
               aria-label="Close brochure preview"
-              className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-steel-300 transition-colors hover:border-signal hover:text-signal"
+              className="relative z-20 cursor-pointer rounded-xl border border-white/10 bg-white/[0.04] p-2 text-steel-300 transition-colors hover:border-signal hover:text-signal"
             >
               <XIcon className="h-5 w-5" aria-hidden />
             </button>
@@ -347,22 +349,23 @@ export function BrochureDownloadModal({
   const [state, setState] = useState<'idle' | 'processing' | 'success' | 'error'>('idle');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const firstInputRef = useRef<HTMLInputElement>(null);
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   useEffect(() => {
     stopSmoothScroll();
     firstInputRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && state !== 'processing') onClose();
+      if (event.key === 'Escape' && stateRef.current !== 'processing') onClose();
     };
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     document.addEventListener('keydown', onKeyDown);
     return () => {
       startSmoothScroll();
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose, state]);
+  }, [onClose]);
 
   const validateLeadField = (
     key: keyof BrochureLeadFormState,
@@ -613,9 +616,12 @@ export function BrochureDownloadModal({
         <div className="relative p-6 sm:p-8">
           <button
             type="button"
-            onClick={onClose}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
             aria-label="Close download form"
-            className="absolute right-4 top-4 rounded-lg p-2 text-steel-400 transition-colors hover:bg-white/5 hover:text-signal"
+            className="absolute right-4 top-4 z-20 cursor-pointer rounded-lg p-2 text-steel-400 transition-colors hover:bg-white/5 hover:text-signal"
           >
             <XIcon className="h-5 w-5" aria-hidden />
           </button>

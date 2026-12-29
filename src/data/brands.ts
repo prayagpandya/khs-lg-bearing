@@ -219,11 +219,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'TPI applications',
     applications: ['Electric Motors', 'Automotive Alternators & Starters', 'Motorcycles & Two-Wheelers', 'Industrial Fans & Blowers', 'Power Tools', 'Pumps & Compressors', 'Home Appliances', 'Agricultural Equipment'],
-    applicationImage: '/assets/products/deep-groove-ball-bearing.webp',
+    applicationImage: '/assets/products/tpi/tpi-deep-groove-ball-bearing.webp',
     ctaHeading: 'Looking for a TPI bearing specification?',
     ctaDescription: 'Send us the TPI part number or dimensional requirement (bore, OD, width) and our technical team will quote competitive prices with prompt delivery.',
     productLabel: 'Deep groove ball bearing',
-    productImage: '/assets/products/deep-groove-ball-bearing.webp'
+    productImage: '/assets/products/tpi/tpi-deep-groove-ball-bearing.webp'
   },
   {
     slug: 'hiwin',
@@ -265,11 +265,11 @@ export const brands: BrandDefinition[] = [
     ],
     applicationsHeading: 'HIWIN applications',
     applications: ['CNC Machine Tools', 'Industrial Automation', 'Semiconductor Assembly', 'Robotics & Pick-and-Place', 'Packaging Machinery', 'Medical Equipment', 'Laser Cutting Machines', '3D Printing'],
-    applicationImage: '/assets/products/dual-shaft-guide.webp',
+    applicationImage: '/assets/products/hiwin/hiwin-linear-guideway.webp',
     ctaHeading: 'Need HIWIN rails, blocks, or ballscrews?',
     ctaDescription: 'Share your HIWIN block/rail model (e.g., HGH, HGW, EGH, MGN) or travel stroke length and our team will provide prompt pricing and availability.',
     productLabel: 'Linear guideway & block',
-    productImage: '/assets/products/dual-shaft-guide.webp'
+    productImage: '/assets/products/hiwin/hiwin-linear-guideway.webp'
   }
 ];
 

@@ -257,7 +257,7 @@ export function ExportFootprintSection() {
             <p className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-[0.05em] text-signal">India</p>
             <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-steel-300">Engineering &amp; Supply Origin</p>
             <p className="mt-3 text-sm leading-relaxed text-steel-200 text-readable-shadow">
-              Headquartered in Lower Parel, Mumbai with ISO 9001:2015 manufacturing and warehousing in Bhiwandi.
+              Headquartered in Lower Parel, Mumbai with ISO 9001:2015 certified operations and warehousing in Bhiwandi.
             </p>
           </div>
           <div className="matte-glass-card rounded-[16px] p-6">
