@@ -61,7 +61,7 @@ export function Careers() {
   return <main>
     <PageHero
       code="Careers"
-      eyebrow="Build your future in motion · 99+ Team Professionals"
+      eyebrow="Build your future in motion · 90+ Team Professionals"
       lines={['Build your career', 'with KHS-LG']}
       body="Join KHS Innovation & Engineering LLP and build your career with a growing organization in the industrial bearings and linear-motion sector. Work alongside experienced engineers, technical specialists, and commercial leaders serving 12,000+ customers across 25+ countries."
       rightContent={
@@ -84,7 +84,7 @@ export function Careers() {
                 <p className="mt-1 text-sm text-steel-200">Industrial heritage &amp; mentorship</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-[#05070B]/75 p-4">
-                <p className="font-display text-2xl font-bold text-signal">99+ People</p>
+                <p className="font-display text-2xl font-bold text-signal">90+ People</p>
                 <p className="mt-1 text-sm text-steel-200">Collaborative cross-functional team</p>
               </div>
             </div>

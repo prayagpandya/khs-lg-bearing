@@ -16,6 +16,7 @@ import {
   LogOutIcon,
   MailIcon,
   MapPinIcon,
+  MenuIcon,
   PhoneIcon,
   PlusIcon,
   RefreshCwIcon,
@@ -148,7 +149,16 @@ const EMPTY_JOB_FORM: Omit<JobOpeningRecord, '_id' | 'id'> = {
   isActive: true
 };
 
-const BRAND_OPTIONS = ['KHS-LG', 'IKO', 'WON ST', 'STIEBER', 'TPI', 'HIWIN'] as const;
+const DEFAULT_BRAND_OPTIONS = ['KHS-LG', 'IKO', 'WON ST', 'STIEBER', 'TPI', 'HIWIN'] as const;
+
+interface BrandRecord {
+  _id?: string;
+  id: string;
+  name: string;
+  country?: string;
+  partnershipRole?: string;
+  isDefault?: boolean;
+}
 
 type LeadStatus = 'new' | 'contacted' | 'qualified' | 'quoted' | 'converted' | 'closed';
 
@@ -341,6 +351,11 @@ export function AdminPanel() {
 
   const [products, setProducts] = useState<TreeProduct[]>([]);
   const [categories, setCategories] = useState<DbCategory[]>([]);
+  const [brands, setBrands] = useState<BrandRecord[]>([]);
+  const [brandFormOpen, setBrandFormOpen] = useState(false);
+  const [editingBrandId, setEditingBrandId] = useState<string | null>(null);
+  const [brandForm, setBrandForm] = useState({ name: '', country: '', partnershipRole: '' });
+  const [savingBrand, setSavingBrand] = useState(false);
   const [leads, setLeads] = useState<BrochureLeadRecord[]>([]);
   const [candidates, setCandidates] = useState<CandidateRecord[]>([]);
   const [jobOpenings, setJobOpenings] = useState<JobOpeningRecord[]>([]);
@@ -349,11 +364,31 @@ export function AdminPanel() {
   const [deptModalOpen, setDeptModalOpen] = useState(false);
   const [newDeptName, setNewDeptName] = useState('');
   const [savingDept, setSavingDept] = useState(false);
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false);
+  const adminMenuRef = useRef<HTMLDivElement>(null);
   const jobFormRef = useRef<HTMLFormElement>(null);
   const blogFormRef = useRef<HTMLFormElement>(null);
   const [activeTab, setActiveTab] = useState<
-    'products' | 'product-form' | 'categories' | 'leads' | 'candidates' | 'careers' | 'blogs'
+    'products' | 'product-form' | 'categories' | 'brands' | 'leads' | 'candidates' | 'careers' | 'blogs'
   >('products');
+
+  const brandOptions = useMemo(() => {
+    const names = new Set<string>();
+    if (brands.length > 0) {
+      brands.forEach((b) => {
+        if (b.name?.trim()) names.add(b.name.trim());
+      });
+    } else {
+      DEFAULT_BRAND_OPTIONS.forEach((b) => names.add(b));
+    }
+    products.forEach((p) => {
+      if (p.brand?.trim()) names.add(p.brand.trim());
+    });
+    categories.forEach((c) => {
+      if (c.brand?.trim()) names.add(c.brand.trim());
+    });
+    return Array.from(names);
+  }, [brands, products, categories]);
   const [jobFormOpen, setJobFormOpen] = useState(false);
   const [editingJobId, setEditingJobId] = useState<string | null>(null);
   const [jobForm, setJobForm] = useState<Omit<JobOpeningRecord, '_id' | 'id'>>(EMPTY_JOB_FORM);
@@ -422,7 +457,7 @@ export function AdminPanel() {
     invalidateJobsCache();
     setLoading(true);
     try {
-      const [verifyRes, prodRes, catRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
+      const [verifyRes, prodRes, catRes, brandsRes, leadsRes, candRes, jobsRes, deptsRes, blogsRes] = await Promise.all([
         token
           ? fetch('/api/admin/verify', {
               headers: { Authorization: `Bearer ${token}` },
@@ -431,6 +466,7 @@ export function AdminPanel() {
           : Promise.resolve(null),
         fetch('/api/products', { cache: 'no-store' }),
         fetch('/api/categories', { cache: 'no-store' }),
+        fetch('/api/brands', { cache: 'no-store' }),
         token
           ? fetch('/api/leads', {
               headers: { Authorization: `Bearer ${token}` },
@@ -492,6 +528,10 @@ export function AdminPanel() {
         const blogsData = await blogsRes.json();
         setBlogs(blogsData.blogs || []);
       }
+      if (brandsRes && brandsRes.ok) {
+        const brandsData = await brandsRes.json();
+        setBrands(brandsData.brands || []);
+      }
     } catch (err) {
       setStatusMessage({
         type: 'err',
@@ -503,9 +543,117 @@ export function AdminPanel() {
   }, [token, handleSessionExpired]);
 
   useEffect(() => {
+    if (!adminMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (adminMenuRef.current && !adminMenuRef.current.contains(event.target as Node)) {
+        setAdminMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAdminMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [adminMenuOpen]);
+
+  useEffect(() => {
     if (!token) return;
     fetchProducts();
   }, [token, fetchProducts]);
+
+  const openAddBrandForm = () => {
+    setEditingBrandId(null);
+    setBrandForm({ name: '', country: '', partnershipRole: '' });
+    setBrandFormOpen(true);
+  };
+
+  const openEditBrandForm = (b: BrandRecord) => {
+    setEditingBrandId(b.id);
+    setBrandForm({
+      name: b.name || '',
+      country: b.country || '',
+      partnershipRole: b.partnershipRole || ''
+    });
+    setBrandFormOpen(true);
+  };
+
+  const handleSaveBrand = async (e: FormEvent) => {
+    e.preventDefault();
+    const trimmedName = brandForm.name.trim();
+    if (!trimmedName) return;
+    setSavingBrand(true);
+    setStatusMessage(null);
+    try {
+      const url = editingBrandId
+        ? `/api/brands/${encodeURIComponent(editingBrandId)}`
+        : '/api/brands';
+      const method = editingBrandId ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          country: brandForm.country.trim(),
+          partnershipRole: brandForm.partnershipRole.trim()
+        })
+      });
+      const data = await res.json();
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || 'Failed to save brand');
+
+      setBrandFormOpen(false);
+      setEditingBrandId(null);
+      setBrandForm({ name: '', country: '', partnershipRole: '' });
+      setStatusMessage({
+        type: 'ok',
+        text: editingBrandId
+          ? `Updated brand "${trimmedName}" across products & categories.`
+          : `Added brand "${trimmedName}". It is now available everywhere in the Admin Panel.`
+      });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to save brand'
+      });
+    } finally {
+      setSavingBrand(false);
+    }
+  };
+
+  const handleDeleteBrand = async (b: BrandRecord) => {
+    if (!window.confirm(`Delete brand "${b.name}"?`)) return;
+    setStatusMessage(null);
+    try {
+      const res = await fetch(`/api/brands/${encodeURIComponent(b.id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (res.status === 401) {
+        handleSessionExpired();
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || 'Failed to delete brand');
+      setStatusMessage({ type: 'ok', text: `Deleted brand "${b.name}".` });
+      await fetchProducts();
+    } catch (err) {
+      setStatusMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Failed to delete brand'
+      });
+    }
+  };
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
@@ -1784,8 +1932,8 @@ export function AdminPanel() {
     <main className="min-h-screen bg-[#05070B] text-white">
       {/* Top Navbar with Navigation Tabs */}
       <header className="sticky top-0 z-20 border-b border-white/10 bg-[#080B12]/95 px-5 py-3.5 backdrop-blur-md sm:px-8">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <img src="/khslogo-clean.webp" alt="KHS-LG" className="h-9 w-auto object-contain" />
             <div className="border-l border-white/15 pl-3">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-signal">
@@ -1798,11 +1946,11 @@ export function AdminPanel() {
           </div>
 
           {/* Primary Navbar Tabs */}
-          <nav className="flex flex-wrap items-center gap-2" aria-label="Admin sections">
+          <nav className="flex flex-wrap items-center gap-1.5" aria-label="Admin sections">
             <button
               type="button"
               onClick={() => setActiveTab('products')}
-              className={`rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'products' || activeTab === 'product-form'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1813,7 +1961,7 @@ export function AdminPanel() {
             <button
               type="button"
               onClick={() => setActiveTab('categories')}
-              className={`rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'categories'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1823,8 +1971,19 @@ export function AdminPanel() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('brands')}
+              className={`rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === 'brands'
+                  ? 'border-signal bg-signal text-ink-950'
+                  : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
+              }`}
+            >
+              Brands ({brandOptions.length})
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('leads')}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'leads'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1834,7 +1993,7 @@ export function AdminPanel() {
               Brochure Leads ({leads.length})
               {newLeadsCount > 0 && (
                 <span
-                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                     activeTab === 'leads'
                       ? 'bg-ink-950/20 text-ink-950'
                       : 'bg-signal/20 text-signal'
@@ -1847,7 +2006,7 @@ export function AdminPanel() {
             <button
               type="button"
               onClick={() => setActiveTab('candidates')}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'candidates'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1857,7 +2016,7 @@ export function AdminPanel() {
               Candidates ({candidates.length})
               {newCandidatesCount > 0 && (
                 <span
-                  className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-bold ${
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                     activeTab === 'candidates'
                       ? 'bg-ink-950/20 text-ink-950'
                       : 'bg-signal/20 text-signal'
@@ -1870,7 +2029,7 @@ export function AdminPanel() {
             <button
               type="button"
               onClick={() => setActiveTab('careers')}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'careers'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1882,7 +2041,7 @@ export function AdminPanel() {
             <button
               type="button"
               onClick={() => setActiveTab('blogs')}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors ${
                 activeTab === 'blogs'
                   ? 'border-signal bg-signal text-ink-950'
                   : 'border-white/15 bg-white/[0.04] text-steel-200 hover:border-signal/60 hover:text-signal'
@@ -1893,26 +2052,61 @@ export function AdminPanel() {
             </button>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2">
-
+          {/* Hamburger Action Menu */}
+          <div className="relative shrink-0" ref={adminMenuRef}>
             <button
               type="button"
-              onClick={handleSeedDatabase}
-              disabled={seeding}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-signal hover:text-signal disabled:opacity-50"
+              onClick={() => setAdminMenuOpen((prev) => !prev)}
+              aria-expanded={adminMenuOpen}
+              aria-label="Open admin actions menu"
+              className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] p-2.5 text-steel-200 transition-colors hover:border-signal hover:text-signal"
             >
-              <DatabaseIcon className="h-3.5 w-3.5 text-signal" />
-              {seeding ? 'Syncing...' : 'Sync Default'}
+              {adminMenuOpen ? <XIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
             </button>
 
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-300 transition-colors hover:border-red-400/60 hover:text-red-400"
-            >
-              <LogOutIcon className="h-3.5 w-3.5" />
-              Logout
-            </button>
+            {adminMenuOpen && (
+              <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-white/15 bg-[#0B0F18] p-2 shadow-2xl z-30 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdminMenuOpen(false);
+                    fetchProducts();
+                  }}
+                  disabled={loading}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-display text-xs font-bold uppercase tracking-wider text-steel-100 transition-colors hover:bg-white/[0.06] hover:text-signal disabled:opacity-50"
+                >
+                  <RefreshCwIcon className={`h-4 w-4 text-signal ${loading ? 'animate-spin' : ''}`} />
+                  {loading ? 'Refreshing...' : 'Refresh Data'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdminMenuOpen(false);
+                    handleSeedDatabase();
+                  }}
+                  disabled={seeding}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-display text-xs font-bold uppercase tracking-wider text-steel-100 transition-colors hover:bg-white/[0.06] hover:text-signal disabled:opacity-50"
+                >
+                  <DatabaseIcon className="h-4 w-4 text-signal" />
+                  {seeding ? 'Syncing...' : 'Sync Default'}
+                </button>
+
+                <div className="my-1 border-t border-white/10" />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAdminMenuOpen(false);
+                    handleLogout();
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left font-display text-xs font-bold uppercase tracking-wider text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200"
+                >
+                  <LogOutIcon className="h-4 w-4" />
+                  Logout
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -2108,7 +2302,7 @@ export function AdminPanel() {
                     }}
                     className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
                   >
-                    {BRAND_OPTIONS.map((b) => (
+                    {brandOptions.map((b) => (
                       <option key={b} value={b}>
                         {b}
                       </option>
@@ -2508,7 +2702,7 @@ export function AdminPanel() {
                   className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
                 >
                   <option value="all">All Brands ({categories.length})</option>
-                  {BRAND_OPTIONS.map((b) => {
+                  {brandOptions.map((b) => {
                     const count = categories.filter((c) => (c.brand || 'KHS-LG') === b).length;
                     return (
                       <option key={b} value={b}>
@@ -3827,6 +4021,168 @@ export function AdminPanel() {
               </div>
             )}
           </div>
+        ) : activeTab === 'brands' ? (
+          <div className="space-y-6">
+            <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                  Brand Registry
+                </p>
+                <h2 className="mt-0.5 font-display text-xl font-bold uppercase text-white">
+                  Manage Brands ({brandOptions.length})
+                </h2>
+                <p className="mt-1 text-xs text-steel-400">
+                  Add, rename, or remove brands. Changes reflect immediately across all brand dropdowns and filters in the Admin Panel.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={openAddBrandForm}
+                className="inline-flex items-center gap-2 rounded-xl bg-signal px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright"
+              >
+                <PlusIcon className="h-4 w-4" />
+                Add New Brand
+              </button>
+            </div>
+
+            {brandFormOpen && (
+              <form
+                onSubmit={handleSaveBrand}
+                className="rounded-2xl border border-signal/35 bg-[#0B0F18] p-6 space-y-4"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <h3 className="font-display text-lg font-bold uppercase text-signal">
+                    {editingBrandId ? 'Edit Brand' : 'Add New Brand'}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setBrandFormOpen(false)}
+                    className="rounded-lg p-1.5 text-steel-400 hover:bg-white/5 hover:text-white"
+                    aria-label="Close brand form"
+                  >
+                    <XIcon className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-steel-200">
+                      Brand Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. NTN, NSK, SKF"
+                      value={brandForm.name}
+                      onChange={(e) => setBrandForm((prev) => ({ ...prev, name: e.target.value }))}
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-steel-200">
+                      Country / Origin
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Japan, Germany"
+                      value={brandForm.country}
+                      onChange={(e) => setBrandForm((prev) => ({ ...prev, country: e.target.value }))}
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block text-xs font-medium text-steel-200">
+                      Partnership Role
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Authorized Distributor"
+                      value={brandForm.partnershipRole}
+                      onChange={(e) =>
+                        setBrandForm((prev) => ({ ...prev, partnershipRole: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setBrandFormOpen(false)}
+                    className="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold text-steel-300 hover:text-white"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingBrand}
+                    className="rounded-xl bg-signal px-5 py-2 font-display text-xs font-bold uppercase tracking-wider text-ink-950 transition-colors hover:bg-signal-bright disabled:opacity-60"
+                  >
+                    {savingBrand ? 'Saving...' : editingBrandId ? 'Update Brand' : 'Create Brand'}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="overflow-x-auto rounded-2xl border border-white/12 bg-[#0B0F18]">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-white/10 bg-[#05070B] font-mono text-[11px] uppercase tracking-wider text-steel-400">
+                  <tr>
+                    <th className="px-5 py-3.5">Brand Name</th>
+                    <th className="px-4 py-3.5">Country</th>
+                    <th className="px-4 py-3.5">Partnership Role</th>
+                    <th className="px-4 py-3.5 text-center">Categories</th>
+                    <th className="px-4 py-3.5 text-center">Products</th>
+                    <th className="px-5 py-3.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10">
+                  {brands.map((b) => {
+                    const catCount = categories.filter((c) => (c.brand || 'KHS-LG') === b.name).length;
+                    const prodCount = products.filter((p) => (p.brand || 'KHS-LG') === b.name).length;
+                    return (
+                      <tr key={b.id} className="hover:bg-white/[0.02]">
+                        <td className="px-5 py-3.5 font-display text-base font-bold uppercase text-white">
+                          {b.name}
+                        </td>
+                        <td className="px-4 py-3.5 text-xs text-steel-300">{b.country || '—'}</td>
+                        <td className="px-4 py-3.5 text-xs text-steel-300">
+                          {b.partnershipRole || '—'}
+                        </td>
+                        <td className="px-4 py-3.5 text-center font-mono text-xs text-signal">
+                          {catCount}
+                        </td>
+                        <td className="px-4 py-3.5 text-center font-mono text-xs text-signal">
+                          {prodCount}
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <div className="inline-flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => openEditBrandForm(b)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1.5 text-xs font-medium text-steel-200 hover:border-signal hover:text-signal"
+                            >
+                              <Edit3Icon className="h-3.5 w-3.5" />
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteBrand(b)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-red-500/30 px-2.5 py-1.5 text-xs font-medium text-red-300 hover:bg-red-500/15"
+                            >
+                              <Trash2Icon className="h-3.5 w-3.5" />
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
         ) : activeTab === 'blogs' ? (
           <div className="space-y-6">
             <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-[#0B0F18] p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -4648,7 +5004,7 @@ export function AdminPanel() {
               className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
             >
               <option value="all">All Brands ({products.length})</option>
-              {BRAND_OPTIONS.map((b) => {
+              {brandOptions.map((b) => {
                 const count = products.filter((p) => (p.brand || 'KHS-LG') === b).length;
                 return (
                   <option key={b} value={b}>
@@ -4858,7 +5214,7 @@ export function AdminPanel() {
                     onChange={(e) => setCatForm((prev) => ({ ...prev, brand: e.target.value }))}
                     className="w-full rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
                   >
-                    {BRAND_OPTIONS.map((b) => (
+                    {brandOptions.map((b) => (
                       <option key={b} value={b}>
                         {b}
                       </option>

@@ -16,7 +16,7 @@ const PARTNER_BRANDS: PartnerBrand[] = [
   {
     name: 'KHS-LG',
     country: 'India',
-    specialty: '13,500+ SKUs Proprietary Bearings',
+    specialty: 'One Stop Solution for All Types of Motion Products',
     logo: '/assets/brands/khs-lg-logo.webp',
     href: '/products',
     accent: '#F5C400'
