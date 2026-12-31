@@ -409,6 +409,8 @@ export function AdminPanel() {
 
   const [candidateSearch, setCandidateSearch] = useState('');
   const [candidateStatusFilter, setCandidateStatusFilter] = useState<'all' | CandidateStatus>('all');
+  const [candidateRoleFilter, setCandidateRoleFilter] = useState<string>('all');
+  const [candidateAfterDate, setCandidateAfterDate] = useState<string>('');
   const [candidateNotesDraft, setCandidateNotesDraft] = useState<Record<string, string>>({});
   const [expandedCandidateId, setExpandedCandidateId] = useState<string | null>(null);
   const [updatingCandidateId, setUpdatingCandidateId] = useState<string | null>(null);
@@ -1713,9 +1715,31 @@ export function AdminPanel() {
     [candidates]
   );
 
+  const candidateRoleOptions = useMemo(() => {
+    const roles = new Set<string>();
+    jobOpenings.forEach((j) => {
+      if (j.title?.trim()) roles.add(j.title.trim());
+    });
+    candidates.forEach((c) => {
+      if (c.jobTitle?.trim()) roles.add(c.jobTitle.trim());
+    });
+    return Array.from(roles).sort((a, b) => a.localeCompare(b));
+  }, [jobOpenings, candidates]);
+
   const filteredCandidates = useMemo(() => {
+    const afterTime = candidateAfterDate
+      ? new Date(`${candidateAfterDate}T00:00:00`).getTime()
+      : null;
+
     return candidates.filter((c) => {
       if (candidateStatusFilter !== 'all' && c.status !== candidateStatusFilter) return false;
+      if (candidateRoleFilter !== 'all' && (c.jobTitle || '').trim() !== candidateRoleFilter) {
+        return false;
+      }
+      if (afterTime !== null && Number.isFinite(afterTime)) {
+        const appliedAt = c.createdAt ? new Date(c.createdAt).getTime() : NaN;
+        if (!Number.isFinite(appliedAt) || appliedAt < afterTime) return false;
+      }
       if (candidateSearch.trim()) {
         const q = candidateSearch.trim().toLowerCase();
         const hay = [
@@ -1735,7 +1759,7 @@ export function AdminPanel() {
       }
       return true;
     });
-  }, [candidates, candidateStatusFilter, candidateSearch]);
+  }, [candidates, candidateStatusFilter, candidateRoleFilter, candidateAfterDate, candidateSearch]);
 
   const filteredCategories = useMemo(() => {
     if (catBrandFilter === 'all') return categories;
@@ -3176,6 +3200,50 @@ export function AdminPanel() {
                     className="w-full rounded-xl border border-white/15 bg-[#05070B] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-steel-500 focus:border-signal focus:outline-none"
                   />
                 </div>
+
+                <select
+                  aria-label="Filter by role or opening"
+                  value={candidateRoleFilter}
+                  onChange={(e) => setCandidateRoleFilter(e.target.value)}
+                  className="rounded-xl border border-white/15 bg-[#05070B] px-3.5 py-2.5 text-sm text-white focus:border-signal focus:outline-none"
+                >
+                  <option value="all">All Roles / Openings ({candidates.length})</option>
+                  {candidateRoleOptions.map((role) => {
+                    const count = candidates.filter((c) => (c.jobTitle || '').trim() === role).length;
+                    return (
+                      <option key={role} value={role}>
+                        {role} ({count})
+                      </option>
+                    );
+                  })}
+                </select>
+
+                <label className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#05070B] px-3 py-2 text-xs text-steel-300">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-steel-400">
+                    After Date:
+                  </span>
+                  <input
+                    type="date"
+                    aria-label="Applied after date"
+                    value={candidateAfterDate}
+                    onChange={(e) => setCandidateAfterDate(e.target.value)}
+                    className="bg-transparent text-xs text-white focus:outline-none [color-scheme:dark]"
+                  />
+                </label>
+
+                {(candidateRoleFilter !== 'all' || candidateAfterDate || candidateSearch) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCandidateRoleFilter('all');
+                      setCandidateAfterDate('');
+                      setCandidateSearch('');
+                    }}
+                    className="rounded-xl border border-white/15 bg-[#05070B] px-3 py-2.5 text-xs font-semibold uppercase tracking-wider text-steel-300 hover:border-signal hover:text-signal"
+                  >
+                    Clear
+                  </button>
+                )}
 
                 <button
                   type="button"

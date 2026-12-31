@@ -3743,6 +3743,9 @@ video {
 .ease-precision{
   transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
+.\[color-scheme\:dark\]{
+  color-scheme: dark;
+}
 
 /* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
 
